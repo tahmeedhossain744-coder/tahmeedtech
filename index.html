@@ -1,0 +1,2057 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>tahmidtech. | Digital & IT Services Marketplace</title>
+    <meta name="description"
+        content="Find top web development, app development, custom software, UI/UX design, and AI automation services at tahmidtech.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* =========================
+   GLOBAL & LIGHT/DARK THEME
+========================= */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --bg: #ffffff;
+            --surface: #f7f7f7;
+            --card-bg: #ffffff;
+            --green: #1dbf73;
+            --green-dark: #19a463;
+            --dark: #222325;
+            --text: #404145;
+            --muted: #62646a;
+            --border: #e4e5e7;
+            --input-bg: #ffffff;
+            --badge-bg: #f9f9fa;
+        }
+
+        /* Dark / Night Mode Colors */
+        body.dark-mode {
+            --bg: #0f1115;
+            --surface: #161920;
+            --card-bg: #1c2029;
+            --dark: #f1f3f5;
+            --text: #d1d5db;
+            --muted: #9ca3af;
+            --border: #2c313d;
+            --input-bg: #13161d;
+            --badge-bg: #232834;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            transition: background .25s ease, color .25s ease;
+        }
+
+        .container {
+            width: min(1240px, 92%);
+            margin: auto;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button,
+        input,
+        textarea,
+        select {
+            font-family: inherit;
+        }
+
+        /* =========================
+   HEADER & TOP NAVBAR
+========================= */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: var(--bg);
+            border-bottom: 1px solid var(--border);
+            transition: background .25s ease;
+        }
+
+        .top-nav {
+            min-height: 76px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+        }
+
+        .brand-group {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .hamburger-btn {
+            background: transparent;
+            border: 0;
+            font-size: 24px;
+            color: var(--dark);
+            cursor: pointer;
+            padding: 4px 6px;
+            border-radius: 6px;
+            transition: .2s;
+        }
+
+        .hamburger-btn:hover {
+            background: var(--surface);
+        }
+
+        .logo {
+            font-size: 29px;
+            font-weight: 800;
+            color: var(--dark);
+            letter-spacing: -1.2px;
+            white-space: nowrap;
+        }
+
+        .logo span {
+            color: var(--green);
+        }
+
+        .header-search {
+            flex: 1;
+            max-width: 480px;
+            display: flex;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            overflow: hidden;
+            background: var(--input-bg);
+        }
+
+        .header-search:focus-within {
+            border-color: var(--green);
+        }
+
+        .header-search input {
+            flex: 1;
+            border: 0;
+            padding: 10px 15px;
+            font-size: 14px;
+            outline: none;
+            background: transparent;
+            color: var(--dark);
+        }
+
+        .header-search button {
+            background: #222325;
+            color: #ffffff;
+            border: 0;
+            padding: 0 18px;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        body.dark-mode .header-search button {
+            background: var(--green);
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            white-space: nowrap;
+        }
+
+        .nav-link {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--muted);
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .nav-link:hover {
+            color: var(--green);
+        }
+
+        /* Theme Toggle Button (Light / Dark) */
+        .theme-toggle {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--dark);
+            padding: 7px 13px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .theme-toggle:hover {
+            border-color: var(--green);
+        }
+
+        .btn-signin {
+            background: transparent;
+            border: 0;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--dark);
+            cursor: pointer;
+        }
+
+        .btn-signin:hover {
+            color: var(--green);
+        }
+
+        .btn-join {
+            background: transparent;
+            border: 1px solid var(--dark);
+            color: var(--dark);
+            padding: 8px 16px;
+            border-radius: 5px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .btn-join:hover {
+            background: var(--green);
+            border-color: var(--green);
+            color: #ffffff;
+        }
+
+        .user-badge {
+            display: none;
+            align-items: center;
+            gap: 8px;
+            background: rgba(29, 191, 115, 0.14);
+            border: 1px solid rgba(29, 191, 115, 0.4);
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 13px;
+            color: var(--dark);
+        }
+
+        .logout-btn {
+            color: #ef4444;
+            font-weight: 600;
+            cursor: pointer;
+            margin-left: 4px;
+        }
+
+        /* =========================
+   CATEGORY BAR & MEGA DROPDOWN
+========================= */
+        .category-bar {
+            border-top: 1px solid var(--border);
+            background: var(--bg);
+            position: relative;
+        }
+
+        .category-list {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            list-style: none;
+            padding: 11px 0;
+            overflow-x: auto;
+            white-space: nowrap;
+        }
+
+        .category-list button {
+            background: transparent;
+            border: 0;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--muted);
+            cursor: pointer;
+            padding-bottom: 4px;
+            border-bottom: 2px solid transparent;
+            transition: .2s;
+        }
+
+        .category-list button:hover,
+        .category-list button.active {
+            color: var(--dark);
+            border-bottom-color: var(--green);
+            font-weight: 600;
+        }
+
+        .mega-menu {
+            display: none;
+            position: absolute;
+            left: 0;
+            top: 100%;
+            width: 100%;
+            background: var(--card-bg);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.15);
+            padding: 32px 0;
+            z-index: 990;
+        }
+
+        .mega-menu.open {
+            display: block;
+        }
+
+        .mega-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+        }
+
+        .mega-col h4 {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 12px;
+        }
+
+        .mega-col ul {
+            list-style: none;
+        }
+
+        .mega-col li {
+            font-size: 13.5px;
+            color: var(--muted);
+            padding: 6px 0;
+            cursor: pointer;
+            transition: .15s;
+        }
+
+        .mega-col li:hover {
+            color: var(--green);
+            text-decoration: underline;
+        }
+
+        /* =========================
+   LEFT SIDEBAR DRAWER (☰)
+========================= */
+        .drawer-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.55);
+            z-index: 1500;
+        }
+
+        .drawer-backdrop.open {
+            display: block;
+        }
+
+        .side-drawer {
+            position: fixed;
+            top: 0;
+            left: -300px;
+            width: 280px;
+            height: 100%;
+            background: var(--card-bg);
+            z-index: 1600;
+            padding: 24px;
+            overflow-y: auto;
+            transition: left .28s ease;
+            box-shadow: 4px 0 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .side-drawer.open {
+            left: 0;
+        }
+
+        .drawer-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .drawer-section {
+            border-top: 1px solid var(--border);
+            padding: 16px 0;
+        }
+
+        .drawer-section h5 {
+            font-size: 12px;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 10px;
+            letter-spacing: 0.6px;
+        }
+
+        .drawer-section a,
+        .drawer-section button {
+            display: block;
+            width: 100%;
+            text-align: left;
+            background: transparent;
+            border: 0;
+            padding: 8px 0;
+            font-size: 14.5px;
+            color: var(--dark);
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .drawer-section a:hover,
+        .drawer-section button:hover {
+            color: var(--green);
+        }
+
+        /* =========================
+   HERO BANNER
+========================= */
+        .hero-banner {
+            margin: 26px auto;
+            background: linear-gradient(125deg, #0a4226 0%, #0d5c36 55%, #167a48 100%);
+            border-radius: 16px;
+            padding: 50px;
+            color: #ffffff;
+            display: grid;
+            grid-template-columns: 1.3fr .7fr;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .hero-banner h1 {
+            font-size: clamp(30px, 4.5vw, 46px);
+            line-height: 1.18;
+            font-weight: 700;
+            margin-bottom: 16px;
+            letter-spacing: -1px;
+        }
+
+        .hero-banner h1 i {
+            font-family: Georgia, serif;
+            font-weight: 400;
+        }
+
+        .hero-banner p {
+            font-size: 15.5px;
+            color: #d8f3e5;
+            margin-bottom: 24px;
+            max-width: 550px;
+        }
+
+        .hero-search-box {
+            display: flex;
+            max-width: 520px;
+            background: #ffffff;
+            border-radius: 6px;
+            overflow: hidden;
+            margin-bottom: 16px;
+        }
+
+        .hero-search-box input {
+            flex: 1;
+            border: 0;
+            padding: 14px 16px;
+            font-size: 14px;
+            outline: none;
+            color: #222325;
+        }
+
+        .hero-search-box button {
+            background: var(--green);
+            color: #ffffff;
+            border: 0;
+            padding: 0 24px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .popular-tags {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            font-size: 13px;
+        }
+
+        .tag-pill {
+            border: 1px solid rgba(255, 255, 255, 0.45);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .tag-pill:hover {
+            background: #ffffff;
+            color: #0a4226;
+        }
+
+        .hero-card-preview {
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 14px;
+            padding: 24px;
+        }
+
+        .hero-card-preview h3 {
+            font-size: 17px;
+            margin-bottom: 10px;
+        }
+
+        .hero-card-preview ul {
+            list-style: none;
+            font-size: 13.5px;
+            color: #e4f7ed;
+        }
+
+        .hero-card-preview li {
+            padding: 5px 0;
+        }
+
+        /* =========================
+   BUSINESS SOLUTIONS STRIP
+========================= */
+        .solutions-strip {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .sol-box {
+            border: 1px solid var(--border);
+            background: var(--card-bg);
+            border-radius: 10px;
+            padding: 18px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .sol-box:hover {
+            border-color: var(--green);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+        }
+
+        .sol-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 8px;
+            background: rgba(29, 191, 115, 0.14);
+            display: grid;
+            place-items: center;
+            font-size: 22px;
+            flex-shrink: 0;
+        }
+
+        .sol-box strong {
+            display: block;
+            font-size: 14px;
+            color: var(--dark);
+        }
+
+        .sol-box span {
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        /* =========================
+   SECTIONS & GIG CARDS
+========================= */
+        section {
+            padding: 50px 0;
+        }
+
+        .sec-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 26px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .sec-header h2 {
+            font-size: 26px;
+            color: var(--dark);
+            font-weight: 700;
+        }
+
+        .sec-header p {
+            color: var(--muted);
+            font-size: 14.5px;
+        }
+
+        .gigs-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 22px;
+        }
+
+        .gig-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: .25s;
+        }
+
+        .gig-card:hover {
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.12);
+            transform: translateY(-4px);
+        }
+
+        .gig-thumb {
+            height: 160px;
+            display: grid;
+            place-items: center;
+            padding: 20px;
+            position: relative;
+        }
+
+        .gig-thumb .emoji-art {
+            font-size: 52px;
+        }
+
+        .gig-badge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: rgba(255, 255, 255, 0.94);
+            color: #222325;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 3px 9px;
+            border-radius: 4px;
+        }
+
+        .bg-mint {
+            background: linear-gradient(135deg, #c6ead7, #9bd7b8);
+        }
+
+        .bg-pink {
+            background: linear-gradient(135deg, #f8c6d0, #f29eb0);
+        }
+
+        .bg-blue {
+            background: linear-gradient(135deg, #c5defa, #96c2f5);
+        }
+
+        .bg-amber {
+            background: linear-gradient(135deg, #fbe0b5, #f5c67d);
+        }
+
+        .bg-purple {
+            background: linear-gradient(135deg, #dfd0fa, #bfa4f5);
+        }
+
+        .bg-teal {
+            background: linear-gradient(135deg, #bfe9ea, #8cd4d6);
+        }
+
+        .bg-coral {
+            background: linear-gradient(135deg, #fad0c4, #f5a692);
+        }
+
+        .bg-indigo {
+            background: linear-gradient(135deg, #ccd4fa, #9eaef5);
+        }
+
+        .gig-body {
+            padding: 16px;
+            flex: 1;
+        }
+
+        .seller-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .seller-avatar {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: var(--green);
+            color: #ffffff;
+            font-size: 11px;
+            font-weight: 700;
+            display: grid;
+            place-items: center;
+        }
+
+        .seller-name {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .seller-level {
+            font-size: 11px;
+            color: var(--green);
+            font-weight: 600;
+            margin-left: auto;
+        }
+
+        .gig-title {
+            font-size: 14.5px;
+            font-weight: 500;
+            color: var(--dark);
+            margin-bottom: 10px;
+            line-height: 1.45;
+            cursor: pointer;
+        }
+
+        .gig-title:hover {
+            color: var(--green);
+            text-decoration: underline;
+        }
+
+        .gig-rating {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .gig-rating span {
+            color: var(--muted);
+            font-weight: 400;
+        }
+
+        .gig-footer {
+            border-top: 1px solid var(--border);
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .gig-price small {
+            display: block;
+            font-size: 10px;
+            text-transform: uppercase;
+            color: var(--muted);
+            font-weight: 700;
+        }
+
+        .gig-price strong {
+            font-size: 17px;
+            color: var(--dark);
+        }
+
+        .btn-order-gig {
+            background: var(--green);
+            color: #ffffff;
+            border: 0;
+            padding: 7px 14px;
+            border-radius: 5px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-order-gig:hover {
+            background: var(--green-dark);
+        }
+
+        /* =========================
+   LIVE PORTFOLIO SECTION
+========================= */
+        .portfolio-bg {
+            background: var(--surface);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .work-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .work-banner {
+            height: 155px;
+            display: grid;
+            place-items: center;
+            font-size: 52px;
+        }
+
+        .work-content {
+            padding: 20px;
+        }
+
+        .work-content small {
+            color: var(--green);
+            font-weight: 700;
+            font-size: 11px;
+            text-transform: uppercase;
+        }
+
+        .work-content h3 {
+            font-size: 18px;
+            color: var(--dark);
+            margin: 5px 0 8px;
+        }
+
+        .work-content p {
+            font-size: 13.5px;
+            color: var(--muted);
+            margin-bottom: 16px;
+        }
+
+        .work-btns {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-live {
+            background: #222325;
+            color: #ffffff;
+            padding: 8px 15px;
+            border-radius: 5px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        body.dark-mode .btn-live {
+            background: var(--green);
+        }
+
+        .btn-live:hover {
+            background: var(--green-dark);
+        }
+
+        .btn-similar {
+            border: 1px solid var(--border);
+            color: var(--dark);
+            padding: 8px 14px;
+            border-radius: 5px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        /* =========================
+   ORDER & PAYMENT SECTION
+========================= */
+        .order-wrapper {
+            display: grid;
+            grid-template-columns: .9fr 1.1fr;
+            gap: 35px;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 36px;
+        }
+
+        .order-left h3 {
+            font-size: 24px;
+            color: var(--dark);
+            margin-bottom: 12px;
+        }
+
+        .order-left p {
+            color: var(--muted);
+            font-size: 14.5px;
+            margin-bottom: 16px;
+        }
+
+        .info-list {
+            list-style: none;
+            margin: 20px 0;
+        }
+
+        .info-list li {
+            padding: 8px 0;
+            font-size: 14px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .pay-box {
+            background: rgba(29, 191, 115, 0.08);
+            border: 1px solid rgba(29, 191, 115, 0.35);
+            padding: 16px;
+            border-radius: 8px;
+        }
+
+        .pay-number-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 8px;
+        }
+
+        .pay-num {
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--green);
+        }
+
+        .copy-btn {
+            background: #222325;
+            color: #ffffff;
+            border: 0;
+            padding: 6px 12px;
+            border-radius: 5px;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        body.dark-mode .copy-btn {
+            background: var(--green);
+        }
+
+        .order-form {
+            display: grid;
+            gap: 14px;
+        }
+
+        .order-form input,
+        .order-form textarea,
+        .order-form select {
+            width: 100%;
+            padding: 13px 15px;
+            border: 1px solid var(--border);
+            background: var(--input-bg);
+            border-radius: 6px;
+            font-size: 14px;
+            color: var(--dark);
+            outline: none;
+        }
+
+        .order-form input:focus,
+        .order-form textarea:focus,
+        .order-form select:focus {
+            border-color: var(--green);
+        }
+
+        .order-form textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .form-row-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .btn-submit-wa {
+            background: var(--green);
+            color: #ffffff;
+            border: 0;
+            padding: 14px;
+            border-radius: 6px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .btn-submit-wa:hover {
+            background: var(--green-dark);
+        }
+
+        /* =========================
+   AUTH & BRIEF MODALS
+========================= */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.68);
+            z-index: 2000;
+            place-items: center;
+            padding: 20px;
+        }
+
+        .modal-overlay.active {
+            display: grid;
+        }
+
+        .auth-box {
+            width: min(430px, 100%);
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 28px;
+            position: relative;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 14px;
+            right: 16px;
+            border: 0;
+            background: transparent;
+            font-size: 20px;
+            color: var(--muted);
+            cursor: pointer;
+        }
+
+        .auth-tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: var(--surface);
+            padding: 4px;
+            border-radius: 8px;
+            margin: 16px 0 20px;
+        }
+
+        .auth-tab {
+            border: 0;
+            background: transparent;
+            padding: 9px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 14px;
+            color: var(--muted);
+            cursor: pointer;
+        }
+
+        .auth-tab.active {
+            background: var(--card-bg);
+            color: var(--dark);
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .auth-form {
+            display: grid;
+            gap: 12px;
+        }
+
+        .auth-form input,
+        .auth-form select,
+        .auth-form textarea {
+            padding: 12px 14px;
+            border: 1px solid var(--border);
+            background: var(--input-bg);
+            color: var(--dark);
+            border-radius: 6px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .auth-msg {
+            font-size: 13px;
+            text-align: center;
+            margin-top: 10px;
+            min-height: 18px;
+        }
+
+        /* =========================
+   FOOTER
+========================= */
+        footer {
+            background: var(--bg);
+            border-top: 1px solid var(--border);
+            padding: 45px 0 30px;
+            margin-top: 50px;
+            text-align: center;
+        }
+
+        .social-row {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin: 20px auto;
+            max-width: 880px;
+        }
+
+        .soc-btn {
+            border: 1px solid var(--border);
+            background: var(--badge-bg);
+            color: var(--dark);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 500;
+            transition: .2s;
+        }
+
+        .soc-btn:hover {
+            border-color: var(--green);
+            color: var(--green);
+        }
+
+        .whatsapp-float {
+            position: fixed;
+            bottom: 22px;
+            right: 22px;
+            background: #25D366;
+            color: #ffffff;
+            padding: 12px 18px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 700;
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.35);
+            z-index: 999;
+        }
+
+        /* =========================
+   RESPONSIVE
+========================= */
+        @media(max-width: 1024px) {
+
+            .gigs-grid,
+            .solutions-strip {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .hero-banner {
+                grid-template-columns: 1fr;
+                padding: 36px 26px;
+            }
+
+            .mega-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 768px) {
+
+            .header-search,
+            .nav-link {
+                display: none;
+            }
+
+            .portfolio-grid,
+            .order-wrapper {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width: 520px) {
+
+            .gigs-grid,
+            .solutions-strip,
+            .form-row-2,
+            .mega-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- =========================
+     LEFT SIDEBAR DRAWER (☰)
+========================= -->
+    <div class="drawer-backdrop" id="drawerBackdrop" onclick="toggleDrawer()"></div>
+    <aside class="side-drawer" id="sideDrawer">
+        <div class="drawer-top">
+            <a href="#home" class="logo" style="font-size:24px;" onclick="toggleDrawer()">tahmidtech<span>.</span></a>
+            <button type="button" class="close-modal" style="position:static;" onclick="toggleDrawer()">✕</button>
+        </div>
+
+        <button type="button" class="btn-submit-wa" style="width:100%; padding:10px; font-size:14px;"
+            onclick="toggleDrawer(); openAuthModal('signup');">Join tahmidtech</button>
+
+        <div class="drawer-section">
+            <h5>Appearance</h5>
+            <button type="button" onclick="toggleDarkMode()" id="drawerThemeBtn">🌙 Switch to Dark Mode</button>
+        </div>
+
+        <div class="drawer-section">
+            <h5>Browse Categories</h5>
+            <button onclick="drawerFilter('all')">Trending Services 🔥</button>
+            <button onclick="drawerFilter('web')">Web Development</button>
+            <button onclick="drawerFilter('app')">App Development</button>
+            <button onclick="drawerFilter('software')">Software & POS</button>
+            <button onclick="drawerFilter('design')">Graphics & UI/UX</button>
+            <button onclick="drawerFilter('security')">Cybersecurity</button>
+            <button onclick="drawerFilter('ai')">AI & Automation</button>
+        </div>
+
+        <div class="drawer-section">
+            <h5>Business Solutions</h5>
+            <button onclick="toggleDrawer(); openBriefModal();">Post a Project Brief</button>
+            <a href="#portfolio" onclick="toggleDrawer()">Live Service Catalog</a>
+            <a href="#order" onclick="toggleDrawer()">Contact Sales & Support</a>
+        </div>
+    </aside>
+
+    <!-- =========================
+     HEADER (FIVERR STYLE)
+========================= -->
+    <header onmouseleave="closeMegaMenu()">
+        <div class="container top-nav">
+            <div class="brand-group">
+                <button type="button" class="hamburger-btn" onclick="toggleDrawer()" aria-label="Menu">☰</button>
+                <a href="#home" class="logo">tahmidtech<span>.</span></a>
+            </div>
+
+            <div class="header-search">
+                <input type="text" id="topSearchInput" placeholder="Find services (e.g. Website, App, AI, Logo)..."
+                    onkeyup="filterServices()">
+                <button type="button" onclick="filterServices()">🔍</button>
+            </div>
+
+            <div class="nav-right">
+                <span class="nav-link" onmouseover="toggleMegaMenu(true)" onclick="toggleMegaMenu()">Business Solutions
+                    ▾</span>
+                <a href="#portfolio" class="nav-link">Portfolio</a>
+
+                <!-- Light / Dark Mode Button -->
+                <button type="button" class="theme-toggle" id="themeToggleBtn" onclick="toggleDarkMode()"
+                    title="Switch Day / Night Theme">
+                    <span id="themeIcon">🌙</span> <span id="themeLabel">Dark</span>
+                </button>
+
+                <button type="button" class="btn-signin" id="signInBtn" onclick="openAuthModal('login')">Sign
+                    in</button>
+                <button type="button" class="btn-join" id="joinBtn" onclick="openAuthModal('signup')">Join</button>
+
+                <div class="user-badge" id="userBadge">
+                    <span>👤 <strong id="userDisplayName">Client</strong></span>
+                    <span class="logout-btn" onclick="logoutUser()">Logout</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Category Sub-Navbar -->
+        <div class="category-bar">
+            <div class="container">
+                <ul class="category-list" id="categoryList">
+                    <li><button class="active" onclick="filterCategory('all', this)">Trending 🔥</button></li>
+                    <li><button onmouseover="toggleMegaMenu(true)" onclick="filterCategory('design', this)">Graphics &
+                            Design</button></li>
+                    <li><button onmouseover="toggleMegaMenu(true)" onclick="filterCategory('web', this)">Programming &
+                            Tech</button></li>
+                    <li><button onclick="filterCategory('app', this)">App Development</button></li>
+                    <li><button onclick="filterCategory('software', this)">Software & POS</button></li>
+                    <li><button onclick="filterCategory('marketing', this)">Digital Marketing</button></li>
+                    <li><button onclick="filterCategory('ai', this)">AI Services</button></li>
+                    <li><button onclick="filterCategory('security', this)">Cybersecurity</button></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Fiverr-Style Mega Dropdown Menu -->
+        <div class="mega-menu" id="megaMenu">
+            <div class="container mega-grid">
+                <div class="mega-col">
+                    <h4>Service Catalog</h4>
+                    <ul>
+                        <li onclick="megaSelect('web')">Business & Corporate Websites</li>
+                        <li onclick="megaSelect('web')">E-Commerce Online Stores</li>
+                        <li onclick="megaSelect('app')">Android & Mobile Apps</li>
+                        <li onclick="megaSelect('software')">School & POS Management</li>
+                    </ul>
+                </div>
+                <div class="mega-col">
+                    <h4>Business Solutions</h4>
+                    <ul>
+                        <li onclick="closeMegaMenu(); openBriefModal();">End-to-End Project Management</li>
+                        <li onclick="megaSelect('ai')">AI Store & Chatbot Builder</li>
+                        <li onclick="megaSelect('design')">Logo Maker & Brand Identity</li>
+                        <li onclick="closeMegaMenu(); orderService('Enterprise Custom Software');">Contact Sales</li>
+                    </ul>
+                </div>
+                <div class="mega-col">
+                    <h4>Security & Growth</h4>
+                    <ul>
+                        <li onclick="megaSelect('security')">Website Vulnerability Audit</li>
+                        <li onclick="megaSelect('security')">Malware Removal & SSL</li>
+                        <li onclick="megaSelect('marketing')">Google SEO Optimization</li>
+                        <li onclick="megaSelect('marketing')">Facebook & Social Ads</li>
+                    </ul>
+                </div>
+                <div class="mega-col">
+                    <h4>Live Client Demos</h4>
+                    <ul>
+                        <li><a href="https://tahmeedhossain744-coder.github.io/-anas-fashion-house/"
+                                target="_blank">Anas Fashion House ↗</a></li>
+                        <li><a href="https://tahmeedhossain744-coder.github.io/CST-PORTAL/" target="_blank">CST Academic
+                                Portal ↗</a></li>
+                        <li><a href="https://tahmeedhossain744-coder.github.io/tahmidtech-games/"
+                                target="_blank">TahmidTech Games Hub ↗</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- =========================
+     HERO BANNER
+========================= -->
+    <div class="container" id="home">
+        <div class="hero-banner">
+            <div>
+                <h1>Find the right <i>digital & tech</i> service, right away.</h1>
+                <p>From responsive websites and e-commerce stores to custom software and AI automation — built cleanly
+                    for your business.</p>
+
+                <div class="hero-search-box">
+                    <input type="text" id="heroSearchInput" placeholder="Try 'E-commerce website' or 'Mobile app'..."
+                        onkeyup="syncSearch(this.value)">
+                    <button type="button" onclick="scrollToServices()">Search</button>
+                </div>
+
+                <div class="popular-tags">
+                    <span>Popular:</span>
+                    <div class="tag-pill" onclick="quickFilter('web')">Website Design</div>
+                    <div class="tag-pill" onclick="quickFilter('app')">Android App</div>
+                    <div class="tag-pill" onclick="quickFilter('ai')">AI Chatbot</div>
+                    <div class="tag-pill" onclick="quickFilter('design')">Logo Maker</div>
+                </div>
+            </div>
+
+            <div class="hero-card-preview">
+                <h3>End-to-End Project Solutions</h3>
+                <ul>
+                    <li>✓ Fast Delivery & Clean Source Code</li>
+                    <li>✓ Mobile & SEO Optimized Design</li>
+                    <li>✓ bKash / Nagad Easy Payment</li>
+                    <li>✓ Need a custom quote? <strong style="text-decoration:underline; cursor:pointer;"
+                            onclick="openBriefModal()">Post a Brief →</strong></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Business Solutions Quick Cards -->
+        <div class="solutions-strip">
+            <div class="sol-box" onclick="openBriefModal()">
+                <div class="sol-icon">📋</div>
+                <div>
+                    <strong>Post a Project Brief</strong>
+                    <span>Get tailored quotes & timeline</span>
+                </div>
+            </div>
+            <div class="sol-box" onclick="quickFilter('ai')">
+                <div class="sol-icon">🤖</div>
+                <div>
+                    <strong>AI Store & Bot Builder</strong>
+                    <span>Automate your online business</span>
+                </div>
+            </div>
+            <div class="sol-box" onclick="quickFilter('design')">
+                <div class="sol-icon">🎨</div>
+                <div>
+                    <strong>Brand & Logo Maker</strong>
+                    <span>Modern UI/UX & visual identity</span>
+                </div>
+            </div>
+            <div class="sol-box" onclick="document.getElementById('order').scrollIntoView()">
+                <div class="sol-icon">💬</div>
+                <div>
+                    <strong>Contact Sales</strong>
+                    <span>Direct WhatsApp consultation</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================
+     SERVICES (FIVERR GIG CARDS)
+========================= -->
+    <section id="services">
+        <div class="container">
+            <div class="sec-header">
+                <div>
+                    <h2>Service Catalog</h2>
+                    <p>Click on any service card to order directly or customize your requirements.</p>
+                </div>
+            </div>
+
+            <div class="gigs-grid" id="gigsGrid">
+                <!-- Gig 1 -->
+                <div class="gig-card" data-cat="web"
+                    data-keywords="website web development business portfolio landing page">
+                    <div class="gig-thumb bg-mint">
+                        <span class="gig-badge">Best Seller</span>
+                        <div class="emoji-art">🌐</div>
+                    </div>
+                    <div class="gig-body">
+                        <div class="seller-row">
+                            <div class="seller-avatar">T</div>
+                            <span class="seller-name">tahmidtech</span>
+                            <span class="seller-level">Top Rated</span>
+                        </div>
+                        <div class="gig-title" onclick="orderService('Business & Portfolio Website (৳ 4,999)')">
+                            I will build a modern responsive business or portfolio website
+                        </div>
+                        <div class="gig-rating">★ 5.0 <span>(24)</span></div>
+                    </div>
+                    <div class="gig-footer">
+                        <div class="gig-price">
+                            <small>Starting at</small>
+                            <strong>৳ 4,999</strong>
+                        </div>
+                        <button class="btn-order-gig"
+                            onclick="orderService('Business & Portfolio Website (৳ 4,999)')">Order Now</button>
+                    </div>
+                </div>
+
+                <!-- Gig 2 -->
+                <div class="gig-card" data-cat="web" data-keywords="ecommerce online store shop bkash nagad fashion">
+                    <div class="gig-thumb bg-pink">
+                        <span class="gig-badge">Popular</span>
+                        <div class="emoji-art">🛍️</div>
+                    </div>
+                    <div class="gig-body">
+                        <div class="seller-row">
+                            <div class="seller-avatar">T</div>
+                            <span class="seller-name">tahmidtech</span>
+                            <span class="seller-level">Pro Service</span>
+                        </div>
+                        <div class="gig-title" onclick="orderService('E-Commerce Online Store (৳ 12,999)')">
+                            I will develop a complete e-commerce online store with order system
+                        </div>
+                        <div class="gig-rating">★ 5.0 <span>(19)</span></div>
+                    </div>
+                    <div class="gig-footer">
+                        <div class="gig-price">
+                            <small>Starting at</small>
+                            <strong>৳ 12,999</strong>
+                        </div>
+                        <button class="btn-order-gig" onclick="orderService('E-Commerce Online Store (৳ 12,999)')">Order
+                            Now</button>
+                    </div>
+                </div>
+
+                <!-- Gig 3 -->
+                <div class="gig-card" data-cat="app" data-keywords="android ios mobile app application">
+                    <div class="gig-thumb bg-blue">
+                        <div class="emoji-art">📱</div>
+                    </div>
+                    <div class="gig-body">
+                        <div class="seller-row">
+                            <div class="seller-avatar">T</div>
+                            <span class="seller-name">tahmidtech</span>
+                            <span class="seller-level">Verified</span>
+                        </div>
+                        <div class="gig-title" onclick="orderService('Android & Cross-Platform Mobile App (৳ 15,000)')">
+                            I will create a fast Android or cross-platform mobile application
+                        </div>
+                        <div class="gig-rating">★ 4.9 <span>(12)</span></div>
+                    </div>
+                    <div class="gig-footer">
+                        <div class="gig-price">
+                            <small>Starting at</small>
+                            <strong>৳ 15,000</strong>
+                        </div>
+                        <button class="btn-order-gig"
+                            onclick="orderService('Android & Cross-Platform Mobile App (৳ 15,000)')">Order Now</button>
+                    </div>
+                </div>
+
+                <!-- Gig 4 -->
+                <div class="gig-card" data-cat="software"
+                    data-keywords="software pos inventory school college management erp">
+                    <div class="gig-thumb bg-amber">
+                        <div class="emoji-art">💻</div>
+                    </div>
+                    <div class="gig-body">
+                        <div class="seller-row">
+                            <div class="seller-avatar">T</div>
+                            <span class="seller-name">tahmidtech</span>
+                            <span class="seller-level">Top Rated</span>
+                        </div>
+                        <div class="gig-title"
+                            onclick="orderService('Custom POS, School or Business Software (৳ 18,000)')">
+                            I will build custom POS, inventory, or institute management software
+                        </div>
+                        <div class="gig-rating">★ 5.0 <span>(15)</span></div>
+                    </div>
+                    <div class="gig-footer">
+                        <div class="gig-price">
+                            <small>Starting at</small>
+                            <strong>৳ 18,000</strong>
+                        </div>
+                        <button class="btn-order-gig"
+                            onclick="orderService('Custom POS, School or Business Software (৳ 18,000)')">Order
+                            Now</button>
+                    </div>
+                </div>
+
+                <!-- Gig 5 -->
+                <div class="gig-card" data-cat="design" data-keywords="logo design ui ux graphics banner branding">
+                    <div class="gig-thumb bg-coral">
+                        <div class="emoji-art">🎨</div>
+                    </div>
+                    <div class="gig-body">
+                        <div class="seller-row">
+                            <div class="seller-avatar">T</div>
+                            <span class="seller-name">tahmidtech</span>
+                            <span class="seller-level">Creative</span>
+                        </div>
+                        <div class="gig-title" onclick="orderService('Logo Design & Modern Website UI/UX (৳ 1,999)')">
+                            I will design a minimalist brand logo and modern website UI/UX
+                        </div>
+                        <div class="gig-rating">★ 5.0 <span>(31)</span></div>
+                    </div>
+                    <div class="gig-footer">
+                        <div class="gig-price">
+                            <small>Starting at</small>
+                            <strong>৳ 1,999</strong>
+                        </div>
+                        <button class="btn-order-gig"
+                            onclick="orderService('Logo Design & Modern Website UI/UX (৳ 1,999)')">Order Now</button>
+                    </div>
+                </div>
+
+                <!-- Gig 6 -->
+                <div class="gig-card" data-cat="ai" data-keywords="ai chatbot automation assistant gemini gpt">
+                    <div class="gig-thumb bg-purple">
+                        <span class="gig-badge">Trending</span>
+                        <div class="emoji-art">🤖</div>
+                    </div>
+                    <div class="gig-body">
+                        <div class="seller-row">
+                            <div class="seller-avatar">T</div>
+                            <span class="seller-name">tahmidtech</span>
+                            <span class="seller-level">AI Specialist</span>
+                        </div>
+                        <div class="gig-title" onclick="orderService('Custom AI Chatbot & Automation (৳ 6,500)')">
+                            I will integrate a smart AI chatbot and customer support automation
+                        </div>
+                        <div class="gig-rating">★ 5.0 <span>(14)</span></div>
+                    </div>
+                    <div class="gig-footer">
+                        <div class="gig-price">
+                            <small>Starting at</small>
+                            <strong>৳ 6,500</strong>
+                        </div>
+                        <button class="btn-order-gig"
+                            onclick="orderService('Custom AI Chatbot & Automation (৳ 6,500)')">Order Now</button>
+                    </div>
+                </div>
+
+                <!-- Gig 7 -->
+                <div class="gig-card" data-cat="security"
+                    data-keywords="cybersecurity audit malware removal ssl security">
+                    <div class="gig-thumb bg-teal">
+                        <div class="emoji-art">🔐</div>
+                    </div>
+                    <div class="gig-body">
+                        <div class="seller-row">
+                            <div class="seller-avatar">T</div>
+                            <span class="seller-name">tahmidtech</span>
+                            <span class="seller-level">Security Pro</span>
+                        </div>
+                        <div class="gig-title" onclick="orderService('Website Security Audit & Malware Fix (৳ 3,500)')">
+                            I will perform a complete website security audit and remove malware
+                        </div>
+                        <div class="gig-rating">★ 5.0 <span>(11)</span></div>
+                    </div>
+                    <div class="gig-footer">
+                        <div class="gig-price">
+                            <small>Starting at</small>
+                            <strong>৳ 3,500</strong>
+                        </div>
+                        <button class="btn-order-gig"
+                            onclick="orderService('Website Security Audit & Malware Fix (৳ 3,500)')">Order Now</button>
+                    </div>
+                </div>
+
+                <!-- Gig 8 -->
+                <div class="gig-card" data-cat="marketing"
+                    data-keywords="seo digital marketing facebook ads google ranking">
+                    <div class="gig-thumb bg-indigo">
+                        <div class="emoji-art">📢</div>
+                    </div>
+                    <div class="gig-body">
+                        <div class="seller-row">
+                            <div class="seller-avatar">T</div>
+                            <span class="seller-name">tahmidtech</span>
+                            <span class="seller-level">Growth</span>
+                        </div>
+                        <div class="gig-title"
+                            onclick="orderService('On-Page SEO & Digital Marketing Setup (৳ 2,999)')">
+                            I will optimize your website SEO for Google ranking and run ad campaigns
+                        </div>
+                        <div class="gig-rating">★ 4.9 <span>(17)</span></div>
+                    </div>
+                    <div class="gig-footer">
+                        <div class="gig-price">
+                            <small>Starting at</small>
+                            <strong>৳ 2,999</strong>
+                        </div>
+                        <button class="btn-order-gig"
+                            onclick="orderService('On-Page SEO & Digital Marketing Setup (৳ 2,999)')">Order Now</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================
+     LIVE PORTFOLIO SECTION
+========================= -->
+    <section class="portfolio-bg" id="portfolio">
+        <div class="container">
+            <div class="sec-header">
+                <div>
+                    <h2>Live Projects Made by tahmidtech</h2>
+                    <p>Explore real websites and web applications currently running live.</p>
+                </div>
+            </div>
+
+            <div class="portfolio-grid">
+                <div class="work-card">
+                    <div class="work-banner bg-pink">🛍️</div>
+                    <div class="work-content">
+                        <small>E-Commerce Store</small>
+                        <h3>Anas Fashion House</h3>
+                        <p>Online clothing store with mobile-first product catalog and direct WhatsApp ordering.</p>
+                        <div class="work-btns">
+                            <a href="https://tahmeedhossain744-coder.github.io/-anas-fashion-house/" target="_blank"
+                                class="btn-live">Live Demo ↗</a>
+                            <a href="#order" class="btn-similar"
+                                onclick="orderService('Similar to Anas Fashion House')">Order Similar</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="work-card">
+                    <div class="work-banner bg-blue">🎓</div>
+                    <div class="work-content">
+                        <small>Academic Portal</small>
+                        <h3>CST Student Portal</h3>
+                        <p>Polytechnic department portal featuring student notices, routines, and academic directories.
+                        </p>
+                        <div class="work-btns">
+                            <a href="https://tahmeedhossain744-coder.github.io/CST-PORTAL/" target="_blank"
+                                class="btn-live">Live Demo ↗</a>
+                            <a href="#order" class="btn-similar"
+                                onclick="orderService('Similar to CST Student Portal')">Order Similar</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="work-card">
+                    <div class="work-banner bg-mint">🎮</div>
+                    <div class="work-content">
+                        <small>Interactive Web App</small>
+                        <h3>TahmidTech Games Hub</h3>
+                        <p>Lightweight browser gaming portal optimized for smooth desktop and mobile play.</p>
+                        <div class="work-btns">
+                            <a href="https://tahmeedhossain744-coder.github.io/tahmidtech-games/" target="_blank"
+                                class="btn-live">Live Demo ↗</a>
+                            <a href="#order" class="btn-similar"
+                                onclick="orderService('Custom Web Game / Interactive App')">Order Similar</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================
+     ORDER & PAYMENT SECTION
+========================= -->
+    <section id="order">
+        <div class="container">
+            <div class="order-wrapper">
+                <div class="order-left">
+                    <h3>Place Your Order</h3>
+                    <p>Select any service above or write your custom project requirements below. Your order details will
+                        open directly in WhatsApp.</p>
+
+                    <ul class="info-list">
+                        <li><strong>Email:</strong> <a href="mailto:tahmeedhossain744@gmail.com"
+                                style="color:var(--green);">tahmeedhossain744@gmail.com</a></li>
+                        <li><strong>WhatsApp:</strong> <a href="https://wa.me/8801341725738" target="_blank"
+                                style="color:var(--green);">+880 1341-725738</a></li>
+                        <li><strong>Delivery Time:</strong> 3 – 15 Days (Depending on project)</li>
+                    </ul>
+
+                    <div class="pay-box">
+                        <strong>bKash / Nagad (Send Money):</strong>
+                        <div class="pay-number-row">
+                            <span class="pay-num" id="payNum">01341725738</span>
+                            <button type="button" class="copy-btn" onclick="copyNum()">Copy Number</button>
+                        </div>
+                        <p style="font-size:12px; color:var(--muted); margin-top:6px;">* Advance payment is optional
+                            before discussion.</p>
+                    </div>
+                </div>
+
+                <form class="order-form" id="orderForm">
+                    <input type="text" id="clientName" placeholder="Your Full Name" required>
+                    <input type="text" id="clientContact" placeholder="Your Phone Number or Email" required>
+                    <input type="text" id="selectedService" placeholder="Service / Package Name" required>
+                    <textarea id="projectDetails" placeholder="Describe what you want us to build..."
+                        required></textarea>
+
+                    <div class="form-row-2">
+                        <select id="paymentMethod">
+                            <option value="Discuss First (Pay Later)">Discuss First (Pay Later)</option>
+                            <option value="bKash Send Money">bKash (Send Money)</option>
+                            <option value="Nagad Send Money">Nagad (Send Money)</option>
+                            <option value="Rocket / Bank">Rocket / Bank</option>
+                        </select>
+                        <input type="text" id="trxId" placeholder="Transaction ID (Optional)">
+                    </div>
+
+                    <button type="submit" class="btn-submit-wa">💬 Continue & Order on WhatsApp →</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================
+     CUSTOM PROJECT BRIEF MODAL
+========================= -->
+    <div class="modal-overlay" id="briefModal">
+        <div class="auth-box">
+            <button type="button" class="close-modal" onclick="closeBriefModal()">✕</button>
+            <h3 style="color:var(--dark); font-size:20px; margin-bottom:6px;">Post a Project Brief</h3>
+            <p style="color:var(--muted); font-size:13px; margin-bottom:16px;">Tell us your budget & timeline — we will
+                send a custom plan on WhatsApp.</p>
+
+            <form class="auth-form" id="briefForm">
+                <input type="text" id="briefName" placeholder="Your Name" required>
+                <select id="briefCategory">
+                    <option value="Website / E-Commerce">Website / E-Commerce</option>
+                    <option value="Mobile App (Android/iOS)">Mobile App (Android/iOS)</option>
+                    <option value="Custom Software / POS">Custom Software / POS</option>
+                    <option value="AI Chatbot / Automation">AI Chatbot / Automation</option>
+                    <option value="Logo / UI-UX Design">Logo / UI-UX Design</option>
+                </select>
+                <select id="briefBudget">
+                    <option value="৳ 2,000 – ৳ 5,000">Budget: ৳ 2,000 – ৳ 5,000</option>
+                    <option value="৳ 5,000 – ৳ 15,000">Budget: ৳ 5,000 – ৳ 15,000</option>
+                    <option value="৳ 15,000 – ৳ 30,000+">Budget: ৳ 15,000 – ৳ 30,000+</option>
+                </select>
+                <textarea id="briefDesc" placeholder="Briefly describe your project goals..." style="min-height:85px;"
+                    required></textarea>
+                <button type="submit" class="btn-submit-wa">Send Brief on WhatsApp →</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- =========================
+     LOGIN / SIGNUP MODAL
+========================= -->
+    <div class="modal-overlay" id="authModal">
+        <div class="auth-box">
+            <button type="button" class="close-modal" onclick="closeAuthModal()">✕</button>
+            <div class="logo" style="font-size:24px;">tahmidtech<span>.</span></div>
+
+            <div class="auth-tabs">
+                <button type="button" class="auth-tab active" id="tabLogin" onclick="switchTab('login')">Sign
+                    In</button>
+                <button type="button" class="auth-tab" id="tabSignup" onclick="switchTab('signup')">Join Now</button>
+            </div>
+
+            <form class="auth-form" id="loginForm">
+                <input type="email" id="loginEmail" placeholder="Email Address" required>
+                <input type="password" id="loginPass" placeholder="Password" required>
+                <button type="submit" class="btn-submit-wa">Sign In</button>
+            </form>
+
+            <form class="auth-form" id="signupForm" style="display:none;">
+                <input type="text" id="regName" placeholder="Full Name" required>
+                <input type="email" id="regEmail" placeholder="Email Address" required>
+                <input type="text" id="regPhone" placeholder="WhatsApp / Phone Number" required>
+                <input type="password" id="regPass" placeholder="Create Password (min 4 chars)" minlength="4" required>
+                <button type="submit" class="btn-submit-wa">Create Account</button>
+            </form>
+
+            <p class="auth-msg" id="authMsg"></p>
+        </div>
+    </div>
+
+    <!-- Floating WhatsApp -->
+    <a href="https://wa.me/8801341725738" target="_blank" class="whatsapp-float">💬 WhatsApp</a>
+
+    <!-- =========================
+     FOOTER & SOCIAL LINKS
+========================= -->
+    <footer>
+        <div class="container">
+            <a href="#home" class="logo">tahmidtech<span>.</span></a>
+            <p style="color:var(--muted); font-size:14px; margin-top:6px;">Digital Services & Software Solutions
+                Marketplace</p>
+
+            <div class="social-row">
+                <a href="https://www.facebook.com/profile.php?id=61594999498534" target="_blank" class="soc-btn">📘
+                    Facebook</a>
+                <a href="http://www.youtube.com/@darkanoncoder" target="_blank" class="soc-btn">▶️ YouTube</a>
+                <a href="https://github.com/tahmeedhossain744-coder" target="_blank" class="soc-btn">💻 GitHub</a>
+                <a href="https://www.linkedin.com/in/tahmeed-hossain-1a2704387/" target="_blank" class="soc-btn">💼
+                    LinkedIn</a>
+                <a href="https://www.upwork.com/nx/s/find-work/" target="_blank" class="soc-btn">🟢 Upwork</a>
+                <a href="https://www.tiktok.com/@tahmeedhossain5" target="_blank" class="soc-btn">🎵 TikTok</a>
+                <a href="https://www.threads.com/?hl=en" target="_blank" class="soc-btn">🧵 Threads</a>
+                <a href="https://x.com/home?lang=en" target="_blank" class="soc-btn">✖️ X (Twitter)</a>
+                <a href="https://web.telegram.org/a/" target="_blank" class="soc-btn">✈️ Telegram</a>
+            </div>
+
+            <p style="color:var(--muted); font-size:13px;">© <span id="year"></span> <strong>tahmidtech.</strong> All
+                Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        const MY_WHATSAPP = "8801341725738";
+        document.getElementById("year").textContent = new Date().getFullYear();
+
+        // =========================
+        // DAY / NIGHT (LIGHT / DARK) TOGGLE
+        // =========================
+        function applyTheme(isDark) {
+            document.body.classList.toggle("dark-mode", isDark);
+            document.getElementById("themeIcon").textContent = isDark ? "☀️" : "🌙";
+            document.getElementById("themeLabel").textContent = isDark ? "Light" : "Dark";
+            document.getElementById("drawerThemeBtn").textContent = isDark ? "☀️ Switch to Light Mode" : "🌙 Switch to Dark Mode";
+        }
+
+        function toggleDarkMode() {
+            const isDarkNow = !document.body.classList.contains("dark-mode");
+            applyTheme(isDarkNow);
+            localStorage.setItem("tahmidtech_theme", isDarkNow ? "dark" : "light");
+        }
+
+        // Default starts White (Light), loads Dark only if user previously selected it
+        if (localStorage.getItem("tahmidtech_theme") === "dark") {
+            applyTheme(true);
+        }
+
+        // Left Sidebar Drawer (☰)
+        function toggleDrawer() {
+            document.getElementById("sideDrawer").classList.toggle("open");
+            document.getElementById("drawerBackdrop").classList.toggle("open");
+        }
+
+        function drawerFilter(cat) {
+            toggleDrawer();
+            quickFilter(cat);
+        }
+
+        // Mega Dropdown Menu
+        const megaMenu = document.getElementById("megaMenu");
+        function toggleMegaMenu(forceOpen) {
+            if (forceOpen === true) {
+                megaMenu.classList.add("open");
+            } else {
+                megaMenu.classList.toggle("open");
+            }
+        }
+        function closeMegaMenu() {
+            megaMenu.classList.remove("open");
+        }
+        function megaSelect(cat) {
+            closeMegaMenu();
+            quickFilter(cat);
+        }
+
+        // Project Brief Modal
+        const briefModal = document.getElementById("briefModal");
+        function openBriefModal() { briefModal.classList.add("active"); }
+        function closeBriefModal() { briefModal.classList.remove("active"); }
+        briefModal.addEventListener("click", e => { if (e.target === briefModal) closeBriefModal(); });
+
+        document.getElementById("briefForm").addEventListener("submit", function (e) {
+            e.preventDefault();
+            const name = document.getElementById("briefName").value.trim();
+            const cat = document.getElementById("briefCategory").value;
+            const budget = document.getElementById("briefBudget").value;
+            const desc = document.getElementById("briefDesc").value.trim();
+
+            const msg =
+                `*Project Brief - tahmidtech.*%0A` +
+                `-------------------------%0A` +
+                `*Client:* ${encodeURIComponent(name)}%0A` +
+                `*Category:* ${encodeURIComponent(cat)}%0A` +
+                `*Est. Budget:* ${encodeURIComponent(budget)}%0A` +
+                `*Project Brief:* ${encodeURIComponent(desc)}`;
+
+            closeBriefModal();
+            window.open(`https://wa.me/${MY_WHATSAPP}?text=${msg}`, "_blank");
+        });
+
+        // Sync Hero Search & Top Search
+        function syncSearch(val) {
+            document.getElementById("topSearchInput").value = val;
+            filterServices();
+        }
+
+        function scrollToServices() {
+            document.getElementById("services").scrollIntoView({ behavior: "smooth" });
+        }
+
+        // Live Search Filter
+        function filterServices() {
+            const query = document.getElementById("topSearchInput").value.toLowerCase().trim();
+            const cards = document.querySelectorAll(".gig-card");
+            cards.forEach(card => {
+                const text = (card.innerText + " " + card.dataset.keywords).toLowerCase();
+                card.style.display = text.includes(query) ? "flex" : "none";
+            });
+        }
+
+        // Category Filter
+        function filterCategory(cat, btn) {
+            document.querySelectorAll("#categoryList button").forEach(b => b.classList.remove("active"));
+            if (btn) btn.classList.add("active");
+
+            const cards = document.querySelectorAll(".gig-card");
+            cards.forEach(card => {
+                if (cat === "all" || card.dataset.cat === cat) {
+                    card.style.display = "flex";
+                } else {
+                    card.style.display = "none";
+                }
+            });
+        }
+
+        function quickFilter(cat) {
+            filterCategory(cat, null);
+            scrollToServices();
+        }
+
+        // Select Service & Scroll to Order
+        function orderService(serviceName) {
+            document.getElementById("selectedService").value = serviceName;
+            document.getElementById("order").scrollIntoView({ behavior: "smooth" });
+        }
+
+        // Copy Payment Number
+        function copyNum() {
+            navigator.clipboard.writeText(document.getElementById("payNum").textContent);
+            const btn = document.querySelector(".copy-btn");
+            btn.textContent = "Copied! ✓";
+            setTimeout(() => btn.textContent = "Copy Number", 2000);
+        }
+
+        // WhatsApp Order Submit
+        document.getElementById("orderForm").addEventListener("submit", function (e) {
+            e.preventDefault();
+            const name = document.getElementById("clientName").value.trim();
+            const contact = document.getElementById("clientContact").value.trim();
+            const service = document.getElementById("selectedService").value.trim();
+            const details = document.getElementById("projectDetails").value.trim();
+            const method = document.getElementById("paymentMethod").value;
+            const trx = document.getElementById("trxId").value.trim() || "Not Paid Yet";
+
+            const msg =
+                `*New Order - tahmidtech.*%0A` +
+                `-------------------------%0A` +
+                `*Client:* ${encodeURIComponent(name)}%0A` +
+                `*Contact:* ${encodeURIComponent(contact)}%0A` +
+                `*Service:* ${encodeURIComponent(service)}%0A` +
+                `*Payment:* ${encodeURIComponent(method)}%0A` +
+                `*TrxID:* ${encodeURIComponent(trx)}%0A` +
+                `*Details:* ${encodeURIComponent(details)}`;
+
+            window.open(`https://wa.me/${MY_WHATSAPP}?text=${msg}`, "_blank");
+        });
+
+        // Client Sign In / Join Modal Logic
+        const authModal = document.getElementById("authModal");
+        function openAuthModal(tab) {
+            authModal.classList.add("active");
+            switchTab(tab);
+        }
+        function closeAuthModal() {
+            authModal.classList.remove("active");
+            document.getElementById("authMsg").textContent = "";
+        }
+        authModal.addEventListener("click", e => { if (e.target === authModal) closeAuthModal(); });
+
+        function switchTab(tab) {
+            document.getElementById("authMsg").textContent = "";
+            const isLogin = tab === "login";
+            document.getElementById("loginForm").style.display = isLogin ? "grid" : "none";
+            document.getElementById("signupForm").style.display = isLogin ? "none" : "grid";
+            document.getElementById("tabLogin").classList.toggle("active", isLogin);
+            document.getElementById("tabSignup").classList.toggle("active", !isLogin);
+        }
+
+        document.getElementById("signupForm").addEventListener("submit", function (e) {
+            e.preventDefault();
+            const name = document.getElementById("regName").value.trim();
+            const email = document.getElementById("regEmail").value.trim().toLowerCase();
+            const phone = document.getElementById("regPhone").value.trim();
+            const pass = document.getElementById("regPass").value;
+
+            let users = JSON.parse(localStorage.getItem("tt_users") || "[]");
+            if (users.some(u => u.email === email)) {
+                document.getElementById("authMsg").style.color = "#d93025";
+                document.getElementById("authMsg").textContent = "Email already registered. Please Sign In.";
+                return;
+            }
+            const user = { name, email, phone, pass };
+            users.push(user);
+            localStorage.setItem("tt_users", JSON.stringify(users));
+            localStorage.setItem("tt_active_user", JSON.stringify(user));
+            closeAuthModal();
+            refreshUserUI();
+        });
+
+        document.getElementById("loginForm").addEventListener("submit", function (e) {
+            e.preventDefault();
+            const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+            const pass = document.getElementById("loginPass").value;
+
+            let users = JSON.parse(localStorage.getItem("tt_users") || "[]");
+            const found = users.find(u => u.email === email && u.pass === pass);
+            if (!found) {
+                document.getElementById("authMsg").style.color = "#d93025";
+                document.getElementById("authMsg").textContent = "Wrong email or password.";
+                return;
+            }
+            localStorage.setItem("tt_active_user", JSON.stringify(found));
+            closeAuthModal();
+            refreshUserUI();
+        });
+
+        function refreshUserUI() {
+            const user = JSON.parse(localStorage.getItem("tt_active_user"));
+            if (user) {
+                document.getElementById("signInBtn").style.display = "none";
+                document.getElementById("joinBtn").style.display = "none";
+                document.getElementById("userBadge").style.display = "inline-flex";
+                document.getElementById("userDisplayName").textContent = user.name.split(" ")[0];
+                document.getElementById("clientName").value = user.name;
+                document.getElementById("clientContact").value = user.phone || user.email;
+            } else {
+                document.getElementById("signInBtn").style.display = "inline-block";
+                document.getElementById("joinBtn").style.display = "inline-block";
+                document.getElementById("userBadge").style.display = "none";
+            }
+        }
+
+        function logoutUser() {
+            localStorage.removeItem("tt_active_user");
+            refreshUserUI();
+        }
+        refreshUserUI();
+    </script>
+
+</body>
+
+</html>
