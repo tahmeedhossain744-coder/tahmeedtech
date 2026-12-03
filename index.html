@@ -1263,6 +1263,18 @@
             cursor: pointer;
         }
 
+        .my-order-card {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 14px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            margin-top: 10px;
+            background: var(--surface);
+        }
+
         /* MODALS */
         .modal-overlay {
             display: none;
@@ -1372,7 +1384,6 @@
             margin-bottom: -6px;
         }
 
-        /* Product Image Upload Box in Admin */
         .img-upload-zone {
             background: #080d19;
             border: 1px dashed #00d2ff;
@@ -1929,21 +1940,28 @@
                                 <button type="button" class="copy-btn" onclick="copyNum()">Copy Number</button>
                             </div>
                         </div>
+
+                        <div id="myOrdersList"></div>
                     </div>
 
                     <form class="order-form" id="orderForm">
                         <input type="text" id="clientName" placeholder="Your Full Name" required>
                         <input type="text" id="clientContact" placeholder="Your Phone Number or Email" required>
-                        <input type="text" id="selectedService" placeholder="Service / Package Name" required>
+                        <input type="text" id="selectedService" placeholder="Product / Service / Package Name" required>
                         <textarea id="projectDetails" placeholder="Describe what you want us to build..." style="min-height:100px;"
                             required></textarea>
+
+                        <div class="form-row-2">
+                            <input type="text" id="orderAmount" placeholder="Amount Paid (e.g. ৳ 4,999)" required>
+                            <input type="text" id="senderAccount" placeholder="From Bank / bKash / Nagad Account No." required>
+                        </div>
 
                         <div class="form-row-2">
                             <select id="paymentMethod">
                                 <option value="Discuss First (Pay Later)">Discuss First (Pay Later)</option>
                                 <option value="bKash Send Money">bKash (Send Money)</option>
                                 <option value="Nagad Send Money">Nagad (Send Money)</option>
-                                <option value="Rocket / Bank">Rocket / Bank</option>
+                                <option value="Rocket / Bank Transfer">Rocket / Bank Transfer</option>
                             </select>
                             <input type="text" id="trxId" placeholder="Transaction ID (Optional)">
                         </div>
@@ -2048,21 +2066,45 @@
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; padding-right:26px;">
                 <div>
                     <h2 style="font-size:22px;">⚙️ tahmidtech Admin Dashboard</h2>
-                    <p style="color:#94a3b8; font-size:13px;">Upload product photos, manage services, founder profile & export live HTML.</p>
+                    <p style="color:#94a3b8; font-size:13px;">Manage orders (Approve/Decline), users, products, photos & settings.</p>
                 </div>
                 <button type="button" class="btn-sm" style="background:#ef4444; color:#fff;" onclick="logoutAdmin()">Lock Admin</button>
             </div>
 
             <div class="admin-tabs">
-                <button type="button" class="auth-tab active" id="atab-manage" onclick="switchAdminTab('manage')">📦 Manage Products</button>
+                <button type="button" class="auth-tab active" id="atab-orders" onclick="switchAdminTab('orders')">📋 Orders (<span id="pendingOrdersBadge">0</span>)</button>
+                <button type="button" class="auth-tab" id="atab-users" onclick="switchAdminTab('users')">👥 Users (<span id="totalUsersBadge">0</span>)</button>
+                <button type="button" class="auth-tab" id="atab-manage" onclick="switchAdminTab('manage')">📦 Manage Products</button>
                 <button type="button" class="auth-tab" id="atab-add" onclick="switchAdminTab('add')">➕ Add / Edit Product</button>
                 <button type="button" class="auth-tab" id="atab-portfolio" onclick="switchAdminTab('portfolio')">🌐 Portfolio Demos</button>
                 <button type="button" class="auth-tab" id="atab-settings" onclick="switchAdminTab('settings')">🛠️ Profile, Qualifications & Settings</button>
                 <button type="button" class="auth-tab" id="atab-export" onclick="switchAdminTab('export')">🚀 Publish / Export</button>
             </div>
 
+            <!-- Tab 0: Orders (Approve / Decline with Full Details) -->
+            <div id="apanel-orders">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                    <strong style="font-size:14px;">Customer Orders — Full Details & Approve / Decline</strong>
+                    <button type="button" class="btn-sm" style="background:#00d2ff; color:#06101f;" onclick="refreshAdminFirebaseData()">🔄 Refresh Orders</button>
+                </div>
+                <div id="adminOrdersList">
+                    <p style="color:#94a3b8; font-size:13px;">Loading orders...</p>
+                </div>
+            </div>
+
+            <!-- Tab Users -->
+            <div id="apanel-users" style="display:none;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                    <strong style="font-size:14px;">Registered Users List</strong>
+                    <button type="button" class="btn-sm" style="background:#00d2ff; color:#06101f;" onclick="refreshAdminFirebaseData()">🔄 Refresh Users</button>
+                </div>
+                <div id="adminUsersList">
+                    <p style="color:#94a3b8; font-size:13px;">Loading users...</p>
+                </div>
+            </div>
+
             <!-- Tab 1: Manage Services -->
-            <div id="apanel-manage">
+            <div id="apanel-manage" style="display:none;">
                 <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
                     <strong style="font-size:14px;">All Active Services (<span id="totalGigsCount">0</span>)</strong>
                     <button type="button" class="btn-sm" style="background:#00d2ff; color:#06101f;" onclick="prepareNewGig()">+ New Service</button>
@@ -2080,7 +2122,6 @@
                     <label>Service / Product Title</label>
                     <input type="text" id="agTitle" placeholder="e.g. I will build a custom restaurant POS website" required>
 
-                    <!-- Product Image Upload & Link Box -->
                     <div class="img-upload-zone">
                         <label style="color:#00d2ff;">📸 Product / Service Photo (Upload from Gallery or Paste Link)</label>
                         <input type="file" id="agImageFile" accept="image/*" style="padding:8px; font-size:13px;">
@@ -2523,7 +2564,6 @@
             reader.readAsDataURL(file);
         }
 
-        // Product File Upload Listener
         document.getElementById("agImageFile").addEventListener("change", function (e) {
             const file = e.target.files[0];
             if (!file) return;
@@ -2535,7 +2575,6 @@
             });
         });
 
-        // Product URL Input Listener
         document.getElementById("agImageUrl").addEventListener("input", function (e) {
             const url = e.target.value.trim();
             if (url) {
@@ -2565,7 +2604,6 @@
             document.getElementById("clearProductImgBtn").style.display = "none";
         }
 
-        // Founder Photo Upload Listener
         document.getElementById("setFounderPhotoFile").addEventListener("change", function (e) {
             const file = e.target.files[0];
             if (!file) return;
@@ -2588,9 +2626,10 @@
                 document.body.classList.add("member-logged-in");
                 publicView.style.display = "none";
                 memberView.style.display = "block";
-                document.getElementById("userDisplayName").textContent = user.name.split(" ")[0];
-                document.getElementById("clientName").value = user.name;
-                document.getElementById("clientContact").value = user.phone || user.email;
+                document.getElementById("userDisplayName").textContent = (user.name || "Member").split(" ")[0];
+                document.getElementById("clientName").value = user.name || "";
+                document.getElementById("clientContact").value = user.phone || user.email || "";
+                if (typeof window.loadMyOrders === "function") window.loadMyOrders();
                 if (redirectAfterLogin) {
                     redirectAfterLogin = false;
                     document.getElementById("services").scrollIntoView({ behavior: "smooth" });
@@ -2656,7 +2695,6 @@
             document.getElementById("displayWhatsapp").href = "https://wa.me/" + s.whatsapp;
             document.getElementById("floatWaLink").href = "https://wa.me/" + s.whatsapp;
 
-            // Render Product Cards (Supports Uploaded Image OR Fallback Emoji)
             const gigsGrid = document.getElementById("gigsGrid");
             gigsGrid.innerHTML = siteData.gigs.map((g, idx) => `
                 <div class="gig-card" data-cat="${g.cat}" data-keywords="${(g.keywords || '').toLowerCase()}">
@@ -2730,7 +2768,7 @@
         }
 
         function openAdminSystem() {
-            if (isAdminAuthenticated) openAdminPanel('manage');
+            if (isAdminAuthenticated) openAdminPanel('orders');
             else {
                 document.getElementById("adminLoginModal").classList.add("active");
                 document.getElementById("adminPassInput").focus();
@@ -2750,7 +2788,7 @@
                 document.getElementById("adminPassInput").value = "";
                 closeAdminLogin();
                 updateAdminUIState();
-                openAdminPanel('manage');
+                openAdminPanel('orders');
             } else {
                 document.getElementById("adminLoginMsg").textContent = "❌ Incorrect Admin Password!";
             }
@@ -2765,7 +2803,7 @@
 
         function openAdminPanel(tab) {
             document.getElementById("adminPanelModal").classList.add("active");
-            switchAdminTab(tab || 'manage');
+            switchAdminTab(tab || 'orders');
             loadSettingsForm();
             renderAdminLists();
         }
@@ -2775,10 +2813,15 @@
         }
 
         function switchAdminTab(tabName) {
-            ['manage', 'add', 'portfolio', 'settings', 'export'].forEach(t => {
-                document.getElementById("apanel-" + t).style.display = (t === tabName) ? "block" : "none";
-                document.getElementById("atab-" + t).classList.toggle("active", t === tabName);
+            ['orders', 'users', 'manage', 'add', 'portfolio', 'settings', 'export'].forEach(t => {
+                const panel = document.getElementById("apanel-" + t);
+                const btn = document.getElementById("atab-" + t);
+                if (panel) panel.style.display = (t === tabName) ? "block" : "none";
+                if (btn) btn.classList.toggle("active", t === tabName);
             });
+            if ((tabName === "orders" || tabName === "users") && typeof window.refreshAdminFirebaseData === "function") {
+                window.refreshAdminFirebaseData();
+            }
         }
 
         function renderAdminLists() {
@@ -3054,6 +3097,9 @@
 
         function orderService(serviceName) {
             document.getElementById("selectedService").value = serviceName;
+            const priceMatch = serviceName.match(/(৳\s*[\d,]+)/);
+            const amtEl = document.getElementById("orderAmount");
+            if (priceMatch && amtEl) amtEl.value = priceMatch[1];
             document.getElementById("order").scrollIntoView({ behavior: "smooth" });
         }
 
@@ -3063,19 +3109,6 @@
             btn.textContent = "Copied! ✓";
             setTimeout(() => btn.textContent = "Copy Number", 2000);
         }
-
-        document.getElementById("orderForm").addEventListener("submit", function (e) {
-            e.preventDefault();
-            const msg =
-                `*New Order - tahmidtech.*%0A-------------------------%0A` +
-                `*Client:* ${encodeURIComponent(document.getElementById("clientName").value.trim())}%0A` +
-                `*Contact:* ${encodeURIComponent(document.getElementById("clientContact").value.trim())}%0A` +
-                `*Service:* ${encodeURIComponent(document.getElementById("selectedService").value.trim())}%0A` +
-                `*Payment:* ${encodeURIComponent(document.getElementById("paymentMethod").value)}%0A` +
-                `*TrxID:* ${encodeURIComponent(document.getElementById("trxId").value.trim() || "Not Paid Yet")}%0A` +
-                `*Details:* ${encodeURIComponent(document.getElementById("projectDetails").value.trim())}`;
-            window.open(`https://wa.me/${siteData.settings.whatsapp}?text=${msg}`, "_blank");
-        });
 
         // CLIENT LOGIN / SIGNUP LOGIC
         const authModal = document.getElementById("authModal");
@@ -3146,263 +3179,265 @@
         updateAdminUIState();
         updateViewByAuth();
     </script>
+
+    <!-- =========================================================
+         FIREBASE AUTH, FULL ORDER DETAILS & APPROVE/DECLINE MODULE
+    ========================================================= -->
     <script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
-  import {
-    getAuth,
-    createUserWithEmailAndPassword,
-    signInWithEmailAndPassword,
-    signOut,
-    onAuthStateChanged
-  } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
-  import {
-    getFirestore,
-    doc,
-    setDoc,
-    getDoc,
-    updateDoc,
-    collection,
-    addDoc,
-    getDocs
-  } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+        import {
+            getAuth,
+            createUserWithEmailAndPassword,
+            signInWithEmailAndPassword,
+            signOut,
+            onAuthStateChanged
+        } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
+        import {
+            getFirestore,
+            doc,
+            setDoc,
+            getDoc,
+            updateDoc,
+            collection,
+            addDoc,
+            getDocs
+        } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
 
-  // Your web app's Firebase configuration
-  const firebaseConfig = {
-    apiKey: "AIzaSyAeOsyhX1d3oQ1dpTcr_KbYVyZZDjkm2yA",
-    authDomain: "tahmidtech-web.firebaseapp.com",
-    projectId: "tahmidtech-web",
-    storageBucket: "tahmidtech-web.firebasestorage.app",
-    messagingSenderId: "564646206117",
-    appId: "1:564646206117:web:fc299627b640935a0d8b4c"
-  };
+        const firebaseConfig = {
+            apiKey: "AIzaSyAeOsyhX1d3oQ1dpTcr_KbYVyZZDjkm2yA",
+            authDomain: "tahmidtech-web.firebaseapp.com",
+            projectId: "tahmidtech-web",
+            storageBucket: "tahmidtech-web.firebasestorage.app",
+            messagingSenderId: "564646206117",
+            appId: "1:564646206117:web:fc299627b640935a0d8b4c"
+        };
 
-  // Initialize Firebase
-  const app = initializeApp(firebaseConfig);
-  const auth = getAuth(app);
-  const db = getFirestore(app);
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
 
-  // ১. নতুন ইউজার সাইনআপ ও Firestore-এ সেভ
-  const oldSignup = document.getElementById("signupForm");
-  if (oldSignup) {
-    const newSignup = oldSignup.cloneNode(true);
-    oldSignup.parentNode.replaceChild(newSignup, oldSignup);
-    newSignup.addEventListener("submit", async function (e) {
-      e.preventDefault();
-      const name = document.getElementById("regName").value.trim();
-      const email = document.getElementById("regEmail").value.trim().toLowerCase();
-      const phone = document.getElementById("regPhone").value.trim();
-      const pass = document.getElementById("regPass").value;
-      const msgEl = document.getElementById("authMsg");
-      msgEl.style.color = "#00d2ff";
-      msgEl.textContent = "⏳ Creating account...";
-      try {
-        const cred = await createUserWithEmailAndPassword(auth, email, pass);
-        const userObj = { uid: cred.user.uid, name, email, phone, joinedAt: new Date().toLocaleString() };
-        await setDoc(doc(db, "users", cred.user.uid), userObj);
-        localStorage.setItem("tt_active_user", JSON.stringify(userObj));
-        closeAuthModal();
-        updateViewByAuth();
-      } catch (err) {
-        msgEl.style.color = "#ef4444";
-        msgEl.textContent = "❌ " + err.message;
-      }
-    });
-  }
+        // ১. নতুন ইউজার সাইনআপ ও Firestore-এ সেভ
+        const oldSignup = document.getElementById("signupForm");
+        if (oldSignup) {
+            const newSignup = oldSignup.cloneNode(true);
+            oldSignup.parentNode.replaceChild(newSignup, oldSignup);
+            newSignup.addEventListener("submit", async function (e) {
+                e.preventDefault();
+                const name = document.getElementById("regName").value.trim();
+                const email = document.getElementById("regEmail").value.trim().toLowerCase();
+                const phone = document.getElementById("regPhone").value.trim();
+                const pass = document.getElementById("regPass").value;
+                const msgEl = document.getElementById("authMsg");
+                if (msgEl) { msgEl.style.color = "#00d2ff"; msgEl.textContent = "⏳ Creating account..."; }
+                try {
+                    const cred = await createUserWithEmailAndPassword(auth, email, pass);
+                    const userObj = { uid: cred.user.uid, name, email, phone, joinedAt: new Date().toLocaleString() };
+                    await setDoc(doc(db, "users", cred.user.uid), userObj);
+                    localStorage.setItem("tt_active_user", JSON.stringify(userObj));
+                    closeAuthModal();
+                    updateViewByAuth();
+                } catch (err) {
+                    if (msgEl) { msgEl.style.color = "#ef4444"; msgEl.textContent = "❌ " + err.message; }
+                }
+            });
+        }
 
-  // ২. ইউজার লগইন
-  const oldLogin = document.getElementById("loginForm");
-  if (oldLogin) {
-    const newLogin = oldLogin.cloneNode(true);
-    oldLogin.parentNode.replaceChild(newLogin, oldLogin);
-    newLogin.addEventListener("submit", async function (e) {
-      e.preventDefault();
-      const email = document.getElementById("loginEmail").value.trim().toLowerCase();
-      const pass = document.getElementById("loginPass").value;
-      const msgEl = document.getElementById("authMsg");
-      msgEl.style.color = "#00d2ff";
-      msgEl.textContent = "⏳ Signing in...";
-      try {
-        const cred = await signInWithEmailAndPassword(auth, email, pass);
-        const snap = await getDoc(doc(db, "users", cred.user.uid));
-        const profile = snap.exists() ? snap.data() : { uid: cred.user.uid, name: email.split("@")[0], email, phone: "" };
-        localStorage.setItem("tt_active_user", JSON.stringify(profile));
-        closeAuthModal();
-        updateViewByAuth();
-      } catch (err) {
-        msgEl.style.color = "#ef4444";
-        msgEl.textContent = "❌ Wrong email or password!";
-      }
-    });
-  }
+        // ২. ইউজার লগইন
+        const oldLogin = document.getElementById("loginForm");
+        if (oldLogin) {
+            const newLogin = oldLogin.cloneNode(true);
+            oldLogin.parentNode.replaceChild(newLogin, oldLogin);
+            newLogin.addEventListener("submit", async function (e) {
+                e.preventDefault();
+                const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+                const pass = document.getElementById("loginPass").value;
+                const msgEl = document.getElementById("authMsg");
+                if (msgEl) { msgEl.style.color = "#00d2ff"; msgEl.textContent = "⏳ Signing in..."; }
+                try {
+                    const cred = await signInWithEmailAndPassword(auth, email, pass);
+                    const snap = await getDoc(doc(db, "users", cred.user.uid));
+                    const profile = snap.exists() ? snap.data() : { uid: cred.user.uid, name: email.split("@")[0], email, phone: "" };
+                    localStorage.setItem("tt_active_user", JSON.stringify(profile));
+                    closeAuthModal();
+                    updateViewByAuth();
+                } catch (err) {
+                    if (msgEl) { msgEl.style.color = "#ef4444"; msgEl.textContent = "❌ Wrong email or password!"; }
+                }
+            });
+        }
 
-  // ৩. কাস্টমার অর্ডার সাবমিট (Firestore-এ Pending হিসেবে জমা হবে)
-  const oldOrder = document.getElementById("orderForm");
-  if (oldOrder) {
-    const newOrder = oldOrder.cloneNode(true);
-    oldOrder.parentNode.replaceChild(newOrder, oldOrder);
-    newOrder.addEventListener("submit", async function (e) {
-      e.preventDefault();
-      const activeUser = JSON.parse(localStorage.getItem("tt_active_user") || "{}");
-      const clientName = document.getElementById("clientName").value.trim();
-      const clientContact = document.getElementById("clientContact").value.trim();
-      const service = document.getElementById("selectedService").value.trim();
-      const details = document.getElementById("projectDetails").value.trim();
-      const paymentMethod = document.getElementById("paymentMethod").value;
-      const trxId = document.getElementById("trxId").value.trim() || "Not Paid Yet";
+        // ৩. অর্ডার সাবমিট (ইউজারের নাম, প্রোডাক্ট, টাকা, অ্যাকাউন্ট নম্বর, TrxID, তারিখ ও ডিটেইলসসহ)
+        const oldOrder = document.getElementById("orderForm");
+        if (oldOrder) {
+            const newOrder = oldOrder.cloneNode(true);
+            oldOrder.parentNode.replaceChild(newOrder, oldOrder);
+            newOrder.addEventListener("submit", async function (e) {
+                e.preventDefault();
+                const activeUser = JSON.parse(localStorage.getItem("tt_active_user") || "{}");
+                const clientName = document.getElementById("clientName").value.trim();
+                const clientContact = document.getElementById("clientContact").value.trim();
+                const service = document.getElementById("selectedService").value.trim();
+                const details = document.getElementById("projectDetails").value.trim();
+                const amount = (document.getElementById("orderAmount") && document.getElementById("orderAmount").value.trim()) || "Not Specified";
+                const senderAccount = (document.getElementById("senderAccount") && document.getElementById("senderAccount").value.trim()) || "Not Provided";
+                const paymentMethod = document.getElementById("paymentMethod").value;
+                const trxId = document.getElementById("trxId").value.trim() || "Not Paid Yet";
+                const orderDate = new Date().toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" });
 
-      try {
-        await addDoc(collection(db, "orders"), {
-          userEmail: activeUser.email || clientContact,
-          clientName,
-          clientContact,
-          service,
-          details,
-          paymentMethod,
-          trxId,
-          status: "Pending",
-          createdAt: new Date().toLocaleString()
+                try {
+                    await addDoc(collection(db, "orders"), {
+                        userEmail: activeUser.email || clientContact,
+                        clientName,
+                        clientContact,
+                        service,
+                        amount,
+                        paymentMethod,
+                        senderAccount,
+                        trxId,
+                        details,
+                        orderDate,
+                        status: "Pending",
+                        createdAt: new Date().toISOString()
+                    });
+                    alert("✅ Order submitted with full details!");
+                    if (typeof window.loadMyOrders === "function") window.loadMyOrders();
+                } catch (err) {
+                    console.error("Order save error:", err);
+                }
+
+                const msg =
+                    `*New Order - tahmidtech.*%0A-------------------------%0A` +
+                    `*User Name:* ${encodeURIComponent(clientName)}%0A` +
+                    `*Contact:* ${encodeURIComponent(clientContact)}%0A` +
+                    `*Product / Service:* ${encodeURIComponent(service)}%0A` +
+                    `*Amount:* ${encodeURIComponent(amount)}%0A` +
+                    `*Payment Method:* ${encodeURIComponent(paymentMethod)}%0A` +
+                    `*From Account:* ${encodeURIComponent(senderAccount)}%0A` +
+                    `*TrxID:* ${encodeURIComponent(trxId)}%0A` +
+                    `*Order Date:* ${encodeURIComponent(orderDate)}%0A` +
+                    `*Details:* ${encodeURIComponent(details)}`;
+                window.open(`https://wa.me/${siteData.settings.whatsapp}?text=${msg}`, "_blank");
+            });
+        }
+
+        // ৪. অ্যাডমিন প্যানেলে অর্ডারের সম্পূর্ণ তথ্য + Approve / Decline বাটন ও Users লোড করা
+        window.refreshAdminFirebaseData = async function () {
+            const ordersListEl = document.getElementById("adminOrdersList");
+            const usersListEl = document.getElementById("adminUsersList");
+            try {
+                const orderSnap = await getDocs(collection(db, "orders"));
+                let orders = [];
+                orderSnap.forEach((d) => orders.push({ id: d.id, ...d.data() }));
+
+                const pendingCount = orders.filter((o) => o.status === "Pending").length;
+                if (document.getElementById("pendingOrdersBadge")) {
+                    document.getElementById("pendingOrdersBadge").textContent = pendingCount;
+                }
+
+                if (ordersListEl) {
+                    ordersListEl.innerHTML = orders.length === 0
+                        ? `<p style="color:#94a3b8; font-size:13px;">No orders received yet.</p>`
+                        : orders.map((o) => `
+                            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:14px; flex-wrap:wrap; padding:14px; border:1px solid #1e293b; border-radius:10px; margin-bottom:12px; background:#080d19;">
+                                <div style="line-height:1.65;">
+                                    <strong style="color:#fff; font-size:15px;">🛍️ ${o.service} <span style="color:${o.status === 'Approved' ? '#1dbf73' : o.status === 'Declined' ? '#ef4444' : '#f59e0b'};">[${o.status}]</span></strong><br>
+                                    <span style="color:#e2e8f0; font-size:13px;">👤 <strong>User:</strong> ${o.clientName} (${o.clientContact})</span><br>
+                                    <span style="color:#1dbf73; font-size:13px;">💰 <strong>Amount:</strong> ${o.amount || "N/A"} | 🏦 <strong>Account:</strong> ${o.paymentMethod} — <strong>${o.senderAccount || "N/A"}</strong></span><br>
+                                    <span style="color:#00d2ff; font-size:13px;">🧾 <strong>TrxID:</strong> ${o.trxId} | 📅 <strong>Order Date:</strong> ${o.orderDate || o.createdAt || "N/A"}</span><br>
+                                    <span style="color:#94a3b8; font-size:12.5px;">📝 <strong>Details:</strong> ${o.details}</span>
+                                </div>
+                                <div style="display:flex; gap:8px; flex-shrink:0;">
+                                    <button type="button" style="background:#1dbf73; color:#fff; border:0; padding:8px 14px; border-radius:6px; font-weight:700; cursor:pointer;" onclick="updateOrderStatus('${o.id}', 'Approved')">✅ Approve</button>
+                                    <button type="button" style="background:#ef4444; color:#fff; border:0; padding:8px 14px; border-radius:6px; font-weight:700; cursor:pointer;" onclick="updateOrderStatus('${o.id}', 'Declined')">❌ Decline</button>
+                                </div>
+                            </div>
+                        `).join("");
+                }
+
+                const userSnap = await getDocs(collection(db, "users"));
+                let users = [];
+                userSnap.forEach((d) => users.push(d.data()));
+
+                if (document.getElementById("totalUsersBadge")) {
+                    document.getElementById("totalUsersBadge").textContent = users.length;
+                }
+
+                if (usersListEl) {
+                    usersListEl.innerHTML = users.length === 0
+                        ? `<p style="color:#94a3b8; font-size:13px;">No registered users yet.</p>`
+                        : users.map((u, i) => `
+                            <div class="admin-item-row">
+                                <div class="admin-item-info">
+                                    <strong>#${i + 1} — ${u.name}</strong>
+                                    <span>📧 ${u.email} | 📱 ${u.phone || "N/A"}</span>
+                                    <span>📅 Joined: ${u.joinedAt || "Recently"}</span>
+                                </div>
+                            </div>
+                        `).join("");
+                }
+            } catch (err) {
+                if (ordersListEl) ordersListEl.innerHTML = `<p style="color:#ef4444;">❌ Firestore error: ${err.message}</p>`;
+            }
+        };
+
+        // ৫. অ্যাডমিনের Approve / Decline বাটনে ক্লিক করলে স্ট্যাটাস আপডেট হবে
+        window.updateOrderStatus = async function (orderId, newStatus) {
+            try {
+                await updateDoc(doc(db, "orders", orderId), { status: newStatus });
+                alert(`✅ Order marked as ${newStatus}!`);
+                window.refreshAdminFirebaseData();
+            } catch (err) {
+                alert("❌ Failed: " + err.message);
+            }
+        };
+
+        // ৬. কাস্টমারের নিজের অর্ডারের সম্পূর্ণ তথ্য ও স্ট্যাটাস দেখা
+        window.loadMyOrders = async function () {
+            const myListEl = document.getElementById("myOrdersList");
+            if (!myListEl) return;
+            const activeUser = JSON.parse(localStorage.getItem("tt_active_user") || "{}");
+            if (!activeUser.email) return;
+            try {
+                const snap = await getDocs(collection(db, "orders"));
+                let myOrders = [];
+                snap.forEach((d) => {
+                    const data = d.data();
+                    if (data.userEmail === activeUser.email) myOrders.push(data);
+                });
+                myListEl.innerHTML = myOrders.length === 0
+                    ? `<p style="font-size:13.5px; color:var(--muted); margin-top:12px;">You have not placed any orders yet.</p>`
+                    : myOrders.map((o) => `
+                        <div class="my-order-card">
+                            <div>
+                                <strong style="color:var(--dark); font-size:15px;">${o.service}</strong>
+                                <p style="font-size:12.5px; color:var(--muted);">User: ${o.clientName} | Amount: ${o.amount || "N/A"} | Account: ${o.paymentMethod} (${o.senderAccount || "N/A"}) | TrxID: <strong>${o.trxId}</strong> | Date: ${o.orderDate || ""}</p>
+                            </div>
+                            <span style="font-weight:700; color:${o.status === 'Approved' ? '#1dbf73' : o.status === 'Declined' ? '#ef4444' : '#f59e0b'};">${o.status}</span>
+                        </div>
+                    `).join("");
+            } catch (err) {
+                console.error(err);
+            }
+        };
+
+        window.logoutUser = async function () {
+            await signOut(auth);
+            localStorage.removeItem("tt_active_user");
+            updateViewByAuth();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        };
+
+        onAuthStateChanged(auth, async (user) => {
+            if (user) {
+                const snap = await getDoc(doc(db, "users", user.uid));
+                if (snap.exists()) localStorage.setItem("tt_active_user", JSON.stringify(snap.data()));
+                updateViewByAuth();
+            }
         });
-        alert("✅ Order submitted! Waiting for Admin TrxID verification.");
-        if (typeof window.loadMyOrders === "function") window.loadMyOrders();
-      } catch (err) {
-        console.error("Order save error:", err);
-      }
-
-      const msg =
-        `*New Order - tahmidtech.*%0A-------------------------%0A` +
-        `*Client:* ${encodeURIComponent(clientName)}%0A` +
-        `*Contact:* ${encodeURIComponent(clientContact)}%0A` +
-        `*Service:* ${encodeURIComponent(service)}%0A` +
-        `*Payment:* ${encodeURIComponent(paymentMethod)}%0A` +
-        `*TrxID:* ${encodeURIComponent(trxId)}%0A` +
-        `*Details:* ${encodeURIComponent(details)}`;
-      window.open(`https://wa.me/${siteData.settings.whatsapp}?text=${msg}`, "_blank");
-    });
-  }
-
-  // ৪. অ্যাডমিন প্যানেলে Orders (Approve / Decline) এবং Total Users লোড করা
-  window.refreshAdminFirebaseData = async function () {
-    const ordersListEl = document.getElementById("adminOrdersList");
-    const usersListEl = document.getElementById("adminUsersList");
-    try {
-      const orderSnap = await getDocs(collection(db, "orders"));
-      let orders = [];
-      orderSnap.forEach((d) => orders.push({ id: d.id, ...d.data() }));
-
-      const pendingCount = orders.filter((o) => o.status === "Pending").length;
-      const approvedCount = orders.filter((o) => o.status === "Approved").length;
-
-      if (document.getElementById("kpiTotalOrders")) {
-        document.getElementById("kpiTotalOrders").textContent = orders.length;
-        document.getElementById("kpiPendingOrders").textContent = pendingCount;
-        document.getElementById("kpiApprovedOrders").textContent = approvedCount;
-        document.getElementById("pendingOrdersBadge").textContent = pendingCount;
-      }
-
-      if (ordersListEl) {
-        ordersListEl.innerHTML = orders.length === 0
-          ? `<p style="color:#94a3b8; font-size:13px;">No orders received yet.</p>`
-          : orders.map((o) => `
-            <div class="admin-item-row">
-              <div class="admin-item-info">
-                <strong>${o.service} <span style="color:${o.status === 'Approved' ? '#1dbf73' : o.status === 'Declined' ? '#ef4444' : '#f59e0b'};">[${o.status}]</span></strong>
-                <span>👤 ${o.clientName} (${o.clientContact}) | 🕒 ${o.createdAt || ""}</span>
-                <span style="color:#00d2ff;">💳 ${o.paymentMethod} | TrxID: <strong>${o.trxId}</strong></span>
-                <span>📝 ${o.details}</span>
-              </div>
-              <div class="admin-actions">
-                <button type="button" class="btn-sm" style="background:#1dbf73; color:#fff;" onclick="updateOrderStatus('${o.id}', 'Approved')">✅ Approve</button>
-                <button type="button" class="btn-sm" style="background:#ef4444; color:#fff;" onclick="updateOrderStatus('${o.id}', 'Declined')">❌ Decline</button>
-              </div>
-            </div>
-          `).join("");
-      }
-
-      const userSnap = await getDocs(collection(db, "users"));
-      let users = [];
-      userSnap.forEach((d) => users.push(d.data()));
-
-      if (document.getElementById("kpiTotalUsersCount")) {
-        document.getElementById("kpiTotalUsersCount").textContent = users.length;
-        document.getElementById("totalUsersBadge").textContent = users.length;
-      }
-
-      if (usersListEl) {
-        usersListEl.innerHTML = users.length === 0
-          ? `<p style="color:#94a3b8; font-size:13px;">No registered users yet.</p>`
-          : users.map((u, i) => `
-            <div class="admin-item-row">
-              <div class="admin-item-info">
-                <strong>#${i + 1} — ${u.name}</strong>
-                <span>📧 ${u.email} | 📱 ${u.phone || "N/A"}</span>
-                <span>📅 Joined: ${u.joinedAt || "Recently"}</span>
-              </div>
-            </div>
-          `).join("");
-      }
-    } catch (err) {
-      if (ordersListEl) ordersListEl.innerHTML = `<p style="color:#ef4444;">❌ Firestore error: ${err.message}</p>`;
-    }
-  };
-
-  // ৫. অ্যাডমিনের Approve / Decline বাটনে ক্লিক করলে স্ট্যাটাস আপডেট হবে
-  window.updateOrderStatus = async function (orderId, newStatus) {
-    try {
-      await updateDoc(doc(db, "orders", orderId), { status: newStatus });
-      alert(`✅ Order marked as ${newStatus}!`);
-      window.refreshAdminFirebaseData();
-    } catch (err) {
-      alert("❌ Failed: " + err.message);
-    }
-  };
-
-  // ৬. কাস্টমারের নিজের অর্ডারের স্ট্যাটাস দেখা
-  window.loadMyOrders = async function () {
-    const myListEl = document.getElementById("myOrdersList");
-    if (!myListEl) return;
-    const activeUser = JSON.parse(localStorage.getItem("tt_active_user") || "{}");
-    if (!activeUser.email) return;
-    try {
-      const snap = await getDocs(collection(db, "orders"));
-      let myOrders = [];
-      snap.forEach((d) => {
-        const data = d.data();
-        if (data.userEmail === activeUser.email) myOrders.push(data);
-      });
-      myListEl.innerHTML = myOrders.length === 0
-        ? `<p style="font-size:13.5px; color:var(--muted); margin-top:12px;">You have not placed any orders yet.</p>`
-        : myOrders.map((o) => `
-          <div class="my-order-card">
-            <div>
-              <strong style="color:var(--dark); font-size:15px;">${o.service}</strong>
-              <p style="font-size:12.5px; color:var(--muted);">Payment: ${o.paymentMethod} | TrxID: <strong>${o.trxId}</strong></p>
-            </div>
-            <span style="font-weight:700; color:${o.status === 'Approved' ? '#1dbf73' : o.status === 'Declined' ? '#ef4444' : '#f59e0b'};">${o.status}</span>
-          </div>
-        `).join("");
-    } catch (err) {
-      console.error(err);
-    }
-  };
-
-  // লগআউট
-  window.logoutUser = async function () {
-    await signOut(auth);
-    localStorage.removeItem("tt_active_user");
-    updateViewByAuth();
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
-
-  onAuthStateChanged(auth, async (user) => {
-    if (user) {
-      const snap = await getDoc(doc(db, "users", user.uid));
-      if (snap.exists()) localStorage.setItem("tt_active_user", JSON.stringify(snap.data()));
-      updateViewByAuth();
-    }
-  });
-</script>
+    </script>
 
 </body>
 
 </html>
+
 
