@@ -5,9 +5,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>tahmidtech. | Digital & IT Services Marketplace</title>
+    <title>tahmidtech. | Digital Innovation, Software & IT Solutions</title>
     <meta name="description"
-        content="Find top web development, app development, custom software, UI/UX design, cybersecurity, and AI automation services at tahmidtech.">
+        content="tahmidtech. is a modern digital agency and software marketplace founded by Tahmeed Hossain — delivering websites, mobile apps, custom software, cybersecurity, and AI solutions.">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,7 +15,7 @@
 
     <style>
         /* =========================
-           GLOBAL & LIGHT/DARK THEME
+           GLOBAL & THEME VARIABLES
         ========================= */
         * {
             margin: 0;
@@ -30,6 +30,10 @@
             --card-bg: #ffffff;
             --green: #1dbf73;
             --green-dark: #19a463;
+            --cyber-blue: #00d2ff;
+            --deep-navy: #080d19;
+            --navy-card: #0f172a;
+            --navy-border: #1e293b;
             --dark: #222325;
             --text: #404145;
             --muted: #62646a;
@@ -52,14 +56,19 @@
 
         body {
             font-family: 'Inter', sans-serif;
-            background: var(--bg);
-            color: var(--text);
-            line-height: 1.6;
+            background: var(--deep-navy);
+            color: #e2e8f0;
+            line-height: 1.65;
             transition: background .25s ease, color .25s ease;
         }
 
+        body.member-logged-in {
+            background: var(--bg);
+            color: var(--text);
+        }
+
         .container {
-            width: min(1240px, 92%);
+            width: min(1220px, 92%);
             margin: auto;
         }
 
@@ -75,10 +84,444 @@
             font-family: inherit;
         }
 
-        /* =========================
-           HEADER & TOP NAVBAR
-        ========================= */
-        header {
+        /* =========================================================
+           PART 1: PUBLIC LANDING PAGE (BEFORE LOGIN)
+        ========================================================= */
+        #publicLandingView {
+            min-height: 100vh;
+            background: radial-gradient(circle at 80% 15%, rgba(0, 210, 255, 0.12), transparent 40%),
+                        radial-gradient(circle at 15% 65%, rgba(29, 191, 115, 0.10), transparent 45%),
+                        #080d19;
+            color: #f8fafc;
+        }
+
+        .pub-header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(8, 13, 25, 0.88);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid #1e293b;
+        }
+
+        .pub-nav {
+            height: 76px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .pub-logo {
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            color: #ffffff;
+        }
+
+        .pub-logo span {
+            color: #00d2ff;
+        }
+
+        .pub-nav-links {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+        }
+
+        .pub-nav-btn {
+            background: transparent;
+            border: 0;
+            color: #cbd5e1;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: .2s;
+            padding: 6px 4px;
+        }
+
+        .pub-nav-btn:hover,
+        .pub-nav-btn.active {
+            color: #00d2ff;
+        }
+
+        .pub-auth-btn {
+            background: linear-gradient(135deg, #00d2ff 0%, #1dbf73 100%);
+            color: #06101f;
+            border: 0;
+            padding: 10px 22px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 18px rgba(0, 210, 255, 0.25);
+            transition: .2s;
+        }
+
+        .pub-auth-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 24px rgba(0, 210, 255, 0.4);
+        }
+
+        .pub-hero {
+            padding: 64px 0 55px;
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            align-items: center;
+            gap: 44px;
+        }
+
+        .pub-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(0, 210, 255, 0.12);
+            border: 1px solid rgba(0, 210, 255, 0.35);
+            color: #38bdf8;
+            padding: 6px 14px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 18px;
+        }
+
+        .pub-hero h1 {
+            font-size: clamp(32px, 4.5vw, 50px);
+            font-weight: 800;
+            line-height: 1.15;
+            letter-spacing: -1.2px;
+            margin-bottom: 18px;
+            color: #ffffff;
+        }
+
+        .pub-hero h1 span {
+            background: linear-gradient(90deg, #00d2ff, #1dbf73);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .pub-hero p {
+            font-size: 16px;
+            color: #94a3b8;
+            margin-bottom: 28px;
+            max-width: 580px;
+        }
+
+        .pub-hero-btns {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .btn-pub-outline {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid #334155;
+            color: #f8fafc;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 14.5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .btn-pub-outline:hover {
+            border-color: #00d2ff;
+            color: #00d2ff;
+        }
+
+        .founder-card {
+            background: linear-gradient(160deg, #0f172a 0%, #131c31 100%);
+            border: 1px solid #1e293b;
+            border-radius: 20px;
+            padding: 26px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.45);
+        }
+
+        .founder-top-row {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            margin-bottom: 18px;
+        }
+
+        .founder-img-wrap {
+            width: 115px;
+            height: 115px;
+            flex-shrink: 0;
+            border-radius: 50%;
+            padding: 4px;
+            background: linear-gradient(135deg, #00d2ff, #1dbf73);
+            box-shadow: 0 0 24px rgba(0, 210, 255, 0.25);
+        }
+
+        .founder-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            background: #080d19;
+            display: block;
+        }
+
+        .founder-card h3 {
+            font-size: 21px;
+            color: #ffffff;
+            font-weight: 700;
+        }
+
+        .founder-role {
+            color: #00d2ff;
+            font-size: 13px;
+            font-weight: 600;
+            margin: 3px 0 6px;
+        }
+
+        .founder-bio {
+            font-size: 13px;
+            color: #94a3b8;
+            line-height: 1.5;
+        }
+
+        .qual-box {
+            background: rgba(8, 13, 25, 0.72);
+            border: 1px solid #1e293b;
+            border-radius: 12px;
+            padding: 15px 16px;
+            margin-top: 14px;
+        }
+
+        .qual-box h4 {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: #1dbf73;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .qual-list {
+            list-style: none;
+            display: grid;
+            gap: 8px;
+        }
+
+        .qual-list li {
+            font-size: 13px;
+            color: #e2e8f0;
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            line-height: 1.45;
+        }
+
+        .qual-list li span.q-icon {
+            color: #00d2ff;
+            flex-shrink: 0;
+        }
+
+        .skill-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid #1e293b;
+        }
+
+        .skill-chip {
+            background: rgba(0, 210, 255, 0.1);
+            border: 1px solid rgba(0, 210, 255, 0.25);
+            color: #7dd3fc;
+            font-size: 11.5px;
+            font-weight: 600;
+            padding: 3px 10px;
+            border-radius: 20px;
+        }
+
+        .pub-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin: 10px 0 60px;
+        }
+
+        .stat-card {
+            background: #0f172a;
+            border: 1px solid #1e293b;
+            border-radius: 14px;
+            padding: 24px 20px;
+            text-align: center;
+        }
+
+        .stat-card h2 {
+            font-size: 32px;
+            font-weight: 800;
+            color: #00d2ff;
+            margin-bottom: 4px;
+        }
+
+        .stat-card p {
+            font-size: 13.5px;
+            color: #94a3b8;
+        }
+
+        .pub-section {
+            padding: 60px 0;
+            border-top: 1px solid #1e293b;
+        }
+
+        .pub-sec-head {
+            text-align: center;
+            max-width: 680px;
+            margin: 0 auto 42px;
+        }
+
+        .pub-sec-head h2 {
+            font-size: 32px;
+            font-weight: 800;
+            color: #ffffff;
+            margin-bottom: 10px;
+        }
+
+        .pub-sec-head p {
+            color: #94a3b8;
+            font-size: 15px;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .about-box {
+            background: #0f172a;
+            border: 1px solid #1e293b;
+            border-radius: 14px;
+            padding: 28px;
+            transition: .25s;
+        }
+
+        .about-box:hover {
+            border-color: #00d2ff;
+            transform: translateY(-4px);
+        }
+
+        .about-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 10px;
+            background: rgba(0, 210, 255, 0.12);
+            display: grid;
+            place-items: center;
+            font-size: 24px;
+            margin-bottom: 16px;
+        }
+
+        .about-box h3 {
+            font-size: 18px;
+            color: #ffffff;
+            margin-bottom: 10px;
+        }
+
+        .about-box p {
+            font-size: 14px;
+            color: #94a3b8;
+        }
+
+        .faq-list {
+            max-width: 820px;
+            margin: auto;
+            display: grid;
+            gap: 14px;
+        }
+
+        .faq-item {
+            background: #0f172a;
+            border: 1px solid #1e293b;
+            border-radius: 12px;
+            padding: 18px 22px;
+            cursor: pointer;
+        }
+
+        .faq-q {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            font-size: 15.5px;
+            color: #f8fafc;
+        }
+
+        .faq-a {
+            display: none;
+            margin-top: 10px;
+            font-size: 14px;
+            color: #94a3b8;
+            border-top: 1px solid #1e293b;
+            padding-top: 10px;
+        }
+
+        .faq-item.open .faq-a {
+            display: block;
+        }
+
+        .pub-footer {
+            background: #050811;
+            border-top: 1px solid #1e293b;
+            padding: 50px 0 30px;
+            margin-top: 40px;
+        }
+
+        .pub-footer-grid {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr 1fr;
+            gap: 35px;
+            margin-bottom: 30px;
+        }
+
+        .pub-footer h4 {
+            color: #ffffff;
+            font-size: 15px;
+            margin-bottom: 14px;
+        }
+
+        .pub-footer p,
+        .pub-footer li {
+            font-size: 13.5px;
+            color: #94a3b8;
+            list-style: none;
+            margin-bottom: 8px;
+        }
+
+        .pay-badges {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+
+        .pay-tag {
+            background: #0f172a;
+            border: 1px solid #1e293b;
+            color: #e2e8f0;
+            padding: 5px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        /* =========================================================
+           PART 2: MEMBER MARKETPLACE DASHBOARD (AFTER LOGIN)
+        ========================================================= */
+        #memberMarketplaceView {
+            display: none;
+        }
+
+        header.mkt-header {
             position: sticky;
             top: 0;
             z-index: 1000;
@@ -109,11 +552,6 @@
             cursor: pointer;
             padding: 4px 6px;
             border-radius: 6px;
-            transition: .2s;
-        }
-
-        .hamburger-btn:hover {
-            background: var(--surface);
         }
 
         .logo {
@@ -130,16 +568,12 @@
 
         .header-search {
             flex: 1;
-            max-width: 440px;
+            max-width: 420px;
             display: flex;
             border: 1px solid var(--border);
             border-radius: 6px;
             overflow: hidden;
             background: var(--input-bg);
-        }
-
-        .header-search:focus-within {
-            border-color: var(--green);
         }
 
         .header-search input {
@@ -168,7 +602,7 @@
         .nav-right {
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 10px;
             white-space: nowrap;
         }
 
@@ -177,7 +611,8 @@
             font-weight: 600;
             color: var(--muted);
             cursor: pointer;
-            transition: .2s;
+            background: transparent;
+            border: 0;
         }
 
         .nav-link:hover {
@@ -197,13 +632,6 @@
             font-size: 13px;
             font-weight: 600;
             cursor: pointer;
-            transition: .2s;
-        }
-
-        .theme-toggle:hover,
-        .admin-nav-btn:hover {
-            border-color: var(--green);
-            color: var(--green);
         }
 
         .admin-nav-btn.logged-in {
@@ -212,39 +640,8 @@
             color: var(--green);
         }
 
-        .btn-signin {
-            background: transparent;
-            border: 0;
-            font-size: 14px;
-            font-weight: 600;
-            color: var(--dark);
-            cursor: pointer;
-        }
-
-        .btn-signin:hover {
-            color: var(--green);
-        }
-
-        .btn-join {
-            background: transparent;
-            border: 1px solid var(--dark);
-            color: var(--dark);
-            padding: 8px 16px;
-            border-radius: 5px;
-            font-size: 14px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: .2s;
-        }
-
-        .btn-join:hover {
-            background: var(--green);
-            border-color: var(--green);
-            color: #ffffff;
-        }
-
         .user-badge {
-            display: none;
+            display: inline-flex;
             align-items: center;
             gap: 8px;
             background: rgba(29, 191, 115, 0.14);
@@ -257,14 +654,11 @@
 
         .logout-btn {
             color: #ef4444;
-            font-weight: 600;
+            font-weight: 700;
             cursor: pointer;
             margin-left: 4px;
         }
 
-        /* =========================
-           CATEGORY BAR & MEGA DROPDOWN
-        ========================= */
         .category-bar {
             border-top: 1px solid var(--border);
             background: var(--bg);
@@ -290,7 +684,6 @@
             cursor: pointer;
             padding-bottom: 4px;
             border-bottom: 2px solid transparent;
-            transition: .2s;
         }
 
         .category-list button:hover,
@@ -340,7 +733,6 @@
             color: var(--muted);
             padding: 6px 0;
             cursor: pointer;
-            transition: .15s;
         }
 
         .mega-col li:hover {
@@ -348,9 +740,6 @@
             text-decoration: underline;
         }
 
-        /* =========================
-           LEFT SIDEBAR DRAWER (☰)
-        ========================= */
         .drawer-backdrop {
             display: none;
             position: fixed;
@@ -374,7 +763,6 @@
             padding: 24px;
             overflow-y: auto;
             transition: left .28s ease;
-            box-shadow: 4px 0 25px rgba(0, 0, 0, 0.2);
         }
 
         .side-drawer.open {
@@ -398,7 +786,6 @@
             text-transform: uppercase;
             color: var(--muted);
             margin-bottom: 10px;
-            letter-spacing: 0.6px;
         }
 
         .drawer-section a,
@@ -415,19 +802,11 @@
             cursor: pointer;
         }
 
-        .drawer-section a:hover,
-        .drawer-section button:hover {
-            color: var(--green);
-        }
-
-        /* =========================
-           HERO BANNER
-        ========================= */
         .hero-banner {
             margin: 26px auto;
             background: linear-gradient(125deg, #0a4226 0%, #0d5c36 55%, #167a48 100%);
             border-radius: 16px;
-            padding: 50px;
+            padding: 46px;
             color: #ffffff;
             display: grid;
             grid-template-columns: 1.3fr .7fr;
@@ -436,18 +815,16 @@
         }
 
         .hero-banner h1 {
-            font-size: clamp(30px, 4.5vw, 46px);
+            font-size: clamp(28px, 4.2vw, 44px);
             line-height: 1.18;
             font-weight: 700;
-            margin-bottom: 16px;
-            letter-spacing: -1px;
+            margin-bottom: 14px;
         }
 
         .hero-banner p {
-            font-size: 15.5px;
+            font-size: 15px;
             color: #d8f3e5;
-            margin-bottom: 24px;
-            max-width: 550px;
+            margin-bottom: 22px;
         }
 
         .hero-search-box {
@@ -474,7 +851,6 @@
             border: 0;
             padding: 0 24px;
             font-weight: 600;
-            font-size: 14px;
             cursor: pointer;
         }
 
@@ -492,25 +868,13 @@
             border-radius: 20px;
             font-size: 12px;
             cursor: pointer;
-            transition: .2s;
-        }
-
-        .tag-pill:hover {
-            background: #ffffff;
-            color: #0a4226;
         }
 
         .hero-card-preview {
             background: rgba(255, 255, 255, 0.12);
-            backdrop-filter: blur(10px);
             border: 1px solid rgba(255, 255, 255, 0.25);
             border-radius: 14px;
             padding: 24px;
-        }
-
-        .hero-card-preview h3 {
-            font-size: 17px;
-            margin-bottom: 10px;
         }
 
         .hero-card-preview ul {
@@ -523,60 +887,8 @@
             padding: 5px 0;
         }
 
-        /* =========================
-           BUSINESS SOLUTIONS STRIP
-        ========================= */
-        .solutions-strip {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 16px;
-            margin-bottom: 20px;
-        }
-
-        .sol-box {
-            border: 1px solid var(--border);
-            background: var(--card-bg);
-            border-radius: 10px;
-            padding: 18px;
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            cursor: pointer;
-            transition: .2s;
-        }
-
-        .sol-box:hover {
-            border-color: var(--green);
-            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
-        }
-
-        .sol-icon {
-            width: 44px;
-            height: 44px;
-            border-radius: 8px;
-            background: rgba(29, 191, 115, 0.14);
-            display: grid;
-            place-items: center;
-            font-size: 22px;
-            flex-shrink: 0;
-        }
-
-        .sol-box strong {
-            display: block;
-            font-size: 14px;
-            color: var(--dark);
-        }
-
-        .sol-box span {
-            font-size: 12px;
-            color: var(--muted);
-        }
-
-        /* =========================
-           SECTIONS & GIG CARDS
-        ========================= */
-        section {
-            padding: 50px 0;
+        section.mkt-sec {
+            padding: 46px 0;
         }
 
         .sec-header {
@@ -614,7 +926,6 @@
             flex-direction: column;
             justify-content: space-between;
             transition: .25s;
-            position: relative;
         }
 
         .gig-card:hover {
@@ -623,27 +934,41 @@
         }
 
         .gig-thumb {
-            height: 155px;
+            height: 165px;
             display: grid;
             place-items: center;
-            padding: 20px;
             position: relative;
+            overflow: hidden;
+        }
+
+        .gig-thumb img.product-cover {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform .3s ease;
+        }
+
+        .gig-card:hover .gig-thumb img.product-cover {
+            transform: scale(1.05);
         }
 
         .gig-thumb .emoji-art {
-            font-size: 50px;
+            font-size: 48px;
         }
 
         .gig-badge {
             position: absolute;
             top: 12px;
             left: 12px;
+            z-index: 2;
             background: rgba(255, 255, 255, 0.94);
             color: #222325;
             font-size: 11px;
             font-weight: 700;
             padding: 3px 9px;
             border-radius: 4px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.12);
         }
 
         .bg-mint { background: linear-gradient(135deg, #c6ead7, #9bd7b8); }
@@ -749,11 +1074,6 @@
             cursor: pointer;
         }
 
-        .btn-order-gig:hover {
-            background: var(--green-dark);
-        }
-
-        /* Quick Admin Controls on Cards when Admin is Logged In */
         .card-admin-bar {
             display: none;
             background: #111827;
@@ -776,19 +1096,6 @@
             cursor: pointer;
         }
 
-        .btn-edit-card {
-            background: #3b82f6;
-            color: #fff;
-        }
-
-        .btn-del-card {
-            background: #ef4444;
-            color: #fff;
-        }
-
-        /* =========================
-           LIVE PORTFOLIO SECTION
-        ========================= */
         .portfolio-bg {
             background: var(--surface);
             border-top: 1px solid var(--border);
@@ -812,10 +1119,10 @@
         }
 
         .work-banner {
-            height: 155px;
+            height: 150px;
             display: grid;
             place-items: center;
-            font-size: 52px;
+            font-size: 50px;
         }
 
         .work-content {
@@ -847,20 +1154,12 @@
         }
 
         .btn-live {
-            background: #222325;
+            background: var(--green);
             color: #ffffff;
             padding: 8px 15px;
             border-radius: 5px;
             font-size: 13px;
             font-weight: 600;
-        }
-
-        body.dark-mode .btn-live {
-            background: var(--green);
-        }
-
-        .btn-live:hover {
-            background: var(--green-dark);
         }
 
         .btn-similar {
@@ -872,9 +1171,6 @@
             font-weight: 600;
         }
 
-        /* =========================
-           ORDER & PAYMENT SECTION
-        ========================= */
         .order-wrapper {
             display: grid;
             grid-template-columns: .9fr 1.1fr;
@@ -889,12 +1185,6 @@
             font-size: 24px;
             color: var(--dark);
             margin-bottom: 12px;
-        }
-
-        .order-left p {
-            color: var(--muted);
-            font-size: 14.5px;
-            margin-bottom: 16px;
         }
 
         .info-list {
@@ -929,17 +1219,13 @@
         }
 
         .copy-btn {
-            background: #222325;
+            background: var(--green);
             color: #ffffff;
             border: 0;
             padding: 6px 12px;
             border-radius: 5px;
             font-size: 12px;
             cursor: pointer;
-        }
-
-        body.dark-mode .copy-btn {
-            background: var(--green);
         }
 
         .order-form {
@@ -960,17 +1246,6 @@
             outline: none;
         }
 
-        .order-form input:focus,
-        .order-form textarea:focus,
-        .order-form select:focus {
-            border-color: var(--green);
-        }
-
-        .order-form textarea {
-            min-height: 100px;
-            resize: vertical;
-        }
-
         .form-row-2 {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -988,19 +1263,13 @@
             cursor: pointer;
         }
 
-        .btn-submit-wa:hover {
-            background: var(--green-dark);
-        }
-
-        /* =========================
-           MODALS (AUTH, BRIEF & ADMIN PANEL)
-        ========================= */
+        /* MODALS */
         .modal-overlay {
             display: none;
             position: fixed;
             inset: 0;
-            background: rgba(0, 0, 0, 0.72);
-            z-index: 2000;
+            background: rgba(0, 0, 0, 0.78);
+            z-index: 3000;
             place-items: center;
             padding: 16px;
             overflow-y: auto;
@@ -1012,24 +1281,25 @@
 
         .auth-box {
             width: min(440px, 100%);
-            background: var(--card-bg);
-            border: 1px solid var(--border);
-            border-radius: 12px;
+            background: #0f172a;
+            border: 1px solid #1e293b;
+            color: #f8fafc;
+            border-radius: 14px;
             padding: 28px;
             position: relative;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55);
         }
 
         .admin-panel-box {
             width: min(820px, 100%);
             max-height: 90vh;
             overflow-y: auto;
-            background: var(--card-bg);
-            border: 1px solid var(--border);
+            background: #0f172a;
+            border: 1px solid #1e293b;
+            color: #f8fafc;
             border-radius: 14px;
             padding: 26px;
             position: relative;
-            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
         }
 
         .close-modal {
@@ -1039,14 +1309,14 @@
             border: 0;
             background: transparent;
             font-size: 20px;
-            color: var(--muted);
+            color: #94a3b8;
             cursor: pointer;
         }
 
         .auth-tabs {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            background: var(--surface);
+            background: #080d19;
             padding: 4px;
             border-radius: 8px;
             margin: 16px 0 20px;
@@ -1056,7 +1326,7 @@
             display: flex;
             gap: 8px;
             flex-wrap: wrap;
-            border-bottom: 1px solid var(--border);
+            border-bottom: 1px solid #1e293b;
             padding-bottom: 12px;
             margin: 14px 0 18px;
         }
@@ -1068,13 +1338,13 @@
             border-radius: 6px;
             font-weight: 600;
             font-size: 13.5px;
-            color: var(--muted);
+            color: #94a3b8;
             cursor: pointer;
         }
 
         .auth-tab.active {
-            background: var(--green);
-            color: #ffffff;
+            background: #00d2ff;
+            color: #06101f;
         }
 
         .auth-form {
@@ -1085,10 +1355,10 @@
         .auth-form input,
         .auth-form select,
         .auth-form textarea {
-            padding: 11px 13px;
-            border: 1px solid var(--border);
-            background: var(--input-bg);
-            color: var(--dark);
+            padding: 12px 14px;
+            border: 1px solid #334155;
+            background: #080d19;
+            color: #ffffff;
             border-radius: 6px;
             font-size: 14px;
             outline: none;
@@ -1098,8 +1368,34 @@
         .auth-form label {
             font-size: 12.5px;
             font-weight: 600;
-            color: var(--muted);
+            color: #94a3b8;
             margin-bottom: -6px;
+        }
+
+        /* Product Image Upload Box in Admin */
+        .img-upload-zone {
+            background: #080d19;
+            border: 1px dashed #00d2ff;
+            border-radius: 10px;
+            padding: 14px;
+            display: grid;
+            gap: 10px;
+        }
+
+        .img-preview-row {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .img-preview-thumb {
+            width: 90px;
+            height: 64px;
+            border-radius: 6px;
+            object-fit: cover;
+            background: #1e293b;
+            border: 1px solid #334155;
+            display: none;
         }
 
         .admin-item-row {
@@ -1108,21 +1404,21 @@
             justify-content: space-between;
             gap: 12px;
             padding: 12px;
-            border: 1px solid var(--border);
+            border: 1px solid #1e293b;
             border-radius: 8px;
             margin-bottom: 10px;
-            background: var(--surface);
+            background: #080d19;
         }
 
         .admin-item-info strong {
             display: block;
             font-size: 14px;
-            color: var(--dark);
+            color: #ffffff;
         }
 
         .admin-item-info span {
             font-size: 12px;
-            color: var(--muted);
+            color: #94a3b8;
         }
 
         .admin-actions {
@@ -1147,10 +1443,21 @@
             min-height: 18px;
         }
 
-        /* =========================
-           FOOTER
-        ========================= */
-        footer {
+        .whatsapp-float {
+            position: fixed;
+            bottom: 22px;
+            right: 22px;
+            background: #25D366;
+            color: #ffffff;
+            padding: 12px 18px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 700;
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.35);
+            z-index: 999;
+        }
+
+        footer.mkt-footer {
             background: var(--bg);
             border-top: 1px solid var(--border);
             padding: 45px 0 30px;
@@ -1175,44 +1482,20 @@
             border-radius: 20px;
             font-size: 13px;
             font-weight: 500;
-            transition: .2s;
         }
 
-        .soc-btn:hover {
-            border-color: var(--green);
-            color: var(--green);
-        }
-
-        .whatsapp-float {
-            position: fixed;
-            bottom: 22px;
-            right: 22px;
-            background: #25D366;
-            color: #ffffff;
-            padding: 12px 18px;
-            border-radius: 50px;
-            font-size: 14px;
-            font-weight: 700;
-            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.35);
-            z-index: 999;
-        }
-
-        /* =========================
-           RESPONSIVE
-        ========================= */
         @media(max-width: 1024px) {
-            .gigs-grid,
-            .solutions-strip {
-                grid-template-columns: repeat(2, 1fr);
-            }
-
+            .pub-hero,
             .hero-banner {
                 grid-template-columns: 1fr;
-                padding: 36px 26px;
             }
-
-            .mega-grid {
+            .pub-stats,
+            .gigs-grid {
                 grid-template-columns: repeat(2, 1fr);
+            }
+            .about-grid,
+            .pub-footer-grid {
+                grid-template-columns: 1fr;
             }
         }
 
@@ -1221,19 +1504,24 @@
             .nav-link {
                 display: none;
             }
-
             .portfolio-grid,
             .order-wrapper {
                 grid-template-columns: 1fr;
             }
+            .pub-nav-links {
+                gap: 14px;
+            }
         }
 
         @media(max-width: 520px) {
+            .pub-stats,
             .gigs-grid,
-            .solutions-strip,
-            .form-row-2,
-            .mega-grid {
+            .form-row-2 {
                 grid-template-columns: 1fr;
+            }
+            .founder-top-row {
+                flex-direction: column;
+                text-align: center;
             }
         }
     </style>
@@ -1241,332 +1529,526 @@
 
 <body>
 
-    <!-- =========================
-         LEFT SIDEBAR DRAWER (☰)
-    ========================= -->
-    <div class="drawer-backdrop" id="drawerBackdrop" onclick="toggleDrawer()"></div>
-    <aside class="side-drawer" id="sideDrawer">
-        <div class="drawer-top">
-            <a href="#home" class="logo" style="font-size:24px;" onclick="toggleDrawer()">tahmidtech<span>.</span></a>
-            <button type="button" class="close-modal" style="position:static;" onclick="toggleDrawer()">✕</button>
-        </div>
+    <!-- =========================================================
+         VIEW 1: PUBLIC COMPANY HOME PAGE (SHOWN BEFORE LOGIN)
+    ========================================================= -->
+    <div id="publicLandingView">
+        <header class="pub-header">
+            <div class="container pub-nav">
+                <a href="#pubHome" class="pub-logo">tahmidtech<span>.</span></a>
 
-        <button type="button" class="btn-submit-wa" style="width:100%; padding:10px; font-size:14px;"
-            onclick="toggleDrawer(); openAuthModal('signup');">Join tahmidtech</button>
+                <nav class="pub-nav-links">
+                    <button type="button" class="pub-nav-btn active" onclick="scrollToPubHome()">Home</button>
+                    <button type="button" class="pub-nav-btn" onclick="handleProductsClick()">Products</button>
+                    <button type="button" class="pub-auth-btn" onclick="openAuthModal('login')">Login / Signup</button>
+                </nav>
+            </div>
+        </header>
 
-        <div class="drawer-section">
-            <h5>Control & Theme</h5>
-            <button type="button" onclick="toggleDrawer(); openAdminSystem();">⚙️ Admin Panel (Manage Site)</button>
-            <button type="button" onclick="toggleDarkMode()" id="drawerThemeBtn">🌙 Switch to Dark Mode</button>
-        </div>
+        <!-- Hero + Founder Photo & Qualifications -->
+        <div class="container" id="pubHome">
+            <div class="pub-hero">
+                <div>
+                    <div class="pub-pill">⚡ Next-Gen Digital Agency & Software Hub</div>
+                    <h1 id="pubHeroHeadline">Building Smart Digital Solutions with <span>tahmidtech.</span></h1>
+                    <p id="pubHeroDesc">
+                        We empower businesses, startups, and institutions with modern websites, e-commerce platforms, Android apps, custom POS software, cybersecurity audits, and AI automation.
+                    </p>
+                    <div class="pub-hero-btns">
+                        <button type="button" class="pub-auth-btn" style="padding:14px 28px; font-size:15px;"
+                            onclick="handleProductsClick()">Explore All Products & Services →</button>
+                        <button type="button" class="btn-pub-outline"
+                            onclick="document.getElementById('aboutCompany').scrollIntoView()">About Our Company</button>
+                    </div>
+                </div>
 
-        <div class="drawer-section">
-            <h5>Browse Categories</h5>
-            <button onclick="drawerFilter('all')">Trending Services 🔥</button>
-            <button onclick="drawerFilter('web')">Web Development</button>
-            <button onclick="drawerFilter('app')">App Development</button>
-            <button onclick="drawerFilter('software')">Software & POS</button>
-            <button onclick="drawerFilter('design')">Graphics & UI/UX</button>
-            <button onclick="drawerFilter('security')">Cybersecurity</button>
-            <button onclick="drawerFilter('ai')">AI & Automation</button>
-            <button onclick="drawerFilter('marketing')">SEO & Marketing</button>
-        </div>
+                <!-- Founder Photo + Qualification Card -->
+                <div class="founder-card">
+                    <div class="founder-top-row">
+                        <div class="founder-img-wrap">
+                            <img id="founderPhotoImg" src="tahmeed.jpg"
+                                onerror="this.src='https://ui-avatars.com/api/?name=Tahmeed+Hossain&background=080d19&color=00d2ff&size=300&bold=true'"
+                                alt="Tahmeed Hossain - Founder of tahmidtech.">
+                        </div>
+                        <div>
+                            <h3 id="founderNameText">Tahmeed Hossain</h3>
+                            <div class="founder-role" id="founderRoleText">Founder & Lead Software Engineer</div>
+                            <p class="founder-bio" id="founderBioText">
+                                Building modern web applications, AI automation tools, and secure digital platforms for businesses.
+                            </p>
+                        </div>
+                    </div>
 
-        <div class="drawer-section">
-            <h5>Business Solutions</h5>
-            <button onclick="toggleDrawer(); openBriefModal();">End-to-End Project Brief</button>
-            <a href="#portfolio" onclick="toggleDrawer()">Live Client Demos</a>
-            <a href="#order" onclick="toggleDrawer()">Contact Sales & Support</a>
-        </div>
-    </aside>
+                    <div class="qual-box">
+                        <h4>🎓 Education & Qualifications</h4>
+                        <ul class="qual-list">
+                            <li>
+                                <span class="q-icon">▸</span>
+                                <span id="qualEdu1Text">Diploma in Engineering — Computer Science & Technology (CST), Pabna Government Polytechnic Institute</span>
+                            </li>
+                            <li>
+                                <span class="q-icon">▸</span>
+                                <span id="qualEdu2Text">Secondary School Certificate (SSC) — Batch 2026</span>
+                            </li>
+                            <li>
+                                <span class="q-icon">▸</span>
+                                <span id="qualEdu3Text">Full-Stack Web Developer, AI Automation Builder & Cybersecurity Specialist</span>
+                            </li>
+                        </ul>
 
-    <!-- =========================
-         HEADER (FIVERR STYLE)
-    ========================= -->
-    <header onmouseleave="closeMegaMenu()">
-        <div class="container top-nav">
-            <div class="brand-group">
-                <button type="button" class="hamburger-btn" onclick="toggleDrawer()" aria-label="Menu">☰</button>
-                <a href="#home" class="logo">tahmidtech<span>.</span></a>
+                        <div class="skill-chips" id="founderSkillChips">
+                            <span class="skill-chip">Full-Stack Web</span>
+                            <span class="skill-chip">Python & C</span>
+                            <span class="skill-chip">AI & Chatbots</span>
+                            <span class="skill-chip">Cybersecurity & OSINT</span>
+                            <span class="skill-chip">Android & POS</span>
+                        </div>
+                    </div>
+                </div>
             </div>
 
-            <div class="header-search">
-                <input type="text" id="topSearchInput" placeholder="Find services (e.g. Website, App, AI, Logo, SEO)..."
-                    onkeyup="filterServices()">
-                <button type="button" onclick="filterServices()">🔍</button>
-            </div>
-
-            <div class="nav-right">
-                <span class="nav-link" onmouseover="toggleMegaMenu(true)" onclick="toggleMegaMenu()">Business Solutions ▾</span>
-                <a href="#portfolio" class="nav-link">Portfolio</a>
-
-                <!-- Admin Panel Button -->
-                <button type="button" class="admin-nav-btn" id="adminNavBtn" onclick="openAdminSystem()"
-                    title="Manage Products & Site Settings">
-                    ⚙️ <span id="adminBtnText">Admin</span>
-                </button>
-
-                <!-- Light / Dark Mode Button -->
-                <button type="button" class="theme-toggle" id="themeToggleBtn" onclick="toggleDarkMode()"
-                    title="Switch Day / Night Theme">
-                    <span id="themeIcon">🌙</span> <span id="themeLabel">Dark</span>
-                </button>
-
-                <button type="button" class="btn-signin" id="signInBtn" onclick="openAuthModal('login')">Sign in</button>
-                <button type="button" class="btn-join" id="joinBtn" onclick="openAuthModal('signup')">Join</button>
-
-                <div class="user-badge" id="userBadge">
-                    <span>👤 <strong id="userDisplayName">Client</strong></span>
-                    <span class="logout-btn" onclick="logoutUser()">Logout</span>
+            <!-- Company Highlights -->
+            <div class="pub-stats">
+                <div class="stat-card">
+                    <h2>12+</h2>
+                    <p>Digital & Tech Services</p>
+                </div>
+                <div class="stat-card">
+                    <h2>100%</h2>
+                    <p>Responsive & Secure Code</p>
+                </div>
+                <div class="stat-card">
+                    <h2>24/7</h2>
+                    <p>Dedicated Client Support</p>
+                </div>
+                <div class="stat-card">
+                    <h2>Fast</h2>
+                    <p>On-Time Project Delivery</p>
                 </div>
             </div>
         </div>
 
-        <!-- Category Sub-Navbar -->
-        <div class="category-bar">
+        <!-- About Company Section -->
+        <section class="pub-section" id="aboutCompany">
             <div class="container">
-                <ul class="category-list" id="categoryList">
-                    <li><button class="active" onclick="filterCategory('all', this)">Trending 🔥</button></li>
-                    <li><button onmouseover="toggleMegaMenu(true)" onclick="filterCategory('design', this)">Graphics & Design</button></li>
-                    <li><button onmouseover="toggleMegaMenu(true)" onclick="filterCategory('web', this)">Programming & Tech</button></li>
-                    <li><button onclick="filterCategory('app', this)">App Development</button></li>
-                    <li><button onclick="filterCategory('software', this)">Software & POS</button></li>
-                    <li><button onclick="filterCategory('marketing', this)">Digital Marketing</button></li>
-                    <li><button onclick="filterCategory('ai', this)">AI Services</button></li>
-                    <li><button onclick="filterCategory('security', this)">Cybersecurity</button></li>
-                </ul>
+                <div class="pub-sec-head">
+                    <h2>Why Choose tahmidtech.?</h2>
+                    <p>Everything your business needs to launch, automate, and scale online — all under one trusted tech brand.</p>
+                </div>
+
+                <div class="about-grid">
+                    <div class="about-box">
+                        <div class="about-icon">💻</div>
+                        <h3>Modern Web & App Engineering</h3>
+                        <p>From sleek corporate websites and high-converting e-commerce stores to Android mobile apps built with clean architecture.</p>
+                    </div>
+                    <div class="about-box">
+                        <div class="about-icon">🤖</div>
+                        <h3>AI Automation & Custom POS</h3>
+                        <p>Smart AI customer support chatbots, automated online stores, and tailored institute or retail management software.</p>
+                    </div>
+                    <div class="about-box">
+                        <div class="about-icon">🔐</div>
+                        <h3>Cybersecurity & Brand Growth</h3>
+                        <p>Complete website vulnerability audits, malware removal, SSL setup, Google SEO optimization, and social ad growth.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section class="pub-section">
+            <div class="container">
+                <div class="pub-sec-head">
+                    <h2>Frequently Asked Questions</h2>
+                    <p>Common questions about our company, services, and ordering process.</p>
+                </div>
+
+                <div class="faq-list">
+                    <div class="faq-item open" onclick="this.classList.toggle('open')">
+                        <div class="faq-q"><span>How can I view all products and pricing?</span><span>▾</span></div>
+                        <div class="faq-a">Click on the "Products" or "Login / Signup" button in the top menu to create a free client account and unlock our full service catalog with transparent pricing.</div>
+                    </div>
+                    <div class="faq-item" onclick="this.classList.toggle('open')">
+                        <div class="faq-q"><span>What payment methods do you accept?</span><span>▾</span></div>
+                        <div class="faq-a">We accept bKash, Nagad, Rocket, and Bank Transfer. You can also discuss your project first before making any advance payment.</div>
+                    </div>
+                    <div class="faq-item" onclick="this.classList.toggle('open')">
+                        <div class="faq-q"><span>Do you provide support after project delivery?</span><span>▾</span></div>
+                        <div class="faq-a">Yes! Every project includes post-delivery technical support, bug fixes, and guidance on managing your website or software.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Clean Public Footer -->
+        <footer class="pub-footer">
+            <div class="container">
+                <div class="pub-footer-grid">
+                    <div>
+                        <a href="#pubHome" class="pub-logo" style="font-size:24px;">tahmidtech<span>.</span></a>
+                        <p style="margin-top:10px; max-width:360px;">
+                            Digital & Software Solutions Marketplace. Empowering businesses with modern technology, clean design, and reliable support.
+                        </p>
+                    </div>
+                    <div>
+                        <h4>Quick Links</h4>
+                        <ul>
+                            <li><a href="#pubHome" style="color:#00d2ff;">Home Page</a></li>
+                            <li><a href="javascript:void(0)" onclick="handleProductsClick()">Products & Services</a></li>
+                            <li><a href="#aboutCompany">About Company</a></li>
+                            <li><a href="javascript:void(0)" onclick="openAuthModal('signup')">Create Client Account</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4>Contact & Payments</h4>
+                        <p>Email: <span id="pubFooterEmail">tahmeedhossain744@gmail.com</span></p>
+                        <p>WhatsApp: <span id="pubFooterWa">+880 1341-725738</span></p>
+                        <div class="pay-badges">
+                            <span class="pay-tag">bKash</span>
+                            <span class="pay-tag">Nagad</span>
+                            <span class="pay-tag">Rocket</span>
+                            <span class="pay-tag">Bank</span>
+                        </div>
+                    </div>
+                </div>
+                <p style="text-align:center; font-size:13px; color:#64748b; border-top:1px solid #1e293b; padding-top:20px;">
+                    © <span class="year-span"></span> <strong>tahmidtech.</strong> All Rights Reserved.
+                </p>
+            </div>
+        </footer>
+    </div>
+
+
+    <!-- =========================================================
+         VIEW 2: FULL MARKETPLACE & SERVICES (SHOWN AFTER LOGIN)
+    ========================================================= -->
+    <div id="memberMarketplaceView">
+        <div class="drawer-backdrop" id="drawerBackdrop" onclick="toggleDrawer()"></div>
+        <aside class="side-drawer" id="sideDrawer">
+            <div class="drawer-top">
+                <a href="#home" class="logo" style="font-size:24px;" onclick="toggleDrawer()">tahmidtech<span>.</span></a>
+                <button type="button" class="close-modal" style="position:static;" onclick="toggleDrawer()">✕</button>
+            </div>
+
+            <div class="drawer-section">
+                <h5>Navigation & Control</h5>
+                <button type="button" onclick="toggleDrawer(); switchToPublicHome();">🏠 Company Home Page</button>
+                <button type="button" onclick="toggleDrawer(); openAdminSystem();">⚙️ Admin Panel (Manage Site)</button>
+                <button type="button" onclick="toggleDarkMode()" id="drawerThemeBtn">🌙 Switch to Dark Mode</button>
+            </div>
+
+            <div class="drawer-section">
+                <h5>Browse Categories</h5>
+                <button onclick="drawerFilter('all')">Trending Services 🔥</button>
+                <button onclick="drawerFilter('web')">Web Development</button>
+                <button onclick="drawerFilter('app')">App Development</button>
+                <button onclick="drawerFilter('software')">Software & POS</button>
+                <button onclick="drawerFilter('design')">Graphics & UI/UX</button>
+                <button onclick="drawerFilter('security')">Cybersecurity</button>
+                <button onclick="drawerFilter('ai')">AI & Automation</button>
+                <button onclick="drawerFilter('marketing')">SEO & Marketing</button>
+            </div>
+
+            <div class="drawer-section">
+                <h5>Account</h5>
+                <button type="button" style="color:#ef4444;" onclick="toggleDrawer(); logoutUser();">🚪 Logout</button>
+            </div>
+        </aside>
+
+        <header class="mkt-header" onmouseleave="closeMegaMenu()">
+            <div class="container top-nav">
+                <div class="brand-group">
+                    <button type="button" class="hamburger-btn" onclick="toggleDrawer()" aria-label="Menu">☰</button>
+                    <a href="#home" class="logo">tahmidtech<span>.</span></a>
+                </div>
+
+                <div class="header-search">
+                    <input type="text" id="topSearchInput" placeholder="Find services (e.g. Website, App, AI, Logo, SEO)..."
+                        onkeyup="filterServices()">
+                    <button type="button" onclick="filterServices()">🔍</button>
+                </div>
+
+                <div class="nav-right">
+                    <button type="button" class="nav-link" onclick="switchToPublicHome()">Home</button>
+                    <a href="#services" class="nav-link" style="color:var(--green);">Products</a>
+                    <span class="nav-link" onmouseover="toggleMegaMenu(true)" onclick="toggleMegaMenu()">Solutions ▾</span>
+
+                    <button type="button" class="admin-nav-btn" id="adminNavBtn" onclick="openAdminSystem()">
+                        ⚙️ <span id="adminBtnText">Admin</span>
+                    </button>
+
+                    <button type="button" class="theme-toggle" onclick="toggleDarkMode()">
+                        <span id="themeIcon">🌙</span> <span id="themeLabel">Dark</span>
+                    </button>
+
+                    <div class="user-badge" id="userBadge">
+                        <span>👤 <strong id="userDisplayName">Member</strong></span>
+                        <span class="logout-btn" onclick="logoutUser()">Logout</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="category-bar">
+                <div class="container">
+                    <ul class="category-list" id="categoryList">
+                        <li><button class="active" onclick="filterCategory('all', this)">Trending 🔥</button></li>
+                        <li><button onmouseover="toggleMegaMenu(true)" onclick="filterCategory('design', this)">Graphics & Design</button></li>
+                        <li><button onmouseover="toggleMegaMenu(true)" onclick="filterCategory('web', this)">Programming & Tech</button></li>
+                        <li><button onclick="filterCategory('app', this)">App Development</button></li>
+                        <li><button onclick="filterCategory('software', this)">Software & POS</button></li>
+                        <li><button onclick="filterCategory('marketing', this)">Digital Marketing</button></li>
+                        <li><button onclick="filterCategory('ai', this)">AI Services</button></li>
+                        <li><button onclick="filterCategory('security', this)">Cybersecurity</button></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="mega-menu" id="megaMenu">
+                <div class="container mega-grid">
+                    <div class="mega-col">
+                        <h4>Service Catalog</h4>
+                        <ul>
+                            <li onclick="megaOrder('Business & Corporate Website (৳ 4,999)')">Business & Corporate Websites</li>
+                            <li onclick="megaOrder('E-Commerce Online Store (৳ 12,999)')">E-Commerce Online Stores</li>
+                            <li onclick="megaOrder('Android & Cross-Platform Mobile App (৳ 15,000)')">Android & Mobile Apps</li>
+                            <li onclick="megaOrder('School & POS Management Software (৳ 18,000)')">School & POS Management</li>
+                        </ul>
+                    </div>
+                    <div class="mega-col">
+                        <h4>Business Solutions</h4>
+                        <ul>
+                            <li onclick="closeMegaMenu(); openBriefModal();">End-to-End Project Management</li>
+                            <li onclick="megaOrder('AI Store & Chatbot Builder (৳ 7,999)')">AI Store & Chatbot Builder</li>
+                            <li onclick="megaOrder('Logo Maker & Brand Identity (৳ 1,999)')">Logo Maker & Brand Identity</li>
+                            <li onclick="megaOrder('Enterprise Custom Software & Sales Consultation');">Contact Sales</li>
+                        </ul>
+                    </div>
+                    <div class="mega-col">
+                        <h4>Security & Growth</h4>
+                        <ul>
+                            <li onclick="megaOrder('Website Vulnerability Audit (৳ 3,500)')">Website Vulnerability Audit</li>
+                            <li onclick="megaOrder('Malware Removal & SSL Setup (৳ 2,500)')">Malware Removal & SSL</li>
+                            <li onclick="megaOrder('Google SEO Optimization (৳ 3,999)')">Google SEO Optimization</li>
+                            <li onclick="megaOrder('Facebook & Social Ads Campaign (৳ 2,999)')">Facebook & Social Ads</li>
+                        </ul>
+                    </div>
+                    <div class="mega-col">
+                        <h4>Live Client Demos</h4>
+                        <ul>
+                            <li><a href="https://tahmeedhossain744-coder.github.io/-anas-fashion-house/" target="_blank">Anas Fashion House ↗</a></li>
+                            <li><a href="https://tahmeedhossain744-coder.github.io/CST-PORTAL/" target="_blank">CST Academic Portal ↗</a></li>
+                            <li><a href="https://tahmeedhossain744-coder.github.io/tahmidtech-games/" target="_blank">TahmidTech Games Hub ↗</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="container" id="home">
+            <div class="hero-banner">
+                <div>
+                    <h1 id="heroTitleText">Find the right digital & tech service, right away.</h1>
+                    <p id="heroSubText">From responsive websites and e-commerce stores to custom software and AI automation — built cleanly for your business.</p>
+
+                    <div class="hero-search-box">
+                        <input type="text" id="heroSearchInput" placeholder="Try 'E-commerce website' or 'Mobile app'..."
+                            onkeyup="syncSearch(this.value)">
+                        <button type="button" onclick="scrollToServices()">Search</button>
+                    </div>
+
+                    <div class="popular-tags">
+                        <span>Popular:</span>
+                        <div class="tag-pill" onclick="quickFilter('web')">Website Design</div>
+                        <div class="tag-pill" onclick="quickFilter('app')">Android App</div>
+                        <div class="tag-pill" onclick="quickFilter('ai')">AI Chatbot</div>
+                        <div class="tag-pill" onclick="quickFilter('design')">Logo Maker</div>
+                    </div>
+                </div>
+
+                <div class="hero-card-preview">
+                    <h3 style="margin-bottom:10px;">Member Exclusive Access</h3>
+                    <ul>
+                        <li>✓ Fast Delivery & Clean Source Code</li>
+                        <li>✓ Mobile & SEO Optimized Design</li>
+                        <li>✓ bKash / Nagad Easy Payment</li>
+                        <li>✓ Need a custom quote? <strong style="text-decoration:underline; cursor:pointer;"
+                                onclick="openBriefModal()">Post a Brief →</strong></li>
+                    </ul>
+                </div>
             </div>
         </div>
 
-        <!-- Mega Dropdown Menu -->
-        <div class="mega-menu" id="megaMenu">
-            <div class="container mega-grid">
-                <div class="mega-col">
-                    <h4>Service Catalog</h4>
-                    <ul>
-                        <li onclick="megaOrder('Business & Corporate Website (৳ 4,999)')">Business & Corporate Websites</li>
-                        <li onclick="megaOrder('E-Commerce Online Store (৳ 12,999)')">E-Commerce Online Stores</li>
-                        <li onclick="megaOrder('Android & Cross-Platform Mobile App (৳ 15,000)')">Android & Mobile Apps</li>
-                        <li onclick="megaOrder('School & POS Management Software (৳ 18,000)')">School & POS Management</li>
-                    </ul>
-                </div>
-                <div class="mega-col">
-                    <h4>Business Solutions</h4>
-                    <ul>
-                        <li onclick="closeMegaMenu(); openBriefModal();">End-to-End Project Management</li>
-                        <li onclick="megaOrder('AI Store & Chatbot Builder (৳ 7,999)')">AI Store & Chatbot Builder</li>
-                        <li onclick="megaOrder('Logo Maker & Brand Identity (৳ 1,999)')">Logo Maker & Brand Identity</li>
-                        <li onclick="megaOrder('Enterprise Custom Software & Sales Consultation');">Contact Sales</li>
-                    </ul>
-                </div>
-                <div class="mega-col">
-                    <h4>Security & Growth</h4>
-                    <ul>
-                        <li onclick="megaOrder('Website Vulnerability Audit (৳ 3,500)')">Website Vulnerability Audit</li>
-                        <li onclick="megaOrder('Malware Removal & SSL Setup (৳ 2,500)')">Malware Removal & SSL</li>
-                        <li onclick="megaOrder('Google SEO Optimization (৳ 3,999)')">Google SEO Optimization</li>
-                        <li onclick="megaOrder('Facebook & Social Ads Campaign (৳ 2,999)')">Facebook & Social Ads</li>
-                    </ul>
-                </div>
-                <div class="mega-col">
-                    <h4>Live Client Demos</h4>
-                    <ul>
-                        <li><a href="https://tahmeedhossain744-coder.github.io/-anas-fashion-house/" target="_blank">Anas Fashion House ↗</a></li>
-                        <li><a href="https://tahmeedhossain744-coder.github.io/CST-PORTAL/" target="_blank">CST Academic Portal ↗</a></li>
-                        <li><a href="https://tahmeedhossain744-coder.github.io/tahmidtech-games/" target="_blank">TahmidTech Games Hub ↗</a></li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </header>
-
-    <!-- =========================
-         HERO BANNER
-    ========================= -->
-    <div class="container" id="home">
-        <div class="hero-banner">
-            <div>
-                <h1 id="heroTitleText">Find the right digital & tech service, right away.</h1>
-                <p id="heroSubText">From responsive websites and e-commerce stores to custom software and AI automation — built cleanly for your business.</p>
-
-                <div class="hero-search-box">
-                    <input type="text" id="heroSearchInput" placeholder="Try 'E-commerce website' or 'Mobile app'..."
-                        onkeyup="syncSearch(this.value)">
-                    <button type="button" onclick="scrollToServices()">Search</button>
+        <section class="mkt-sec" id="services">
+            <div class="container">
+                <div class="sec-header">
+                    <div>
+                        <h2>All Products & Services</h2>
+                        <p>Select any service card below to customize or place your order directly.</p>
+                    </div>
+                    <button type="button" class="btn-order-gig" id="quickAddServiceBtn" style="display:none;"
+                        onclick="openAdminPanel('add')">+ Add New Product / Service</button>
                 </div>
 
-                <div class="popular-tags">
-                    <span>Popular:</span>
-                    <div class="tag-pill" onclick="quickFilter('web')">Website Design</div>
-                    <div class="tag-pill" onclick="quickFilter('app')">Android App</div>
-                    <div class="tag-pill" onclick="quickFilter('ai')">AI Chatbot</div>
-                    <div class="tag-pill" onclick="quickFilter('design')">Logo Maker</div>
+                <div class="gigs-grid" id="gigsGrid"></div>
+            </div>
+        </section>
+
+        <section class="mkt-sec portfolio-bg" id="portfolio">
+            <div class="container">
+                <div class="sec-header">
+                    <div>
+                        <h2>Live Projects Made by tahmidtech</h2>
+                        <p>Explore real websites and web applications currently running live.</p>
+                    </div>
                 </div>
+
+                <div class="portfolio-grid" id="portfolioGrid"></div>
+            </div>
+        </section>
+
+        <section class="mkt-sec" id="order">
+            <div class="container">
+                <div class="order-wrapper">
+                    <div class="order-left">
+                        <h3>Place Your Order</h3>
+                        <p style="color:var(--muted); font-size:14px; margin-bottom:14px;">Select any service above or describe your custom project below.</p>
+
+                        <ul class="info-list">
+                            <li><strong>Email:</strong> <a id="displayEmail" href="mailto:tahmeedhossain744@gmail.com"
+                                    style="color:var(--green);">tahmeedhossain744@gmail.com</a></li>
+                            <li><strong>WhatsApp:</strong> <a id="displayWhatsapp" href="https://wa.me/8801341725738" target="_blank"
+                                    style="color:var(--green);">+880 1341-725738</a></li>
+                            <li><strong>Delivery Time:</strong> 3 – 15 Days</li>
+                        </ul>
+
+                        <div class="pay-box">
+                            <strong>bKash / Nagad (Send Money):</strong>
+                            <div class="pay-number-row">
+                                <span class="pay-num" id="payNum">01341725738</span>
+                                <button type="button" class="copy-btn" onclick="copyNum()">Copy Number</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <form class="order-form" id="orderForm">
+                        <input type="text" id="clientName" placeholder="Your Full Name" required>
+                        <input type="text" id="clientContact" placeholder="Your Phone Number or Email" required>
+                        <input type="text" id="selectedService" placeholder="Service / Package Name" required>
+                        <textarea id="projectDetails" placeholder="Describe what you want us to build..." style="min-height:100px;"
+                            required></textarea>
+
+                        <div class="form-row-2">
+                            <select id="paymentMethod">
+                                <option value="Discuss First (Pay Later)">Discuss First (Pay Later)</option>
+                                <option value="bKash Send Money">bKash (Send Money)</option>
+                                <option value="Nagad Send Money">Nagad (Send Money)</option>
+                                <option value="Rocket / Bank">Rocket / Bank</option>
+                            </select>
+                            <input type="text" id="trxId" placeholder="Transaction ID (Optional)">
+                        </div>
+
+                        <button type="submit" class="btn-submit-wa">💬 Continue & Order on WhatsApp →</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <footer class="mkt-footer">
+            <div class="container">
+                <a href="#home" class="logo">tahmidtech<span>.</span></a>
+                <div class="social-row">
+                    <a href="https://www.facebook.com/profile.php?id=61594999498534" target="_blank" class="soc-btn">📘 Facebook</a>
+                    <a href="http://www.youtube.com/@darkanoncoder" target="_blank" class="soc-btn">▶️ YouTube</a>
+                    <a href="https://github.com/tahmeedhossain744-coder" target="_blank" class="soc-btn">💻 GitHub</a>
+                    <a href="https://www.linkedin.com/in/tahmeed-hossain-1a2704387/" target="_blank" class="soc-btn">💼 LinkedIn</a>
+                    <a href="https://www.upwork.com/nx/s/find-work/" target="_blank" class="soc-btn">🟢 Upwork</a>
+                </div>
+                <p style="color:var(--muted); font-size:13px;">© <span class="year-span"></span> <strong>tahmidtech.</strong> All Rights Reserved.</p>
+            </div>
+        </footer>
+    </div>
+
+
+    <!-- =========================================================
+         MODALS (LOGIN / SIGNUP, BRIEF, ADMIN LOGIN & ADMIN PANEL)
+    ========================================================= -->
+    <div class="modal-overlay" id="authModal">
+        <div class="auth-box">
+            <button type="button" class="close-modal" onclick="closeAuthModal()">✕</button>
+            <div class="pub-logo" style="font-size:24px;">tahmidtech<span>.</span></div>
+            <p style="font-size:13px; color:#94a3b8; margin-top:4px;">Sign in or create a free account to explore all products & pricing.</p>
+
+            <div class="auth-tabs">
+                <button type="button" class="auth-tab active" id="tabLogin" onclick="switchTab('login')">Sign In</button>
+                <button type="button" class="auth-tab" id="tabSignup" onclick="switchTab('signup')">Join Now</button>
             </div>
 
-            <div class="hero-card-preview">
-                <h3>End-to-End Project Solutions</h3>
-                <ul>
-                    <li>✓ Fast Delivery & Clean Source Code</li>
-                    <li>✓ Mobile & SEO Optimized Design</li>
-                    <li>✓ bKash / Nagad Easy Payment</li>
-                    <li>✓ Need a custom quote? <strong style="text-decoration:underline; cursor:pointer;"
-                            onclick="openBriefModal()">Post a Brief →</strong></li>
-                </ul>
-            </div>
-        </div>
+            <form class="auth-form" id="loginForm">
+                <input type="email" id="loginEmail" placeholder="Email Address" required>
+                <input type="password" id="loginPass" placeholder="Password" required>
+                <button type="submit" class="pub-auth-btn" style="padding:13px;">Sign In & View Products →</button>
+            </form>
 
-        <!-- Business Solutions Quick Cards -->
-        <div class="solutions-strip">
-            <div class="sol-box" onclick="openBriefModal()">
-                <div class="sol-icon">📋</div>
-                <div>
-                    <strong>End-to-End Management</strong>
-                    <span>Post a project brief & timeline</span>
-                </div>
-            </div>
-            <div class="sol-box" onclick="quickFilter('ai')">
-                <div class="sol-icon">🤖</div>
-                <div>
-                    <strong>AI Store & Bot Builder</strong>
-                    <span>Automate your online business</span>
-                </div>
-            </div>
-            <div class="sol-box" onclick="quickFilter('design')">
-                <div class="sol-icon">🎨</div>
-                <div>
-                    <strong>Logo & Brand Identity</strong>
-                    <span>Modern UI/UX & visual branding</span>
-                </div>
-            </div>
-            <div class="sol-box" onclick="document.getElementById('order').scrollIntoView()">
-                <div class="sol-icon">💬</div>
-                <div>
-                    <strong>Contact Sales</strong>
-                    <span>Direct WhatsApp consultation</span>
-                </div>
-            </div>
+            <form class="auth-form" id="signupForm" style="display:none;">
+                <input type="text" id="regName" placeholder="Full Name" required>
+                <input type="email" id="regEmail" placeholder="Email Address" required>
+                <input type="text" id="regPhone" placeholder="WhatsApp / Phone Number" required>
+                <input type="password" id="regPass" placeholder="Create Password (min 4 chars)" minlength="4" required>
+                <button type="submit" class="pub-auth-btn" style="padding:13px;">Create Account & Enter →</button>
+            </form>
+
+            <p class="auth-msg" id="authMsg"></p>
         </div>
     </div>
 
-    <!-- =========================
-         DYNAMIC SERVICES & PRODUCTS CATALOG
-    ========================= -->
-    <section id="services">
-        <div class="container">
-            <div class="sec-header">
-                <div>
-                    <h2>Service & Product Catalog</h2>
-                    <p>Click any service card to order directly or customize your requirements.</p>
-                </div>
-                <button type="button" class="btn-order-gig" id="quickAddServiceBtn" style="display:none;"
-                    onclick="openAdminPanel('add')">+ Add New Product / Service</button>
-            </div>
+    <div class="modal-overlay" id="briefModal">
+        <div class="auth-box">
+            <button type="button" class="close-modal" onclick="closeBriefModal()">✕</button>
+            <h3 style="font-size:20px; margin-bottom:6px;">Post a Project Brief</h3>
+            <p style="color:#94a3b8; font-size:13px; margin-bottom:16px;">Tell us your budget & timeline — we will send a custom plan on WhatsApp.</p>
 
-            <div class="gigs-grid" id="gigsGrid">
-                <!-- Cards are rendered dynamically via JavaScript -->
-            </div>
+            <form class="auth-form" id="briefForm">
+                <input type="text" id="briefName" placeholder="Your Name" required>
+                <select id="briefCategory">
+                    <option value="Website / E-Commerce">Website / E-Commerce</option>
+                    <option value="Mobile App (Android/iOS)">Mobile App (Android/iOS)</option>
+                    <option value="Custom Software / POS">Custom Software / POS</option>
+                    <option value="AI Chatbot / Automation">AI Chatbot / Automation</option>
+                    <option value="Logo / UI-UX Design">Logo / UI-UX Design</option>
+                </select>
+                <select id="briefBudget">
+                    <option value="৳ 2,000 – ৳ 5,000">Budget: ৳ 2,000 – ৳ 5,000</option>
+                    <option value="৳ 5,000 – ৳ 15,000">Budget: ৳ 5,000 – ৳ 15,000</option>
+                    <option value="৳ 15,000 – ৳ 30,000+">Budget: ৳ 15,000 – ৳ 30,000+</option>
+                </select>
+                <textarea id="briefDesc" placeholder="Briefly describe your project goals..." style="min-height:85px;" required></textarea>
+                <button type="submit" class="btn-submit-wa">Send Brief on WhatsApp →</button>
+            </form>
         </div>
-    </section>
+    </div>
 
-    <!-- =========================
-         LIVE PORTFOLIO SECTION
-    ========================= -->
-    <section class="portfolio-bg" id="portfolio">
-        <div class="container">
-            <div class="sec-header">
-                <div>
-                    <h2>Live Projects Made by tahmidtech</h2>
-                    <p>Explore real websites and web applications currently running live.</p>
-                </div>
-            </div>
-
-            <div class="portfolio-grid" id="portfolioGrid">
-                <!-- Portfolio items rendered dynamically via JavaScript -->
-            </div>
-        </div>
-    </section>
-
-    <!-- =========================
-         ORDER & PAYMENT SECTION
-    ========================= -->
-    <section id="order">
-        <div class="container">
-            <div class="order-wrapper">
-                <div class="order-left">
-                    <h3>Place Your Order</h3>
-                    <p>Select any service above or write your custom project requirements below. Your order details will
-                        open directly in WhatsApp.</p>
-
-                    <ul class="info-list">
-                        <li><strong>Email:</strong> <a id="displayEmail" href="mailto:tahmeedhossain744@gmail.com"
-                                style="color:var(--green);">tahmeedhossain744@gmail.com</a></li>
-                        <li><strong>WhatsApp:</strong> <a id="displayWhatsapp" href="https://wa.me/8801341725738" target="_blank"
-                                style="color:var(--green);">+880 1341-725738</a></li>
-                        <li><strong>Delivery Time:</strong> 3 – 15 Days (Depending on project)</li>
-                    </ul>
-
-                    <div class="pay-box">
-                        <strong>bKash / Nagad (Send Money):</strong>
-                        <div class="pay-number-row">
-                            <span class="pay-num" id="payNum">01341725738</span>
-                            <button type="button" class="copy-btn" onclick="copyNum()">Copy Number</button>
-                        </div>
-                        <p style="font-size:12px; color:var(--muted); margin-top:6px;">* Advance payment is optional
-                            before discussion.</p>
-                    </div>
-                </div>
-
-                <form class="order-form" id="orderForm">
-                    <input type="text" id="clientName" placeholder="Your Full Name" required>
-                    <input type="text" id="clientContact" placeholder="Your Phone Number or Email" required>
-                    <input type="text" id="selectedService" placeholder="Service / Package Name" required>
-                    <textarea id="projectDetails" placeholder="Describe what you want us to build..."
-                        required></textarea>
-
-                    <div class="form-row-2">
-                        <select id="paymentMethod">
-                            <option value="Discuss First (Pay Later)">Discuss First (Pay Later)</option>
-                            <option value="bKash Send Money">bKash (Send Money)</option>
-                            <option value="Nagad Send Money">Nagad (Send Money)</option>
-                            <option value="Rocket / Bank">Rocket / Bank</option>
-                        </select>
-                        <input type="text" id="trxId" placeholder="Transaction ID (Optional)">
-                    </div>
-
-                    <button type="submit" class="btn-submit-wa">💬 Continue & Order on WhatsApp →</button>
-                </form>
-            </div>
-        </div>
-    </section>
-
-    <!-- =========================
-         ADMIN PASSWORD LOGIN MODAL
-    ========================= -->
     <div class="modal-overlay" id="adminLoginModal">
         <div class="auth-box">
             <button type="button" class="close-modal" onclick="closeAdminLogin()">✕</button>
-            <h3 style="color:var(--dark); font-size:20px; margin-bottom:6px;">🔐 Admin Access</h3>
-            <p style="color:var(--muted); font-size:13px; margin-bottom:16px;">Enter Admin Password to add, edit, or delete products without touching code.</p>
+            <h3 style="font-size:20px; margin-bottom:6px;">🔐 Admin Access</h3>
+            <p style="color:#94a3b8; font-size:13px; margin-bottom:16px;">Enter Admin Password to manage products, photos & qualifications.</p>
 
             <form class="auth-form" id="adminAuthForm">
                 <input type="password" id="adminPassInput" placeholder="Enter Admin Password" required>
-                <button type="submit" class="btn-submit-wa">Unlock Admin Panel</button>
+                <button type="submit" class="pub-auth-btn" style="padding:12px;">Unlock Admin Panel</button>
             </form>
             <p class="auth-msg" id="adminLoginMsg" style="color:#ef4444;"></p>
         </div>
     </div>
 
-    <!-- =========================
-         BUILT-IN ADMIN DASHBOARD MODAL
-    ========================= -->
     <div class="modal-overlay" id="adminPanelModal">
         <div class="admin-panel-box">
             <button type="button" class="close-modal" onclick="closeAdminPanel()">✕</button>
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; padding-right:26px;">
                 <div>
-                    <h2 style="color:var(--dark); font-size:22px;">⚙️ tahmidtech Admin Dashboard</h2>
-                    <p style="color:var(--muted); font-size:13px;">Add or edit products, update site info, and export live code.</p>
+                    <h2 style="font-size:22px;">⚙️ tahmidtech Admin Dashboard</h2>
+                    <p style="color:#94a3b8; font-size:13px;">Upload product photos, manage services, founder profile & export live HTML.</p>
                 </div>
                 <button type="button" class="btn-sm" style="background:#ef4444; color:#fff;" onclick="logoutAdmin()">Lock Admin</button>
             </div>
@@ -1575,26 +2057,45 @@
                 <button type="button" class="auth-tab active" id="atab-manage" onclick="switchAdminTab('manage')">📦 Manage Products</button>
                 <button type="button" class="auth-tab" id="atab-add" onclick="switchAdminTab('add')">➕ Add / Edit Product</button>
                 <button type="button" class="auth-tab" id="atab-portfolio" onclick="switchAdminTab('portfolio')">🌐 Portfolio Demos</button>
-                <button type="button" class="auth-tab" id="atab-settings" onclick="switchAdminTab('settings')">🛠️ Site & Contact</button>
+                <button type="button" class="auth-tab" id="atab-settings" onclick="switchAdminTab('settings')">🛠️ Profile, Qualifications & Settings</button>
                 <button type="button" class="auth-tab" id="atab-export" onclick="switchAdminTab('export')">🚀 Publish / Export</button>
             </div>
 
-            <!-- TAB 1: MANAGE EXISTING SERVICES -->
+            <!-- Tab 1: Manage Services -->
             <div id="apanel-manage">
                 <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-                    <strong style="color:var(--dark); font-size:14px;">All Active Services (<span id="totalGigsCount">0</span>)</strong>
-                    <button type="button" class="btn-sm" style="background:var(--green); color:#fff;" onclick="prepareNewGig()">+ New Service</button>
+                    <strong style="font-size:14px;">All Active Services (<span id="totalGigsCount">0</span>)</strong>
+                    <button type="button" class="btn-sm" style="background:#00d2ff; color:#06101f;" onclick="prepareNewGig()">+ New Service</button>
                 </div>
                 <div id="adminGigsList"></div>
             </div>
 
-            <!-- TAB 2: ADD OR EDIT PRODUCT -->
+            <!-- Tab 2: Add/Edit Product WITH PHOTO UPLOAD -->
             <div id="apanel-add" style="display:none;">
-                <h4 id="gigFormHeading" style="color:var(--dark); margin-bottom:12px;">Add New Product / Service</h4>
+                <h4 id="gigFormHeading" style="margin-bottom:12px;">Add New Product / Service</h4>
                 <form class="auth-form" id="adminGigForm">
                     <input type="hidden" id="editGigIndex" value="-1">
+                    <input type="hidden" id="agImageData" value="">
+
                     <label>Service / Product Title</label>
                     <input type="text" id="agTitle" placeholder="e.g. I will build a custom restaurant POS website" required>
+
+                    <!-- Product Image Upload & Link Box -->
+                    <div class="img-upload-zone">
+                        <label style="color:#00d2ff;">📸 Product / Service Photo (Upload from Gallery or Paste Link)</label>
+                        <input type="file" id="agImageFile" accept="image/*" style="padding:8px; font-size:13px;">
+                        <input type="text" id="agImageUrl" placeholder="Or paste image URL (https://...)">
+                        <div class="img-preview-row">
+                            <img id="agImagePreview" class="img-preview-thumb" alt="Product Preview">
+                            <div style="flex:1; font-size:12px; color:#94a3b8;">
+                                <span id="agImgStatus">No custom photo selected (Emoji banner will show).</span>
+                                <br>
+                                <button type="button" class="btn-sm" id="clearProductImgBtn"
+                                    style="display:none; background:#ef4444; color:#fff; margin-top:6px;"
+                                    onclick="clearProductImage()">Remove Photo</button>
+                            </div>
+                        </div>
+                    </div>
 
                     <div class="form-row-2">
                         <div>
@@ -1610,18 +2111,18 @@
                             </select>
                         </div>
                         <div>
-                            <label>Price (e.g. ৳ 4,999 or Get Quote)</label>
+                            <label>Price (e.g. ৳ 4,999)</label>
                             <input type="text" id="agPrice" placeholder="৳ 4,999" required>
                         </div>
                     </div>
 
                     <div class="form-row-2">
                         <div>
-                            <label>Emoji Icon</label>
+                            <label>Fallback Emoji Icon</label>
                             <input type="text" id="agEmoji" placeholder="🌐" value="🚀" required>
                         </div>
                         <div>
-                            <label>Card Banner Color</label>
+                            <label>Fallback Banner Color</label>
                             <select id="agColor">
                                 <option value="bg-mint">Mint Green</option>
                                 <option value="bg-blue">Sky Blue</option>
@@ -1638,34 +2139,34 @@
                     <div class="form-row-2">
                         <div>
                             <label>Top Badge (Optional)</label>
-                            <input type="text" id="agBadge" placeholder="e.g. Best Seller, Hot, New">
+                            <input type="text" id="agBadge" placeholder="e.g. Best Seller, Hot">
                         </div>
                         <div>
                             <label>Seller Tag</label>
-                            <input type="text" id="agLevel" placeholder="e.g. Top Rated, Pro Service" value="Top Rated">
+                            <input type="text" id="agLevel" value="Top Rated">
                         </div>
                     </div>
 
-                    <label>Search Keywords (comma or space separated)</label>
+                    <label>Search Keywords</label>
                     <input type="text" id="agKeywords" placeholder="website shop ecommerce pos app">
 
                     <div style="display:flex; gap:10px; margin-top:6px;">
-                        <button type="submit" class="btn-submit-wa" style="flex:1;">💾 Save Product</button>
-                        <button type="button" class="btn-sm" style="background:var(--surface); color:var(--dark); border:1px solid var(--border); padding:0 16px;" onclick="prepareNewGig()">Reset</button>
+                        <button type="submit" class="pub-auth-btn" style="flex:1; padding:12px;">💾 Save Product</button>
+                        <button type="button" class="btn-sm" style="background:#1e293b; color:#fff; padding:0 16px;" onclick="prepareNewGig()">Reset</button>
                     </div>
                 </form>
             </div>
 
-            <!-- TAB 3: MANAGE LIVE PORTFOLIO -->
+            <!-- Tab 3: Portfolio -->
             <div id="apanel-portfolio" style="display:none;">
-                <h4 style="color:var(--dark); margin-bottom:10px;">Add New Live Portfolio Project</h4>
+                <h4 style="margin-bottom:10px;">Add New Live Portfolio Project</h4>
                 <form class="auth-form" id="adminPortfolioForm" style="margin-bottom:18px;">
                     <div class="form-row-2">
-                        <input type="text" id="apTitle" placeholder="Project Name (e.g. Doctor Portal)" required>
-                        <input type="text" id="apTag" placeholder="Category Tag (e.g. Web App)" required>
+                        <input type="text" id="apTitle" placeholder="Project Name" required>
+                        <input type="text" id="apTag" placeholder="Category Tag" required>
                     </div>
                     <input type="url" id="apUrl" placeholder="Live Project URL (https://...)" required>
-                    <input type="text" id="apDesc" placeholder="Short description of the project..." required>
+                    <input type="text" id="apDesc" placeholder="Short description..." required>
                     <div class="form-row-2">
                         <input type="text" id="apEmoji" placeholder="Emoji (e.g. 🏥)" value="🌐" required>
                         <select id="apColor">
@@ -1675,19 +2176,46 @@
                             <option value="bg-purple">Purple</option>
                         </select>
                     </div>
-                    <button type="submit" class="btn-submit-wa" style="padding:10px;">+ Add to Portfolio</button>
+                    <button type="submit" class="pub-auth-btn" style="padding:10px;">+ Add to Portfolio</button>
                 </form>
                 <div id="adminPortfolioList"></div>
             </div>
 
-            <!-- TAB 4: SITE & CONTACT SETTINGS -->
+            <!-- Tab 4: Founder Profile, Qualifications & Settings -->
             <div id="apanel-settings" style="display:none;">
                 <form class="auth-form" id="adminSettingsForm">
-                    <label>Hero Main Headline</label>
-                    <input type="text" id="setHeroTitle" required>
+                    <label>Founder Photo (Upload or File Name / Link)</label>
+                    <input type="file" id="setFounderPhotoFile" accept="image/*" style="padding:8px; font-size:13px;">
+                    <input type="text" id="setFounderPhoto" placeholder="tahmeed.jpg" required>
 
-                    <label>Hero Subtitle</label>
-                    <textarea id="setHeroSub" style="min-height:70px;" required></textarea>
+                    <div class="form-row-2">
+                        <div>
+                            <label>Founder Name</label>
+                            <input type="text" id="setFounderName" required>
+                        </div>
+                        <div>
+                            <label>Founder Role / Title</label>
+                            <input type="text" id="setFounderRole" required>
+                        </div>
+                    </div>
+
+                    <label>Founder Short Bio</label>
+                    <textarea id="setFounderBio" style="min-height:60px;" required></textarea>
+
+                    <label>Qualification Line 1 (Diploma / College)</label>
+                    <input type="text" id="setQual1" required>
+
+                    <label>Qualification Line 2 (SSC / School)</label>
+                    <input type="text" id="setQual2" required>
+
+                    <label>Qualification Line 3 (Technical Expertise)</label>
+                    <input type="text" id="setQual3" required>
+
+                    <label>Skill Badges (Comma Separated)</label>
+                    <input type="text" id="setSkills" placeholder="Full-Stack Web, Python & C, AI & Chatbots, Cybersecurity & OSINT" required>
+
+                    <label>Company Home Description</label>
+                    <textarea id="setPubHeroDesc" style="min-height:60px;" required></textarea>
 
                     <div class="form-row-2">
                         <div>
@@ -1706,27 +2234,27 @@
                             <input type="email" id="setEmail" required>
                         </div>
                         <div>
-                            <label>Change Admin Password</label>
+                            <label>Admin Password</label>
                             <input type="text" id="setAdminPass" required>
                         </div>
                     </div>
 
-                    <button type="submit" class="btn-submit-wa">💾 Save Site Settings</button>
+                    <button type="submit" class="pub-auth-btn" style="padding:12px;">💾 Save Profile, Qualifications & Settings</button>
                 </form>
             </div>
 
-            <!-- TAB 5: EXPORT / PUBLISH TO GITHUB -->
+            <!-- Tab 5: Export HTML -->
             <div id="apanel-export" style="display:none;">
-                <div style="background:rgba(29, 191, 115, 0.1); border:1px solid var(--green); padding:16px; border-radius:8px; margin-bottom:16px;">
-                    <strong style="color:var(--dark); display:block; margin-bottom:6px;">📢 কীভাবে আপনার পরিবর্তনগুলো সবার জন্য স্থায়ীভাবে লাইভ করবেন?</strong>
-                    <p style="font-size:13px; color:var(--text);">
-                        আপনি এখন যে পরিবর্তনগুলো করছেন তা আপনার ব্রাউজারে অটো সেভ হচ্ছে। সবাইকে দেখানোর জন্য নিচের <strong>"Download Updated index.html"</strong> বাটনে ক্লিক করে ফাইলটি নামিয়ে আপনার GitHub রিপোজিটরিতে আপলোড/রিপ্লেস করে দিন—ব্যস, কোনো কোড না লিখেই আপনার সাইট আপডেট হয়ে যাবে!
+                <div style="background:rgba(0, 210, 255, 0.1); border:1px solid #00d2ff; padding:16px; border-radius:8px; margin-bottom:16px;">
+                    <strong style="display:block; margin-bottom:6px;">📢 কীভাবে আপনার আপলোড করা ছবিসহ সব পরিবর্তন লাইভ করবেন?</strong>
+                    <p style="font-size:13px; color:#cbd5e1;">
+                        ছবি আপলোড ও সব পরিবর্তন করার পর নিচের <strong>"Download Updated index.html"</strong> বাটনে ক্লিক করে ফাইলটি নামিয়ে আপনার GitHub রিপোজিটরিতে রিপ্লেস করে দিন—তাহলে আপনার আপলোড করা সব ছবি স্থায়ীভাবে সেভ হয়ে যাবে।
                     </p>
                 </div>
 
                 <div style="display:flex; gap:12px; flex-wrap:wrap; margin-bottom:16px;">
-                    <button type="button" class="btn-submit-wa" style="flex:1;" onclick="downloadUpdatedHTML()">⬇️ Download Updated index.html</button>
-                    <button type="button" class="btn-sm" style="background:#222325; color:#fff; padding:12px 18px;" onclick="copyUpdatedHTML()">📋 Copy Full HTML Code</button>
+                    <button type="button" class="pub-auth-btn" style="flex:1; padding:13px;" onclick="downloadUpdatedHTML()">⬇️ Download Updated index.html</button>
+                    <button type="button" class="btn-sm" style="background:#1e293b; color:#fff; padding:12px 18px;" onclick="copyUpdatedHTML()">📋 Copy Full HTML Code</button>
                 </div>
 
                 <button type="button" class="btn-sm" style="background:transparent; border:1px solid #ef4444; color:#ef4444;" onclick="resetAllSiteData()">⚠️ Reset Everything to Default</button>
@@ -1734,98 +2262,10 @@
         </div>
     </div>
 
-    <!-- =========================
-         CUSTOM PROJECT BRIEF MODAL
-    ========================= -->
-    <div class="modal-overlay" id="briefModal">
-        <div class="auth-box">
-            <button type="button" class="close-modal" onclick="closeBriefModal()">✕</button>
-            <h3 style="color:var(--dark); font-size:20px; margin-bottom:6px;">Post a Project Brief</h3>
-            <p style="color:var(--muted); font-size:13px; margin-bottom:16px;">Tell us your budget & timeline — we will
-                send a custom plan on WhatsApp.</p>
-
-            <form class="auth-form" id="briefForm">
-                <input type="text" id="briefName" placeholder="Your Name" required>
-                <select id="briefCategory">
-                    <option value="Website / E-Commerce">Website / E-Commerce</option>
-                    <option value="Mobile App (Android/iOS)">Mobile App (Android/iOS)</option>
-                    <option value="Custom Software / POS">Custom Software / POS</option>
-                    <option value="AI Chatbot / Automation">AI Chatbot / Automation</option>
-                    <option value="Logo / UI-UX Design">Logo / UI-UX Design</option>
-                </select>
-                <select id="briefBudget">
-                    <option value="৳ 2,000 – ৳ 5,000">Budget: ৳ 2,000 – ৳ 5,000</option>
-                    <option value="৳ 5,000 – ৳ 15,000">Budget: ৳ 5,000 – ৳ 15,000</option>
-                    <option value="৳ 15,000 – ৳ 30,000+">Budget: ৳ 15,000 – ৳ 30,000+</option>
-                </select>
-                <textarea id="briefDesc" placeholder="Briefly describe your project goals..." style="min-height:85px;"
-                    required></textarea>
-                <button type="submit" class="btn-submit-wa">Send Brief on WhatsApp →</button>
-            </form>
-        </div>
-    </div>
-
-    <!-- =========================
-         CLIENT LOGIN / SIGNUP MODAL
-    ========================= -->
-    <div class="modal-overlay" id="authModal">
-        <div class="auth-box">
-            <button type="button" class="close-modal" onclick="closeAuthModal()">✕</button>
-            <div class="logo" style="font-size:24px;">tahmidtech<span>.</span></div>
-
-            <div class="auth-tabs">
-                <button type="button" class="auth-tab active" id="tabLogin" onclick="switchTab('login')">Sign In</button>
-                <button type="button" class="auth-tab" id="tabSignup" onclick="switchTab('signup')">Join Now</button>
-            </div>
-
-            <form class="auth-form" id="loginForm">
-                <input type="email" id="loginEmail" placeholder="Email Address" required>
-                <input type="password" id="loginPass" placeholder="Password" required>
-                <button type="submit" class="btn-submit-wa">Sign In</button>
-            </form>
-
-            <form class="auth-form" id="signupForm" style="display:none;">
-                <input type="text" id="regName" placeholder="Full Name" required>
-                <input type="email" id="regEmail" placeholder="Email Address" required>
-                <input type="text" id="regPhone" placeholder="WhatsApp / Phone Number" required>
-                <input type="password" id="regPass" placeholder="Create Password (min 4 chars)" minlength="4" required>
-                <button type="submit" class="btn-submit-wa">Create Account</button>
-            </form>
-
-            <p class="auth-msg" id="authMsg"></p>
-        </div>
-    </div>
-
     <!-- Floating WhatsApp -->
     <a href="https://wa.me/8801341725738" id="floatWaLink" target="_blank" class="whatsapp-float">💬 WhatsApp</a>
 
-    <!-- =========================
-         FOOTER & SOCIAL LINKS
-    ========================= -->
-    <footer>
-        <div class="container">
-            <a href="#home" class="logo">tahmidtech<span>.</span></a>
-            <p style="color:var(--muted); font-size:14px; margin-top:6px;">Digital Services & Software Solutions Marketplace</p>
-
-            <div class="social-row">
-                <a href="https://www.facebook.com/profile.php?id=61594999498534" target="_blank" class="soc-btn">📘 Facebook</a>
-                <a href="http://www.youtube.com/@darkanoncoder" target="_blank" class="soc-btn">▶️ YouTube</a>
-                <a href="https://github.com/tahmeedhossain744-coder" target="_blank" class="soc-btn">💻 GitHub</a>
-                <a href="https://www.linkedin.com/in/tahmeed-hossain-1a2704387/" target="_blank" class="soc-btn">💼 LinkedIn</a>
-                <a href="https://www.upwork.com/nx/s/find-work/" target="_blank" class="soc-btn">🟢 Upwork</a>
-                <a href="https://www.tiktok.com/@tahmeedhossain5" target="_blank" class="soc-btn">🎵 TikTok</a>
-                <a href="https://www.threads.com/?hl=en" target="_blank" class="soc-btn">🧵 Threads</a>
-                <a href="https://x.com/home?lang=en" target="_blank" class="soc-btn">✖️ X (Twitter)</a>
-                <a href="https://web.telegram.org/a/" target="_blank" class="soc-btn">✈️ Telegram</a>
-            </div>
-
-            <p style="color:var(--muted); font-size:13px;">© <span id="year"></span> <strong>tahmidtech.</strong> All Rights Reserved.</p>
-        </div>
-    </footer>
-
-    <!-- =========================
-         EMBEDDED SITE DATA STORE (AUTO-UPDATED ON EXPORT)
-    ========================= -->
+    <!-- EMBEDDED DATA STORE -->
     <script id="siteDataStore" type="application/json">
 {
   "settings": {
@@ -1833,6 +2273,15 @@
     "whatsapp": "8801341725738",
     "paymentNum": "01341725738",
     "email": "tahmeedhossain744@gmail.com",
+    "founderPhoto": "tahmeed.jpg",
+    "founderName": "Tahmeed Hossain",
+    "founderRole": "Founder & Lead Software Engineer",
+    "founderBio": "Building modern web applications, AI automation tools, and secure digital platforms for businesses.",
+    "qual1": "Diploma in Engineering — Computer Science & Technology (CST), Pabna Government Polytechnic Institute",
+    "qual2": "Secondary School Certificate (SSC) — Batch 2026",
+    "qual3": "Full-Stack Web Developer, AI Automation Builder & Cybersecurity Specialist",
+    "skills": "Full-Stack Web, Python & C, AI & Chatbots, Cybersecurity & OSINT, Android & POS",
+    "pubHeroDesc": "We empower businesses, startups, and institutions with modern websites, e-commerce platforms, Android apps, custom POS software, cybersecurity audits, and AI automation.",
     "heroTitle": "Find the right digital & tech service, right away.",
     "heroSub": "From responsive websites and e-commerce stores to custom software and AI automation — built cleanly for your business."
   },
@@ -1840,6 +2289,7 @@
     {
       "cat": "web",
       "badge": "Best Seller",
+      "image": "",
       "emoji": "🌐",
       "color": "bg-mint",
       "level": "Top Rated",
@@ -1852,6 +2302,7 @@
     {
       "cat": "web",
       "badge": "Popular",
+      "image": "",
       "emoji": "🛍️",
       "color": "bg-pink",
       "level": "Pro Service",
@@ -1864,6 +2315,7 @@
     {
       "cat": "app",
       "badge": "",
+      "image": "",
       "emoji": "📱",
       "color": "bg-blue",
       "level": "Verified",
@@ -1876,6 +2328,7 @@
     {
       "cat": "software",
       "badge": "",
+      "image": "",
       "emoji": "💻",
       "color": "bg-amber",
       "level": "Top Rated",
@@ -1888,6 +2341,7 @@
     {
       "cat": "ai",
       "badge": "Trending",
+      "image": "",
       "emoji": "🤖",
       "color": "bg-purple",
       "level": "AI Specialist",
@@ -1900,6 +2354,7 @@
     {
       "cat": "design",
       "badge": "",
+      "image": "",
       "emoji": "🎨",
       "color": "bg-coral",
       "level": "Creative",
@@ -1912,6 +2367,7 @@
     {
       "cat": "security",
       "badge": "",
+      "image": "",
       "emoji": "🛡️",
       "color": "bg-teal",
       "level": "Security Pro",
@@ -1924,6 +2380,7 @@
     {
       "cat": "security",
       "badge": "",
+      "image": "",
       "emoji": "🔐",
       "color": "bg-mint",
       "level": "Fast Fix",
@@ -1936,6 +2393,7 @@
     {
       "cat": "marketing",
       "badge": "",
+      "image": "",
       "emoji": "📈",
       "color": "bg-indigo",
       "level": "SEO Expert",
@@ -1948,6 +2406,7 @@
     {
       "cat": "marketing",
       "badge": "",
+      "image": "",
       "emoji": "📢",
       "color": "bg-blue",
       "level": "Growth",
@@ -1960,6 +2419,7 @@
     {
       "cat": "software",
       "badge": "Enterprise",
+      "image": "",
       "emoji": "🚀",
       "color": "bg-amber",
       "level": "Dedicated",
@@ -1972,6 +2432,7 @@
     {
       "cat": "web",
       "badge": "",
+      "image": "",
       "emoji": "☁️",
       "color": "bg-pink",
       "level": "24/7 Support",
@@ -2012,12 +2473,9 @@
     </script>
 
     <script>
-        document.getElementById("year").textContent = new Date().getFullYear();
+        document.querySelectorAll(".year-span").forEach(el => el.textContent = new Date().getFullYear());
 
-        // =========================
-        // LOAD & SAVE SITE DATA
-        // =========================
-        const STORAGE_KEY = "tahmidtech_cms_v1";
+        const STORAGE_KEY = "tahmidtech_cms_v4";
         const defaultData = JSON.parse(document.getElementById("siteDataStore").textContent);
 
         function getSiteData() {
@@ -2028,35 +2486,190 @@
         let siteData = getSiteData();
 
         function saveSiteData() {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(siteData));
-            renderAllContent();
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(siteData));
+                renderAllContent();
+            } catch (err) {
+                alert("⚠️ Storage full! Please use smaller images or Export & download index.html.");
+            }
         }
 
         // =========================
-        // RENDER SITE CONTENT DYNAMICALLY
+        // SMART IMAGE COMPRESSOR (FOR PRODUCT & FOUNDER PHOTOS)
+        // =========================
+        function compressImageFile(file, maxWidth, quality, callback) {
+            const reader = new FileReader();
+            reader.onload = function (event) {
+                const img = new Image();
+                img.onload = function () {
+                    const canvas = document.createElement("canvas");
+                    let width = img.width;
+                    let height = img.height;
+
+                    if (width > maxWidth) {
+                        height = Math.round((height * maxWidth) / width);
+                        width = maxWidth;
+                    }
+                    canvas.width = width;
+                    canvas.height = height;
+
+                    const ctx = canvas.getContext("2d");
+                    ctx.drawImage(img, 0, 0, width, height);
+                    const compressedDataUrl = canvas.toDataURL("image/jpeg", quality);
+                    callback(compressedDataUrl);
+                };
+                img.src = event.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // Product File Upload Listener
+        document.getElementById("agImageFile").addEventListener("change", function (e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            document.getElementById("agImgStatus").textContent = "⏳ Optimizing photo...";
+            compressImageFile(file, 650, 0.78, function (dataUrl) {
+                document.getElementById("agImageData").value = dataUrl;
+                document.getElementById("agImageUrl").value = "";
+                showProductImgPreview(dataUrl, "✅ Photo ready (" + file.name + ")");
+            });
+        });
+
+        // Product URL Input Listener
+        document.getElementById("agImageUrl").addEventListener("input", function (e) {
+            const url = e.target.value.trim();
+            if (url) {
+                document.getElementById("agImageData").value = url;
+                showProductImgPreview(url, "✅ Image URL linked");
+            } else {
+                clearProductImage();
+            }
+        });
+
+        function showProductImgPreview(src, statusText) {
+            const prev = document.getElementById("agImagePreview");
+            prev.src = src;
+            prev.style.display = "block";
+            document.getElementById("agImgStatus").textContent = statusText;
+            document.getElementById("clearProductImgBtn").style.display = "inline-block";
+        }
+
+        function clearProductImage() {
+            document.getElementById("agImageFile").value = "";
+            document.getElementById("agImageUrl").value = "";
+            document.getElementById("agImageData").value = "";
+            const prev = document.getElementById("agImagePreview");
+            prev.src = "";
+            prev.style.display = "none";
+            document.getElementById("agImgStatus").textContent = "No custom photo selected (Emoji banner will show).";
+            document.getElementById("clearProductImgBtn").style.display = "none";
+        }
+
+        // Founder Photo Upload Listener
+        document.getElementById("setFounderPhotoFile").addEventListener("change", function (e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            compressImageFile(file, 450, 0.85, function (dataUrl) {
+                document.getElementById("setFounderPhoto").value = dataUrl;
+            });
+        });
+
+        // =========================
+        // VIEW CONTROLLER (PUBLIC HOME VS LOGGED-IN PRODUCTS)
+        // =========================
+        let redirectAfterLogin = false;
+
+        function updateViewByAuth() {
+            const user = JSON.parse(localStorage.getItem("tt_active_user"));
+            const publicView = document.getElementById("publicLandingView");
+            const memberView = document.getElementById("memberMarketplaceView");
+
+            if (user) {
+                document.body.classList.add("member-logged-in");
+                publicView.style.display = "none";
+                memberView.style.display = "block";
+                document.getElementById("userDisplayName").textContent = user.name.split(" ")[0];
+                document.getElementById("clientName").value = user.name;
+                document.getElementById("clientContact").value = user.phone || user.email;
+                if (redirectAfterLogin) {
+                    redirectAfterLogin = false;
+                    document.getElementById("services").scrollIntoView({ behavior: "smooth" });
+                }
+            } else {
+                document.body.classList.remove("member-logged-in");
+                publicView.style.display = "block";
+                memberView.style.display = "none";
+            }
+        }
+
+        function handleProductsClick() {
+            const user = JSON.parse(localStorage.getItem("tt_active_user"));
+            if (user) {
+                updateViewByAuth();
+                document.getElementById("services").scrollIntoView({ behavior: "smooth" });
+            } else {
+                redirectAfterLogin = true;
+                openAuthModal('login');
+            }
+        }
+
+        function scrollToPubHome() {
+            document.getElementById("pubHome").scrollIntoView({ behavior: "smooth" });
+        }
+
+        function switchToPublicHome() {
+            document.body.classList.remove("member-logged-in");
+            document.getElementById("memberMarketplaceView").style.display = "none";
+            document.getElementById("publicLandingView").style.display = "block";
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        // =========================
+        // RENDER SITE CONTENT
         // =========================
         function renderAllContent() {
-            // Apply Settings
-            document.getElementById("heroTitleText").textContent = siteData.settings.heroTitle;
-            document.getElementById("heroSubText").textContent = siteData.settings.heroSub;
-            document.getElementById("payNum").textContent = siteData.settings.paymentNum;
-            document.getElementById("displayEmail").textContent = siteData.settings.email;
-            document.getElementById("displayEmail").href = "mailto:" + siteData.settings.email;
-            document.getElementById("displayWhatsapp").textContent = "+" + siteData.settings.whatsapp;
-            document.getElementById("displayWhatsapp").href = "https://wa.me/" + siteData.settings.whatsapp;
-            document.getElementById("floatWaLink").href = "https://wa.me/" + siteData.settings.whatsapp;
+            const s = siteData.settings;
+            document.getElementById("founderPhotoImg").src = s.founderPhoto || "tahmeed.jpg";
+            document.getElementById("founderNameText").textContent = s.founderName;
+            document.getElementById("founderRoleText").textContent = s.founderRole;
+            document.getElementById("founderBioText").textContent = s.founderBio;
 
-            // Render Service Gigs
+            document.getElementById("qualEdu1Text").textContent = s.qual1 || "";
+            document.getElementById("qualEdu2Text").textContent = s.qual2 || "";
+            document.getElementById("qualEdu3Text").textContent = s.qual3 || "";
+
+            const skillsArr = (s.skills || "").split(",").map(item => item.trim()).filter(Boolean);
+            document.getElementById("founderSkillChips").innerHTML = skillsArr
+                .map(skill => `<span class="skill-chip">${skill}</span>`)
+                .join("");
+
+            document.getElementById("pubHeroDesc").textContent = s.pubHeroDesc;
+            document.getElementById("pubFooterEmail").textContent = s.email;
+            document.getElementById("pubFooterWa").textContent = "+" + s.whatsapp;
+
+            document.getElementById("heroTitleText").textContent = s.heroTitle;
+            document.getElementById("heroSubText").textContent = s.heroSub;
+            document.getElementById("payNum").textContent = s.paymentNum;
+            document.getElementById("displayEmail").textContent = s.email;
+            document.getElementById("displayEmail").href = "mailto:" + s.email;
+            document.getElementById("displayWhatsapp").textContent = "+" + s.whatsapp;
+            document.getElementById("displayWhatsapp").href = "https://wa.me/" + s.whatsapp;
+            document.getElementById("floatWaLink").href = "https://wa.me/" + s.whatsapp;
+
+            // Render Product Cards (Supports Uploaded Image OR Fallback Emoji)
             const gigsGrid = document.getElementById("gigsGrid");
             gigsGrid.innerHTML = siteData.gigs.map((g, idx) => `
                 <div class="gig-card" data-cat="${g.cat}" data-keywords="${(g.keywords || '').toLowerCase()}">
                     <div class="card-admin-bar">
-                        <button type="button" class="btn-edit-card" onclick="editGig(${idx})">✏️ Edit</button>
-                        <button type="button" class="btn-del-card" onclick="deleteGig(${idx})">🗑️ Delete</button>
+                        <button type="button" style="background:#3b82f6; color:#fff;" onclick="editGig(${idx})">✏️ Edit</button>
+                        <button type="button" style="background:#ef4444; color:#fff;" onclick="deleteGig(${idx})">🗑️ Delete</button>
                     </div>
                     <div class="gig-thumb ${g.color || 'bg-mint'}">
                         ${g.badge ? `<span class="gig-badge">${g.badge}</span>` : ''}
-                        <div class="emoji-art">${g.emoji || '🚀'}</div>
+                        ${g.image
+                            ? `<img class="product-cover" src="${g.image}" alt="${g.title.replace(/"/g, '&quot;')}">`
+                            : `<div class="emoji-art">${g.emoji || '🚀'}</div>`
+                        }
                     </div>
                     <div class="gig-body">
                         <div class="seller-row">
@@ -2079,7 +2692,6 @@
                 </div>
             `).join("");
 
-            // Render Portfolio
             const portfolioGrid = document.getElementById("portfolioGrid");
             portfolioGrid.innerHTML = siteData.portfolio.map((p) => `
                 <div class="work-card">
@@ -2096,13 +2708,10 @@
                 </div>
             `).join("");
 
-            // Update Admin Dashboard Lists if Open
             renderAdminLists();
         }
 
-        // =========================
-        // BUILT-IN ADMIN SYSTEM
-        // =========================
+        // ADMIN SYSTEM
         let isAdminAuthenticated = sessionStorage.getItem("tt_admin_unlocked") === "true";
 
         function updateAdminUIState() {
@@ -2121,9 +2730,8 @@
         }
 
         function openAdminSystem() {
-            if (isAdminAuthenticated) {
-                openAdminPanel('manage');
-            } else {
+            if (isAdminAuthenticated) openAdminPanel('manage');
+            else {
                 document.getElementById("adminLoginModal").classList.add("active");
                 document.getElementById("adminPassInput").focus();
             }
@@ -2136,8 +2744,7 @@
 
         document.getElementById("adminAuthForm").addEventListener("submit", function (e) {
             e.preventDefault();
-            const entered = document.getElementById("adminPassInput").value;
-            if (entered === siteData.settings.adminPass) {
+            if (document.getElementById("adminPassInput").value === siteData.settings.adminPass) {
                 isAdminAuthenticated = true;
                 sessionStorage.setItem("tt_admin_unlocked", "true");
                 document.getElementById("adminPassInput").value = "";
@@ -2176,12 +2783,17 @@
 
         function renderAdminLists() {
             document.getElementById("totalGigsCount").textContent = siteData.gigs.length;
-            const listEl = document.getElementById("adminGigsList");
-            listEl.innerHTML = siteData.gigs.map((g, idx) => `
+            document.getElementById("adminGigsList").innerHTML = siteData.gigs.map((g, idx) => `
                 <div class="admin-item-row">
-                    <div class="admin-item-info">
-                        <strong>${g.emoji} ${g.title}</strong>
-                        <span>Category: ${g.cat.toUpperCase()} | Price: ${g.price}</span>
+                    <div style="display:flex; align-items:center; gap:10px;">
+                        ${g.image
+                            ? `<img src="${g.image}" style="width:46px; height:36px; border-radius:5px; object-fit:cover;">`
+                            : `<span style="font-size:24px;">${g.emoji}</span>`
+                        }
+                        <div class="admin-item-info">
+                            <strong>${g.title}</strong>
+                            <span>Category: ${g.cat.toUpperCase()} | Price: ${g.price}</span>
+                        </div>
                     </div>
                     <div class="admin-actions">
                         <button type="button" class="btn-sm" style="background:#3b82f6; color:#fff;" onclick="editGig(${idx})">Edit</button>
@@ -2190,8 +2802,7 @@
                 </div>
             `).join("");
 
-            const portListEl = document.getElementById("adminPortfolioList");
-            portListEl.innerHTML = siteData.portfolio.map((p, idx) => `
+            document.getElementById("adminPortfolioList").innerHTML = siteData.portfolio.map((p, idx) => `
                 <div class="admin-item-row">
                     <div class="admin-item-info">
                         <strong>${p.emoji} ${p.title}</strong>
@@ -2204,11 +2815,11 @@
             `).join("");
         }
 
-        // Add / Edit Service Form
         function prepareNewGig() {
             document.getElementById("editGigIndex").value = "-1";
             document.getElementById("gigFormHeading").textContent = "Add New Product / Service";
             document.getElementById("adminGigForm").reset();
+            clearProductImage();
             switchAdminTab('add');
         }
 
@@ -2225,6 +2836,14 @@
             document.getElementById("agBadge").value = g.badge || "";
             document.getElementById("agLevel").value = g.level || "Top Rated";
             document.getElementById("agKeywords").value = g.keywords || "";
+
+            if (g.image) {
+                document.getElementById("agImageData").value = g.image;
+                document.getElementById("agImageUrl").value = g.image.startsWith("data:") ? "" : g.image;
+                showProductImgPreview(g.image, "✅ Current product photo loaded");
+            } else {
+                clearProductImage();
+            }
             openAdminPanel('add');
         }
 
@@ -2242,6 +2861,7 @@
                 title: document.getElementById("agTitle").value.trim(),
                 cat: document.getElementById("agCat").value,
                 price: document.getElementById("agPrice").value.trim(),
+                image: document.getElementById("agImageData").value.trim(),
                 emoji: document.getElementById("agEmoji").value.trim() || "🚀",
                 color: document.getElementById("agColor").value,
                 badge: document.getElementById("agBadge").value.trim(),
@@ -2251,17 +2871,14 @@
                 keywords: document.getElementById("agKeywords").value.trim() || document.getElementById("agTitle").value.trim()
             };
 
-            if (idx >= 0) {
-                siteData.gigs[idx] = gigObj;
-            } else {
-                siteData.gigs.unshift(gigObj);
-            }
+            if (idx >= 0) siteData.gigs[idx] = gigObj;
+            else siteData.gigs.unshift(gigObj);
+
             saveSiteData();
             prepareNewGig();
             switchAdminTab('manage');
         });
 
-        // Add / Delete Portfolio
         document.getElementById("adminPortfolioForm").addEventListener("submit", function (e) {
             e.preventDefault();
             siteData.portfolio.push({
@@ -2283,34 +2900,49 @@
             }
         }
 
-        // Site Settings Form
         function loadSettingsForm() {
-            document.getElementById("setHeroTitle").value = siteData.settings.heroTitle;
-            document.getElementById("setHeroSub").value = siteData.settings.heroSub;
-            document.getElementById("setWhatsapp").value = siteData.settings.whatsapp;
-            document.getElementById("setPayment").value = siteData.settings.paymentNum;
-            document.getElementById("setEmail").value = siteData.settings.email;
-            document.getElementById("setAdminPass").value = siteData.settings.adminPass;
+            const s = siteData.settings;
+            document.getElementById("setFounderPhoto").value = s.founderPhoto || "tahmeed.jpg";
+            document.getElementById("setFounderName").value = s.founderName;
+            document.getElementById("setFounderRole").value = s.founderRole;
+            document.getElementById("setFounderBio").value = s.founderBio;
+            document.getElementById("setQual1").value = s.qual1 || "";
+            document.getElementById("setQual2").value = s.qual2 || "";
+            document.getElementById("setQual3").value = s.qual3 || "";
+            document.getElementById("setSkills").value = s.skills || "";
+            document.getElementById("setPubHeroDesc").value = s.pubHeroDesc;
+            document.getElementById("setWhatsapp").value = s.whatsapp;
+            document.getElementById("setPayment").value = s.paymentNum;
+            document.getElementById("setEmail").value = s.email;
+            document.getElementById("setAdminPass").value = s.adminPass;
         }
 
         document.getElementById("adminSettingsForm").addEventListener("submit", function (e) {
             e.preventDefault();
-            siteData.settings.heroTitle = document.getElementById("setHeroTitle").value.trim();
-            siteData.settings.heroSub = document.getElementById("setHeroSub").value.trim();
-            siteData.settings.whatsapp = document.getElementById("setWhatsapp").value.trim();
-            siteData.settings.paymentNum = document.getElementById("setPayment").value.trim();
-            siteData.settings.email = document.getElementById("setEmail").value.trim();
-            siteData.settings.adminPass = document.getElementById("setAdminPass").value.trim();
+            const s = siteData.settings;
+            s.founderPhoto = document.getElementById("setFounderPhoto").value.trim();
+            s.founderName = document.getElementById("setFounderName").value.trim();
+            s.founderRole = document.getElementById("setFounderRole").value.trim();
+            s.founderBio = document.getElementById("setFounderBio").value.trim();
+            s.qual1 = document.getElementById("setQual1").value.trim();
+            s.qual2 = document.getElementById("setQual2").value.trim();
+            s.qual3 = document.getElementById("setQual3").value.trim();
+            s.skills = document.getElementById("setSkills").value.trim();
+            s.pubHeroDesc = document.getElementById("setPubHeroDesc").value.trim();
+            s.whatsapp = document.getElementById("setWhatsapp").value.trim();
+            s.paymentNum = document.getElementById("setPayment").value.trim();
+            s.email = document.getElementById("setEmail").value.trim();
+            s.adminPass = document.getElementById("setAdminPass").value.trim();
             saveSiteData();
-            alert("✅ Site Settings Updated Successfully!");
+            alert("✅ Profile, Qualifications & Settings Updated!");
         });
 
-        // Export / Download Complete Standalone HTML with New Data
         function generateStandaloneHTML() {
             const cloneDoc = document.documentElement.cloneNode(true);
-            cloneDoc.querySelector("body").classList.remove("admin-active");
+            cloneDoc.querySelector("body").classList.remove("admin-active", "member-logged-in");
             cloneDoc.querySelector("#adminPanelModal").classList.remove("active");
             cloneDoc.querySelector("#adminLoginModal").classList.remove("active");
+            cloneDoc.querySelector("#authModal").classList.remove("active");
             cloneDoc.querySelector("#gigsGrid").innerHTML = "";
             cloneDoc.querySelector("#portfolioGrid").innerHTML = "";
             cloneDoc.querySelector("#siteDataStore").textContent = "\n" + JSON.stringify(siteData, null, 2) + "\n    ";
@@ -2318,8 +2950,7 @@
         }
 
         function downloadUpdatedHTML() {
-            const htmlContent = generateStandaloneHTML();
-            const blob = new Blob([htmlContent], { type: "text/html" });
+            const blob = new Blob([generateStandaloneHTML()], { type: "text/html" });
             const a = document.createElement("a");
             a.href = URL.createObjectURL(blob);
             a.download = "index.html";
@@ -2327,8 +2958,7 @@
         }
 
         function copyUpdatedHTML() {
-            const htmlContent = generateStandaloneHTML();
-            navigator.clipboard.writeText(htmlContent);
+            navigator.clipboard.writeText(generateStandaloneHTML());
             alert("📋 Updated full HTML code copied! Paste it into your GitHub index.html file.");
         }
 
@@ -2341,9 +2971,7 @@
             }
         }
 
-        // =========================
-        // DAY / NIGHT (LIGHT / DARK) TOGGLE
-        // =========================
+        // THEME, SEARCH & FILTERS
         function applyTheme(isDark) {
             document.body.classList.toggle("dark-mode", isDark);
             document.getElementById("themeIcon").textContent = isDark ? "☀️" : "🌙";
@@ -2357,11 +2985,8 @@
             localStorage.setItem("tahmidtech_theme", isDarkNow ? "dark" : "light");
         }
 
-        if (localStorage.getItem("tahmidtech_theme") === "dark") {
-            applyTheme(true);
-        }
+        if (localStorage.getItem("tahmidtech_theme") === "dark") applyTheme(true);
 
-        // Left Sidebar Drawer (☰)
         function toggleDrawer() {
             document.getElementById("sideDrawer").classList.toggle("open");
             document.getElementById("drawerBackdrop").classList.toggle("open");
@@ -2372,24 +2997,14 @@
             quickFilter(cat);
         }
 
-        // Mega Dropdown Menu
         const megaMenu = document.getElementById("megaMenu");
         function toggleMegaMenu(forceOpen) {
-            if (forceOpen === true) {
-                megaMenu.classList.add("open");
-            } else {
-                megaMenu.classList.toggle("open");
-            }
+            if (forceOpen === true) megaMenu.classList.add("open");
+            else megaMenu.classList.toggle("open");
         }
-        function closeMegaMenu() {
-            megaMenu.classList.remove("open");
-        }
-        function megaOrder(serviceName) {
-            closeMegaMenu();
-            orderService(serviceName);
-        }
+        function closeMegaMenu() { megaMenu.classList.remove("open"); }
+        function megaOrder(serviceName) { closeMegaMenu(); orderService(serviceName); }
 
-        // Project Brief Modal
         const briefModal = document.getElementById("briefModal");
         function openBriefModal() { briefModal.classList.add("active"); }
         function closeBriefModal() { briefModal.classList.remove("active"); }
@@ -2397,24 +3012,16 @@
 
         document.getElementById("briefForm").addEventListener("submit", function (e) {
             e.preventDefault();
-            const name = document.getElementById("briefName").value.trim();
-            const cat = document.getElementById("briefCategory").value;
-            const budget = document.getElementById("briefBudget").value;
-            const desc = document.getElementById("briefDesc").value.trim();
-
             const msg =
-                `*Project Brief - tahmidtech.*%0A` +
-                `-------------------------%0A` +
-                `*Client:* ${encodeURIComponent(name)}%0A` +
-                `*Category:* ${encodeURIComponent(cat)}%0A` +
-                `*Est. Budget:* ${encodeURIComponent(budget)}%0A` +
-                `*Project Brief:* ${encodeURIComponent(desc)}`;
-
+                `*Project Brief - tahmidtech.*%0A-------------------------%0A` +
+                `*Client:* ${encodeURIComponent(document.getElementById("briefName").value.trim())}%0A` +
+                `*Category:* ${encodeURIComponent(document.getElementById("briefCategory").value)}%0A` +
+                `*Est. Budget:* ${encodeURIComponent(document.getElementById("briefBudget").value)}%0A` +
+                `*Project Brief:* ${encodeURIComponent(document.getElementById("briefDesc").value.trim())}`;
             closeBriefModal();
             window.open(`https://wa.me/${siteData.settings.whatsapp}?text=${msg}`, "_blank");
         });
 
-        // Sync Hero Search & Top Search
         function syncSearch(val) {
             document.getElementById("topSearchInput").value = val;
             filterServices();
@@ -2424,28 +3031,19 @@
             document.getElementById("services").scrollIntoView({ behavior: "smooth" });
         }
 
-        // Live Search Filter
         function filterServices() {
             const query = document.getElementById("topSearchInput").value.toLowerCase().trim();
-            const cards = document.querySelectorAll(".gig-card");
-            cards.forEach(card => {
+            document.querySelectorAll(".gig-card").forEach(card => {
                 const text = (card.innerText + " " + card.dataset.keywords).toLowerCase();
                 card.style.display = text.includes(query) ? "flex" : "none";
             });
         }
 
-        // Category Filter
         function filterCategory(cat, btn) {
             document.querySelectorAll("#categoryList button").forEach(b => b.classList.remove("active"));
             if (btn) btn.classList.add("active");
-
-            const cards = document.querySelectorAll(".gig-card");
-            cards.forEach(card => {
-                if (cat === "all" || card.dataset.cat === cat) {
-                    card.style.display = "flex";
-                } else {
-                    card.style.display = "none";
-                }
+            document.querySelectorAll(".gig-card").forEach(card => {
+                card.style.display = (cat === "all" || card.dataset.cat === cat) ? "flex" : "none";
             });
         }
 
@@ -2454,13 +3052,11 @@
             scrollToServices();
         }
 
-        // Select Service & Scroll to Order
         function orderService(serviceName) {
             document.getElementById("selectedService").value = serviceName;
             document.getElementById("order").scrollIntoView({ behavior: "smooth" });
         }
 
-        // Copy Payment Number
         function copyNum() {
             navigator.clipboard.writeText(document.getElementById("payNum").textContent);
             const btn = document.querySelector(".copy-btn");
@@ -2468,30 +3064,20 @@
             setTimeout(() => btn.textContent = "Copy Number", 2000);
         }
 
-        // WhatsApp Order Submit
         document.getElementById("orderForm").addEventListener("submit", function (e) {
             e.preventDefault();
-            const name = document.getElementById("clientName").value.trim();
-            const contact = document.getElementById("clientContact").value.trim();
-            const service = document.getElementById("selectedService").value.trim();
-            const details = document.getElementById("projectDetails").value.trim();
-            const method = document.getElementById("paymentMethod").value;
-            const trx = document.getElementById("trxId").value.trim() || "Not Paid Yet";
-
             const msg =
-                `*New Order - tahmidtech.*%0A` +
-                `-------------------------%0A` +
-                `*Client:* ${encodeURIComponent(name)}%0A` +
-                `*Contact:* ${encodeURIComponent(contact)}%0A` +
-                `*Service:* ${encodeURIComponent(service)}%0A` +
-                `*Payment:* ${encodeURIComponent(method)}%0A` +
-                `*TrxID:* ${encodeURIComponent(trx)}%0A` +
-                `*Details:* ${encodeURIComponent(details)}`;
-
+                `*New Order - tahmidtech.*%0A-------------------------%0A` +
+                `*Client:* ${encodeURIComponent(document.getElementById("clientName").value.trim())}%0A` +
+                `*Contact:* ${encodeURIComponent(document.getElementById("clientContact").value.trim())}%0A` +
+                `*Service:* ${encodeURIComponent(document.getElementById("selectedService").value.trim())}%0A` +
+                `*Payment:* ${encodeURIComponent(document.getElementById("paymentMethod").value)}%0A` +
+                `*TrxID:* ${encodeURIComponent(document.getElementById("trxId").value.trim() || "Not Paid Yet")}%0A` +
+                `*Details:* ${encodeURIComponent(document.getElementById("projectDetails").value.trim())}`;
             window.open(`https://wa.me/${siteData.settings.whatsapp}?text=${msg}`, "_blank");
         });
 
-        // Client Sign In / Join Modal Logic
+        // CLIENT LOGIN / SIGNUP LOGIC
         const authModal = document.getElementById("authModal");
         function openAuthModal(tab) {
             authModal.classList.add("active");
@@ -2521,7 +3107,7 @@
 
             let users = JSON.parse(localStorage.getItem("tt_users") || "[]");
             if (users.some(u => u.email === email)) {
-                document.getElementById("authMsg").style.color = "#d93025";
+                document.getElementById("authMsg").style.color = "#ef4444";
                 document.getElementById("authMsg").textContent = "Email already registered. Please Sign In.";
                 return;
             }
@@ -2530,7 +3116,7 @@
             localStorage.setItem("tt_users", JSON.stringify(users));
             localStorage.setItem("tt_active_user", JSON.stringify(user));
             closeAuthModal();
-            refreshUserUI();
+            updateViewByAuth();
         });
 
         document.getElementById("loginForm").addEventListener("submit", function (e) {
@@ -2541,44 +3127,27 @@
             let users = JSON.parse(localStorage.getItem("tt_users") || "[]");
             const found = users.find(u => u.email === email && u.pass === pass);
             if (!found) {
-                document.getElementById("authMsg").style.color = "#d93025";
-                document.getElementById("authMsg").textContent = "Wrong email or password.";
+                document.getElementById("authMsg").style.color = "#ef4444";
+                document.getElementById("authMsg").textContent = "Wrong email or password. New here? Click 'Join Now'.";
                 return;
             }
             localStorage.setItem("tt_active_user", JSON.stringify(found));
             closeAuthModal();
-            refreshUserUI();
+            updateViewByAuth();
         });
-
-        function refreshUserUI() {
-            const user = JSON.parse(localStorage.getItem("tt_active_user"));
-            if (user) {
-                document.getElementById("signInBtn").style.display = "none";
-                document.getElementById("joinBtn").style.display = "none";
-                document.getElementById("userBadge").style.display = "inline-flex";
-                document.getElementById("userDisplayName").textContent = user.name.split(" ")[0];
-                document.getElementById("clientName").value = user.name;
-                document.getElementById("clientContact").value = user.phone || user.email;
-            } else {
-                document.getElementById("signInBtn").style.display = "inline-block";
-                document.getElementById("joinBtn").style.display = "inline-block";
-                document.getElementById("userBadge").style.display = "none";
-            }
-        }
 
         function logoutUser() {
             localStorage.removeItem("tt_active_user");
-            refreshUserUI();
+            updateViewByAuth();
+            window.scrollTo({ top: 0, behavior: "smooth" });
         }
 
-        // Initial Render
         renderAllContent();
         updateAdminUIState();
-        refreshUserUI();
+        updateViewByAuth();
     </script>
 
 </body>
 
 </html>
-
 
