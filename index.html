@@ -2095,7 +2095,7 @@
             <!-- Tab Users -->
             <div id="apanel-users" style="display:none;">
                 <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-                    <strong style="font-size:14px;">Registered Users List</strong>
+                    <strong style="font-size:14px;">Registered Users — Active / Decline Control</strong>
                     <button type="button" class="btn-sm" style="background:#00d2ff; color:#06101f;" onclick="refreshAdminFirebaseData()">🔄 Refresh Users</button>
                 </div>
                 <div id="adminUsersList">
@@ -2621,7 +2621,7 @@
             const publicView = document.getElementById("publicLandingView");
             const memberView = document.getElementById("memberMarketplaceView");
 
-            if (user) {
+            if (user && user.status !== "declined") {
                 document.body.classList.add("member-logged-in");
                 publicView.style.display = "none";
                 memberView.style.display = "block";
@@ -2642,7 +2642,7 @@
 
         function handleProductsClick() {
             const user = JSON.parse(localStorage.getItem("tt_active_user"));
-            if (user) {
+            if (user && user.status !== "declined") {
                 updateViewByAuth();
                 document.getElementById("services").scrollIntoView({ behavior: "smooth" });
             } else {
@@ -3142,7 +3142,7 @@
                 document.getElementById("authMsg").textContent = "Email already registered. Please Sign In.";
                 return;
             }
-            const user = { name, email, phone, pass };
+            const user = { name, email, phone, pass, status: "active" };
             users.push(user);
             localStorage.setItem("tt_users", JSON.stringify(users));
             localStorage.setItem("tt_active_user", JSON.stringify(user));
@@ -3160,6 +3160,11 @@
             if (!found) {
                 document.getElementById("authMsg").style.color = "#ef4444";
                 document.getElementById("authMsg").textContent = "Wrong email or password. New here? Click 'Join Now'.";
+                return;
+            }
+            if (found.status === "declined") {
+                document.getElementById("authMsg").style.color = "#ef4444";
+                document.getElementById("authMsg").textContent = "❌ Your account has been declined by Admin.";
                 return;
             }
             localStorage.setItem("tt_active_user", JSON.stringify(found));
@@ -3214,7 +3219,7 @@
         const auth = getAuth(app);
         const db = getFirestore(app);
 
-        // ১. নতুন ইউজার সাইনআপ ও Firestore-এ সেভ
+        // ১. নতুন ইউজার সাইনআপ ও Firestore-এ সেভ (ডিফল্ট status: "active" যাতে সাথে সাথেই লগইন করতে পারে)
         const oldSignup = document.getElementById("signupForm");
         if (oldSignup) {
             const newSignup = oldSignup.cloneNode(true);
@@ -3229,7 +3234,14 @@
                 if (msgEl) { msgEl.style.color = "#00d2ff"; msgEl.textContent = "⏳ Creating account..."; }
                 try {
                     const cred = await createUserWithEmailAndPassword(auth, email, pass);
-                    const userObj = { uid: cred.user.uid, name, email, phone, joinedAt: new Date().toLocaleString() };
+                    const userObj = {
+                        uid: cred.user.uid,
+                        name,
+                        email,
+                        phone,
+                        status: "active",
+                        joinedAt: new Date().toLocaleString()
+                    };
                     await setDoc(doc(db, "users", cred.user.uid), userObj);
                     localStorage.setItem("tt_active_user", JSON.stringify(userObj));
                     closeAuthModal();
@@ -3240,7 +3252,7 @@
             });
         }
 
-        // ২. ইউজার লগইন
+        // ২. ইউজার লগইন (declined হলে আটকে দেবে)
         const oldLogin = document.getElementById("loginForm");
         if (oldLogin) {
             const newLogin = oldLogin.cloneNode(true);
@@ -3254,7 +3266,21 @@
                 try {
                     const cred = await signInWithEmailAndPassword(auth, email, pass);
                     const snap = await getDoc(doc(db, "users", cred.user.uid));
-                    const profile = snap.exists() ? snap.data() : { uid: cred.user.uid, name: email.split("@")[0], email, phone: "" };
+                    const profile = snap.exists()
+                        ? snap.data()
+                        : { uid: cred.user.uid, name: email.split("@")[0], email, phone: "", status: "active" };
+
+                    if (profile.status === "declined") {
+                        await signOut(auth);
+                        localStorage.removeItem("tt_active_user");
+                        updateViewByAuth();
+                        if (msgEl) {
+                            msgEl.style.color = "#ef4444";
+                            msgEl.textContent = "❌ Your account has been declined by Admin.";
+                        }
+                        return;
+                    }
+
                     localStorage.setItem("tt_active_user", JSON.stringify(profile));
                     closeAuthModal();
                     updateViewByAuth();
@@ -3318,7 +3344,19 @@
             });
         }
 
-        // ৪. অ্যাডমিন প্যানেলে অর্ডারের সম্পূর্ণ তথ্য + Approve / Decline বাটন ও Users লোড করা
+        // ৪. অ্যাডমিন প্যানেল থেকে ইউজারের স্ট্যাটাস (Active / Decline) আপডেট করা
+        window.updateUserStatus = async function (userUid, newStatus) {
+            if (!userUid) return;
+            try {
+                await updateDoc(doc(db, "users", userUid), { status: newStatus });
+                alert(`✅ User marked as ${newStatus.toUpperCase()}!`);
+                window.refreshAdminFirebaseData();
+            } catch (err) {
+                alert("❌ Failed to update user status: " + err.message);
+            }
+        };
+
+        // ৫. অ্যাডমিন প্যানেলে অর্ডারের সম্পূর্ণ তথ্য + Users ট্যাবে Active / Decline বাটন লোড করা
         window.refreshAdminFirebaseData = async function () {
             const ordersListEl = document.getElementById("adminOrdersList");
             const usersListEl = document.getElementById("adminUsersList");
@@ -3354,7 +3392,10 @@
 
                 const userSnap = await getDocs(collection(db, "users"));
                 let users = [];
-                userSnap.forEach((d) => users.push(d.data()));
+                userSnap.forEach((d) => {
+                    const data = d.data();
+                    users.push({ uid: data.uid || d.id, ...data });
+                });
 
                 if (document.getElementById("totalUsersBadge")) {
                     document.getElementById("totalUsersBadge").textContent = users.length;
@@ -3363,22 +3404,30 @@
                 if (usersListEl) {
                     usersListEl.innerHTML = users.length === 0
                         ? `<p style="color:#94a3b8; font-size:13px;">No registered users yet.</p>`
-                        : users.map((u, i) => `
-                            <div class="admin-item-row">
-                                <div class="admin-item-info">
-                                    <strong>#${i + 1} — ${u.name}</strong>
-                                    <span>📧 ${u.email} | 📱 ${u.phone || "N/A"}</span>
-                                    <span>📅 Joined: ${u.joinedAt || "Recently"}</span>
+                        : users.map((u, i) => {
+                            const currentStatus = u.status || "active";
+                            const statusColor = currentStatus === "declined" ? "#ef4444" : "#1dbf73";
+                            return `
+                                <div style="display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap; padding:14px; border:1px solid #1e293b; border-radius:10px; margin-bottom:12px; background:#080d19;">
+                                    <div style="line-height:1.6;">
+                                        <strong style="color:#fff; font-size:14.5px;">#${i + 1} — ${u.name || "User"} <span style="color:${statusColor};">[${currentStatus.toUpperCase()}]</span></strong><br>
+                                        <span style="color:#e2e8f0; font-size:13px;">📧 ${u.email || "N/A"} | 📱 ${u.phone || "N/A"}</span><br>
+                                        <span style="color:#94a3b8; font-size:12px;">📅 Joined: ${u.joinedAt || "Recently"}</span>
+                                    </div>
+                                    <div style="display:flex; gap:8px; flex-shrink:0;">
+                                        <button type="button" style="background:#1dbf73; color:#fff; border:0; padding:8px 14px; border-radius:6px; font-weight:700; cursor:pointer;" onclick="updateUserStatus('${u.uid}', 'active')">✅ Active</button>
+                                        <button type="button" style="background:#ef4444; color:#fff; border:0; padding:8px 14px; border-radius:6px; font-weight:700; cursor:pointer;" onclick="updateUserStatus('${u.uid}', 'declined')">❌ Decline</button>
+                                    </div>
                                 </div>
-                            </div>
-                        `).join("");
+                            `;
+                        }).join("");
                 }
             } catch (err) {
                 if (ordersListEl) ordersListEl.innerHTML = `<p style="color:#ef4444;">❌ Firestore error: ${err.message}</p>`;
             }
         };
 
-        // ৫. অ্যাডমিনের Approve / Decline বাটনে ক্লিক করলে স্ট্যাটাস আপডেট হবে
+        // ৬. অ্যাডমিনের Approve / Decline বাটনে ক্লিক করলে স্ট্যাটাস আপডেট হবে
         window.updateOrderStatus = async function (orderId, newStatus) {
             try {
                 await updateDoc(doc(db, "orders", orderId), { status: newStatus });
@@ -3389,7 +3438,7 @@
             }
         };
 
-        // ৬. কাস্টমারের নিজের অর্ডারের সম্পূর্ণ তথ্য ও স্ট্যাটাস দেখা
+        // ৭. কাস্টমারের নিজের অর্ডারের সম্পূর্ণ তথ্য ও স্ট্যাটাস দেখা
         window.loadMyOrders = async function () {
             const myListEl = document.getElementById("myOrdersList");
             if (!myListEl) return;
@@ -3428,7 +3477,16 @@
         onAuthStateChanged(auth, async (user) => {
             if (user) {
                 const snap = await getDoc(doc(db, "users", user.uid));
-                if (snap.exists()) localStorage.setItem("tt_active_user", JSON.stringify(snap.data()));
+                if (snap.exists()) {
+                    const profile = snap.data();
+                    if (profile.status === "declined") {
+                        await signOut(auth);
+                        localStorage.removeItem("tt_active_user");
+                        updateViewByAuth();
+                        return;
+                    }
+                    localStorage.setItem("tt_active_user", JSON.stringify(profile));
+                }
                 updateViewByAuth();
             }
         });
@@ -3437,5 +3495,3 @@
 </body>
 
 </html>
-
-
