@@ -7,7 +7,7 @@
 
     <title>tahmidtech. | Digital & IT Services Marketplace</title>
     <meta name="description"
-        content="Find top web development, app development, custom software, UI/UX design, and AI automation services at tahmidtech.">
+        content="Find top web development, app development, custom software, UI/UX design, cybersecurity, and AI automation services at tahmidtech.">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,8 +15,8 @@
 
     <style>
         /* =========================
-   GLOBAL & LIGHT/DARK THEME
-========================= */
+           GLOBAL & LIGHT/DARK THEME
+        ========================= */
         * {
             margin: 0;
             padding: 0;
@@ -38,7 +38,6 @@
             --badge-bg: #f9f9fa;
         }
 
-        /* Dark / Night Mode Colors */
         body.dark-mode {
             --bg: #0f1115;
             --surface: #161920;
@@ -77,8 +76,8 @@
         }
 
         /* =========================
-   HEADER & TOP NAVBAR
-========================= */
+           HEADER & TOP NAVBAR
+        ========================= */
         header {
             position: sticky;
             top: 0;
@@ -93,7 +92,7 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 14px;
+            gap: 12px;
         }
 
         .brand-group {
@@ -131,7 +130,7 @@
 
         .header-search {
             flex: 1;
-            max-width: 480px;
+            max-width: 440px;
             display: flex;
             border: 1px solid var(--border);
             border-radius: 6px;
@@ -169,7 +168,7 @@
         .nav-right {
             display: flex;
             align-items: center;
-            gap: 14px;
+            gap: 12px;
             white-space: nowrap;
         }
 
@@ -185,15 +184,15 @@
             color: var(--green);
         }
 
-        /* Theme Toggle Button (Light / Dark) */
-        .theme-toggle {
+        .theme-toggle,
+        .admin-nav-btn {
             display: inline-flex;
             align-items: center;
-            gap: 6px;
+            gap: 5px;
             background: var(--surface);
             border: 1px solid var(--border);
             color: var(--dark);
-            padding: 7px 13px;
+            padding: 7px 12px;
             border-radius: 20px;
             font-size: 13px;
             font-weight: 600;
@@ -201,8 +200,16 @@
             transition: .2s;
         }
 
-        .theme-toggle:hover {
+        .theme-toggle:hover,
+        .admin-nav-btn:hover {
             border-color: var(--green);
+            color: var(--green);
+        }
+
+        .admin-nav-btn.logged-in {
+            background: rgba(29, 191, 115, 0.15);
+            border-color: var(--green);
+            color: var(--green);
         }
 
         .btn-signin {
@@ -256,8 +263,8 @@
         }
 
         /* =========================
-   CATEGORY BAR & MEGA DROPDOWN
-========================= */
+           CATEGORY BAR & MEGA DROPDOWN
+        ========================= */
         .category-bar {
             border-top: 1px solid var(--border);
             background: var(--bg);
@@ -342,8 +349,8 @@
         }
 
         /* =========================
-   LEFT SIDEBAR DRAWER (☰)
-========================= */
+           LEFT SIDEBAR DRAWER (☰)
+        ========================= */
         .drawer-backdrop {
             display: none;
             position: fixed;
@@ -414,8 +421,8 @@
         }
 
         /* =========================
-   HERO BANNER
-========================= */
+           HERO BANNER
+        ========================= */
         .hero-banner {
             margin: 26px auto;
             background: linear-gradient(125deg, #0a4226 0%, #0d5c36 55%, #167a48 100%);
@@ -434,11 +441,6 @@
             font-weight: 700;
             margin-bottom: 16px;
             letter-spacing: -1px;
-        }
-
-        .hero-banner h1 i {
-            font-family: Georgia, serif;
-            font-weight: 400;
         }
 
         .hero-banner p {
@@ -522,8 +524,8 @@
         }
 
         /* =========================
-   BUSINESS SOLUTIONS STRIP
-========================= */
+           BUSINESS SOLUTIONS STRIP
+        ========================= */
         .solutions-strip {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
@@ -571,8 +573,8 @@
         }
 
         /* =========================
-   SECTIONS & GIG CARDS
-========================= */
+           SECTIONS & GIG CARDS
+        ========================= */
         section {
             padding: 50px 0;
         }
@@ -612,6 +614,7 @@
             flex-direction: column;
             justify-content: space-between;
             transition: .25s;
+            position: relative;
         }
 
         .gig-card:hover {
@@ -620,7 +623,7 @@
         }
 
         .gig-thumb {
-            height: 160px;
+            height: 155px;
             display: grid;
             place-items: center;
             padding: 20px;
@@ -628,7 +631,7 @@
         }
 
         .gig-thumb .emoji-art {
-            font-size: 52px;
+            font-size: 50px;
         }
 
         .gig-badge {
@@ -643,37 +646,14 @@
             border-radius: 4px;
         }
 
-        .bg-mint {
-            background: linear-gradient(135deg, #c6ead7, #9bd7b8);
-        }
-
-        .bg-pink {
-            background: linear-gradient(135deg, #f8c6d0, #f29eb0);
-        }
-
-        .bg-blue {
-            background: linear-gradient(135deg, #c5defa, #96c2f5);
-        }
-
-        .bg-amber {
-            background: linear-gradient(135deg, #fbe0b5, #f5c67d);
-        }
-
-        .bg-purple {
-            background: linear-gradient(135deg, #dfd0fa, #bfa4f5);
-        }
-
-        .bg-teal {
-            background: linear-gradient(135deg, #bfe9ea, #8cd4d6);
-        }
-
-        .bg-coral {
-            background: linear-gradient(135deg, #fad0c4, #f5a692);
-        }
-
-        .bg-indigo {
-            background: linear-gradient(135deg, #ccd4fa, #9eaef5);
-        }
+        .bg-mint { background: linear-gradient(135deg, #c6ead7, #9bd7b8); }
+        .bg-pink { background: linear-gradient(135deg, #f8c6d0, #f29eb0); }
+        .bg-blue { background: linear-gradient(135deg, #c5defa, #96c2f5); }
+        .bg-amber { background: linear-gradient(135deg, #fbe0b5, #f5c67d); }
+        .bg-purple { background: linear-gradient(135deg, #dfd0fa, #bfa4f5); }
+        .bg-teal { background: linear-gradient(135deg, #bfe9ea, #8cd4d6); }
+        .bg-coral { background: linear-gradient(135deg, #fad0c4, #f5a692); }
+        .bg-indigo { background: linear-gradient(135deg, #ccd4fa, #9eaef5); }
 
         .gig-body {
             padding: 16px;
@@ -773,9 +753,42 @@
             background: var(--green-dark);
         }
 
+        /* Quick Admin Controls on Cards when Admin is Logged In */
+        .card-admin-bar {
+            display: none;
+            background: #111827;
+            padding: 6px 10px;
+            justify-content: space-between;
+            gap: 6px;
+        }
+
+        body.admin-active .card-admin-bar {
+            display: flex;
+        }
+
+        .card-admin-bar button {
+            flex: 1;
+            border: 0;
+            padding: 5px;
+            border-radius: 4px;
+            font-size: 11.5px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-edit-card {
+            background: #3b82f6;
+            color: #fff;
+        }
+
+        .btn-del-card {
+            background: #ef4444;
+            color: #fff;
+        }
+
         /* =========================
-   LIVE PORTFOLIO SECTION
-========================= */
+           LIVE PORTFOLIO SECTION
+        ========================= */
         .portfolio-bg {
             background: var(--surface);
             border-top: 1px solid var(--border);
@@ -860,8 +873,8 @@
         }
 
         /* =========================
-   ORDER & PAYMENT SECTION
-========================= */
+           ORDER & PAYMENT SECTION
+        ========================= */
         .order-wrapper {
             display: grid;
             grid-template-columns: .9fr 1.1fr;
@@ -980,16 +993,17 @@
         }
 
         /* =========================
-   AUTH & BRIEF MODALS
-========================= */
+           MODALS (AUTH, BRIEF & ADMIN PANEL)
+        ========================= */
         .modal-overlay {
             display: none;
             position: fixed;
             inset: 0;
-            background: rgba(0, 0, 0, 0.68);
+            background: rgba(0, 0, 0, 0.72);
             z-index: 2000;
             place-items: center;
-            padding: 20px;
+            padding: 16px;
+            overflow-y: auto;
         }
 
         .modal-overlay.active {
@@ -997,13 +1011,25 @@
         }
 
         .auth-box {
-            width: min(430px, 100%);
+            width: min(440px, 100%);
             background: var(--card-bg);
             border: 1px solid var(--border);
             border-radius: 12px;
             padding: 28px;
             position: relative;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+        }
+
+        .admin-panel-box {
+            width: min(820px, 100%);
+            max-height: 90vh;
+            overflow-y: auto;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 26px;
+            position: relative;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
         }
 
         .close-modal {
@@ -1026,21 +1052,29 @@
             margin: 16px 0 20px;
         }
 
+        .admin-tabs {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 12px;
+            margin: 14px 0 18px;
+        }
+
         .auth-tab {
             border: 0;
             background: transparent;
-            padding: 9px;
+            padding: 9px 14px;
             border-radius: 6px;
             font-weight: 600;
-            font-size: 14px;
+            font-size: 13.5px;
             color: var(--muted);
             cursor: pointer;
         }
 
         .auth-tab.active {
-            background: var(--card-bg);
-            color: var(--dark);
-            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+            background: var(--green);
+            color: #ffffff;
         }
 
         .auth-form {
@@ -1051,13 +1085,59 @@
         .auth-form input,
         .auth-form select,
         .auth-form textarea {
-            padding: 12px 14px;
+            padding: 11px 13px;
             border: 1px solid var(--border);
             background: var(--input-bg);
             color: var(--dark);
             border-radius: 6px;
             font-size: 14px;
             outline: none;
+            width: 100%;
+        }
+
+        .auth-form label {
+            font-size: 12.5px;
+            font-weight: 600;
+            color: var(--muted);
+            margin-bottom: -6px;
+        }
+
+        .admin-item-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            margin-bottom: 10px;
+            background: var(--surface);
+        }
+
+        .admin-item-info strong {
+            display: block;
+            font-size: 14px;
+            color: var(--dark);
+        }
+
+        .admin-item-info span {
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .admin-actions {
+            display: flex;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+
+        .btn-sm {
+            border: 0;
+            padding: 6px 11px;
+            border-radius: 5px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
         }
 
         .auth-msg {
@@ -1068,8 +1148,8 @@
         }
 
         /* =========================
-   FOOTER
-========================= */
+           FOOTER
+        ========================= */
         footer {
             background: var(--bg);
             border-top: 1px solid var(--border);
@@ -1118,10 +1198,9 @@
         }
 
         /* =========================
-   RESPONSIVE
-========================= */
+           RESPONSIVE
+        ========================= */
         @media(max-width: 1024px) {
-
             .gigs-grid,
             .solutions-strip {
                 grid-template-columns: repeat(2, 1fr);
@@ -1138,7 +1217,6 @@
         }
 
         @media(max-width: 768px) {
-
             .header-search,
             .nav-link {
                 display: none;
@@ -1151,7 +1229,6 @@
         }
 
         @media(max-width: 520px) {
-
             .gigs-grid,
             .solutions-strip,
             .form-row-2,
@@ -1165,8 +1242,8 @@
 <body>
 
     <!-- =========================
-     LEFT SIDEBAR DRAWER (☰)
-========================= -->
+         LEFT SIDEBAR DRAWER (☰)
+    ========================= -->
     <div class="drawer-backdrop" id="drawerBackdrop" onclick="toggleDrawer()"></div>
     <aside class="side-drawer" id="sideDrawer">
         <div class="drawer-top">
@@ -1178,7 +1255,8 @@
             onclick="toggleDrawer(); openAuthModal('signup');">Join tahmidtech</button>
 
         <div class="drawer-section">
-            <h5>Appearance</h5>
+            <h5>Control & Theme</h5>
+            <button type="button" onclick="toggleDrawer(); openAdminSystem();">⚙️ Admin Panel (Manage Site)</button>
             <button type="button" onclick="toggleDarkMode()" id="drawerThemeBtn">🌙 Switch to Dark Mode</button>
         </div>
 
@@ -1191,19 +1269,20 @@
             <button onclick="drawerFilter('design')">Graphics & UI/UX</button>
             <button onclick="drawerFilter('security')">Cybersecurity</button>
             <button onclick="drawerFilter('ai')">AI & Automation</button>
+            <button onclick="drawerFilter('marketing')">SEO & Marketing</button>
         </div>
 
         <div class="drawer-section">
             <h5>Business Solutions</h5>
-            <button onclick="toggleDrawer(); openBriefModal();">Post a Project Brief</button>
-            <a href="#portfolio" onclick="toggleDrawer()">Live Service Catalog</a>
+            <button onclick="toggleDrawer(); openBriefModal();">End-to-End Project Brief</button>
+            <a href="#portfolio" onclick="toggleDrawer()">Live Client Demos</a>
             <a href="#order" onclick="toggleDrawer()">Contact Sales & Support</a>
         </div>
     </aside>
 
     <!-- =========================
-     HEADER (FIVERR STYLE)
-========================= -->
+         HEADER (FIVERR STYLE)
+    ========================= -->
     <header onmouseleave="closeMegaMenu()">
         <div class="container top-nav">
             <div class="brand-group">
@@ -1212,15 +1291,20 @@
             </div>
 
             <div class="header-search">
-                <input type="text" id="topSearchInput" placeholder="Find services (e.g. Website, App, AI, Logo)..."
+                <input type="text" id="topSearchInput" placeholder="Find services (e.g. Website, App, AI, Logo, SEO)..."
                     onkeyup="filterServices()">
                 <button type="button" onclick="filterServices()">🔍</button>
             </div>
 
             <div class="nav-right">
-                <span class="nav-link" onmouseover="toggleMegaMenu(true)" onclick="toggleMegaMenu()">Business Solutions
-                    ▾</span>
+                <span class="nav-link" onmouseover="toggleMegaMenu(true)" onclick="toggleMegaMenu()">Business Solutions ▾</span>
                 <a href="#portfolio" class="nav-link">Portfolio</a>
+
+                <!-- Admin Panel Button -->
+                <button type="button" class="admin-nav-btn" id="adminNavBtn" onclick="openAdminSystem()"
+                    title="Manage Products & Site Settings">
+                    ⚙️ <span id="adminBtnText">Admin</span>
+                </button>
 
                 <!-- Light / Dark Mode Button -->
                 <button type="button" class="theme-toggle" id="themeToggleBtn" onclick="toggleDarkMode()"
@@ -1228,8 +1312,7 @@
                     <span id="themeIcon">🌙</span> <span id="themeLabel">Dark</span>
                 </button>
 
-                <button type="button" class="btn-signin" id="signInBtn" onclick="openAuthModal('login')">Sign
-                    in</button>
+                <button type="button" class="btn-signin" id="signInBtn" onclick="openAuthModal('login')">Sign in</button>
                 <button type="button" class="btn-join" id="joinBtn" onclick="openAuthModal('signup')">Join</button>
 
                 <div class="user-badge" id="userBadge">
@@ -1244,10 +1327,8 @@
             <div class="container">
                 <ul class="category-list" id="categoryList">
                     <li><button class="active" onclick="filterCategory('all', this)">Trending 🔥</button></li>
-                    <li><button onmouseover="toggleMegaMenu(true)" onclick="filterCategory('design', this)">Graphics &
-                            Design</button></li>
-                    <li><button onmouseover="toggleMegaMenu(true)" onclick="filterCategory('web', this)">Programming &
-                            Tech</button></li>
+                    <li><button onmouseover="toggleMegaMenu(true)" onclick="filterCategory('design', this)">Graphics & Design</button></li>
+                    <li><button onmouseover="toggleMegaMenu(true)" onclick="filterCategory('web', this)">Programming & Tech</button></li>
                     <li><button onclick="filterCategory('app', this)">App Development</button></li>
                     <li><button onclick="filterCategory('software', this)">Software & POS</button></li>
                     <li><button onclick="filterCategory('marketing', this)">Digital Marketing</button></li>
@@ -1257,45 +1338,42 @@
             </div>
         </div>
 
-        <!-- Fiverr-Style Mega Dropdown Menu -->
+        <!-- Mega Dropdown Menu -->
         <div class="mega-menu" id="megaMenu">
             <div class="container mega-grid">
                 <div class="mega-col">
                     <h4>Service Catalog</h4>
                     <ul>
-                        <li onclick="megaSelect('web')">Business & Corporate Websites</li>
-                        <li onclick="megaSelect('web')">E-Commerce Online Stores</li>
-                        <li onclick="megaSelect('app')">Android & Mobile Apps</li>
-                        <li onclick="megaSelect('software')">School & POS Management</li>
+                        <li onclick="megaOrder('Business & Corporate Website (৳ 4,999)')">Business & Corporate Websites</li>
+                        <li onclick="megaOrder('E-Commerce Online Store (৳ 12,999)')">E-Commerce Online Stores</li>
+                        <li onclick="megaOrder('Android & Cross-Platform Mobile App (৳ 15,000)')">Android & Mobile Apps</li>
+                        <li onclick="megaOrder('School & POS Management Software (৳ 18,000)')">School & POS Management</li>
                     </ul>
                 </div>
                 <div class="mega-col">
                     <h4>Business Solutions</h4>
                     <ul>
                         <li onclick="closeMegaMenu(); openBriefModal();">End-to-End Project Management</li>
-                        <li onclick="megaSelect('ai')">AI Store & Chatbot Builder</li>
-                        <li onclick="megaSelect('design')">Logo Maker & Brand Identity</li>
-                        <li onclick="closeMegaMenu(); orderService('Enterprise Custom Software');">Contact Sales</li>
+                        <li onclick="megaOrder('AI Store & Chatbot Builder (৳ 7,999)')">AI Store & Chatbot Builder</li>
+                        <li onclick="megaOrder('Logo Maker & Brand Identity (৳ 1,999)')">Logo Maker & Brand Identity</li>
+                        <li onclick="megaOrder('Enterprise Custom Software & Sales Consultation');">Contact Sales</li>
                     </ul>
                 </div>
                 <div class="mega-col">
                     <h4>Security & Growth</h4>
                     <ul>
-                        <li onclick="megaSelect('security')">Website Vulnerability Audit</li>
-                        <li onclick="megaSelect('security')">Malware Removal & SSL</li>
-                        <li onclick="megaSelect('marketing')">Google SEO Optimization</li>
-                        <li onclick="megaSelect('marketing')">Facebook & Social Ads</li>
+                        <li onclick="megaOrder('Website Vulnerability Audit (৳ 3,500)')">Website Vulnerability Audit</li>
+                        <li onclick="megaOrder('Malware Removal & SSL Setup (৳ 2,500)')">Malware Removal & SSL</li>
+                        <li onclick="megaOrder('Google SEO Optimization (৳ 3,999)')">Google SEO Optimization</li>
+                        <li onclick="megaOrder('Facebook & Social Ads Campaign (৳ 2,999)')">Facebook & Social Ads</li>
                     </ul>
                 </div>
                 <div class="mega-col">
                     <h4>Live Client Demos</h4>
                     <ul>
-                        <li><a href="https://tahmeedhossain744-coder.github.io/-anas-fashion-house/"
-                                target="_blank">Anas Fashion House ↗</a></li>
-                        <li><a href="https://tahmeedhossain744-coder.github.io/CST-PORTAL/" target="_blank">CST Academic
-                                Portal ↗</a></li>
-                        <li><a href="https://tahmeedhossain744-coder.github.io/tahmidtech-games/"
-                                target="_blank">TahmidTech Games Hub ↗</a></li>
+                        <li><a href="https://tahmeedhossain744-coder.github.io/-anas-fashion-house/" target="_blank">Anas Fashion House ↗</a></li>
+                        <li><a href="https://tahmeedhossain744-coder.github.io/CST-PORTAL/" target="_blank">CST Academic Portal ↗</a></li>
+                        <li><a href="https://tahmeedhossain744-coder.github.io/tahmidtech-games/" target="_blank">TahmidTech Games Hub ↗</a></li>
                     </ul>
                 </div>
             </div>
@@ -1303,14 +1381,13 @@
     </header>
 
     <!-- =========================
-     HERO BANNER
-========================= -->
+         HERO BANNER
+    ========================= -->
     <div class="container" id="home">
         <div class="hero-banner">
             <div>
-                <h1>Find the right <i>digital & tech</i> service, right away.</h1>
-                <p>From responsive websites and e-commerce stores to custom software and AI automation — built cleanly
-                    for your business.</p>
+                <h1 id="heroTitleText">Find the right digital & tech service, right away.</h1>
+                <p id="heroSubText">From responsive websites and e-commerce stores to custom software and AI automation — built cleanly for your business.</p>
 
                 <div class="hero-search-box">
                     <input type="text" id="heroSearchInput" placeholder="Try 'E-commerce website' or 'Mobile app'..."
@@ -1344,8 +1421,8 @@
             <div class="sol-box" onclick="openBriefModal()">
                 <div class="sol-icon">📋</div>
                 <div>
-                    <strong>Post a Project Brief</strong>
-                    <span>Get tailored quotes & timeline</span>
+                    <strong>End-to-End Management</strong>
+                    <span>Post a project brief & timeline</span>
                 </div>
             </div>
             <div class="sol-box" onclick="quickFilter('ai')">
@@ -1358,8 +1435,8 @@
             <div class="sol-box" onclick="quickFilter('design')">
                 <div class="sol-icon">🎨</div>
                 <div>
-                    <strong>Brand & Logo Maker</strong>
-                    <span>Modern UI/UX & visual identity</span>
+                    <strong>Logo & Brand Identity</strong>
+                    <span>Modern UI/UX & visual branding</span>
                 </div>
             </div>
             <div class="sol-box" onclick="document.getElementById('order').scrollIntoView()">
@@ -1373,242 +1450,28 @@
     </div>
 
     <!-- =========================
-     SERVICES (FIVERR GIG CARDS)
-========================= -->
+         DYNAMIC SERVICES & PRODUCTS CATALOG
+    ========================= -->
     <section id="services">
         <div class="container">
             <div class="sec-header">
                 <div>
-                    <h2>Service Catalog</h2>
-                    <p>Click on any service card to order directly or customize your requirements.</p>
+                    <h2>Service & Product Catalog</h2>
+                    <p>Click any service card to order directly or customize your requirements.</p>
                 </div>
+                <button type="button" class="btn-order-gig" id="quickAddServiceBtn" style="display:none;"
+                    onclick="openAdminPanel('add')">+ Add New Product / Service</button>
             </div>
 
             <div class="gigs-grid" id="gigsGrid">
-                <!-- Gig 1 -->
-                <div class="gig-card" data-cat="web"
-                    data-keywords="website web development business portfolio landing page">
-                    <div class="gig-thumb bg-mint">
-                        <span class="gig-badge">Best Seller</span>
-                        <div class="emoji-art">🌐</div>
-                    </div>
-                    <div class="gig-body">
-                        <div class="seller-row">
-                            <div class="seller-avatar">T</div>
-                            <span class="seller-name">tahmidtech</span>
-                            <span class="seller-level">Top Rated</span>
-                        </div>
-                        <div class="gig-title" onclick="orderService('Business & Portfolio Website (৳ 4,999)')">
-                            I will build a modern responsive business or portfolio website
-                        </div>
-                        <div class="gig-rating">★ 5.0 <span>(24)</span></div>
-                    </div>
-                    <div class="gig-footer">
-                        <div class="gig-price">
-                            <small>Starting at</small>
-                            <strong>৳ 4,999</strong>
-                        </div>
-                        <button class="btn-order-gig"
-                            onclick="orderService('Business & Portfolio Website (৳ 4,999)')">Order Now</button>
-                    </div>
-                </div>
-
-                <!-- Gig 2 -->
-                <div class="gig-card" data-cat="web" data-keywords="ecommerce online store shop bkash nagad fashion">
-                    <div class="gig-thumb bg-pink">
-                        <span class="gig-badge">Popular</span>
-                        <div class="emoji-art">🛍️</div>
-                    </div>
-                    <div class="gig-body">
-                        <div class="seller-row">
-                            <div class="seller-avatar">T</div>
-                            <span class="seller-name">tahmidtech</span>
-                            <span class="seller-level">Pro Service</span>
-                        </div>
-                        <div class="gig-title" onclick="orderService('E-Commerce Online Store (৳ 12,999)')">
-                            I will develop a complete e-commerce online store with order system
-                        </div>
-                        <div class="gig-rating">★ 5.0 <span>(19)</span></div>
-                    </div>
-                    <div class="gig-footer">
-                        <div class="gig-price">
-                            <small>Starting at</small>
-                            <strong>৳ 12,999</strong>
-                        </div>
-                        <button class="btn-order-gig" onclick="orderService('E-Commerce Online Store (৳ 12,999)')">Order
-                            Now</button>
-                    </div>
-                </div>
-
-                <!-- Gig 3 -->
-                <div class="gig-card" data-cat="app" data-keywords="android ios mobile app application">
-                    <div class="gig-thumb bg-blue">
-                        <div class="emoji-art">📱</div>
-                    </div>
-                    <div class="gig-body">
-                        <div class="seller-row">
-                            <div class="seller-avatar">T</div>
-                            <span class="seller-name">tahmidtech</span>
-                            <span class="seller-level">Verified</span>
-                        </div>
-                        <div class="gig-title" onclick="orderService('Android & Cross-Platform Mobile App (৳ 15,000)')">
-                            I will create a fast Android or cross-platform mobile application
-                        </div>
-                        <div class="gig-rating">★ 4.9 <span>(12)</span></div>
-                    </div>
-                    <div class="gig-footer">
-                        <div class="gig-price">
-                            <small>Starting at</small>
-                            <strong>৳ 15,000</strong>
-                        </div>
-                        <button class="btn-order-gig"
-                            onclick="orderService('Android & Cross-Platform Mobile App (৳ 15,000)')">Order Now</button>
-                    </div>
-                </div>
-
-                <!-- Gig 4 -->
-                <div class="gig-card" data-cat="software"
-                    data-keywords="software pos inventory school college management erp">
-                    <div class="gig-thumb bg-amber">
-                        <div class="emoji-art">💻</div>
-                    </div>
-                    <div class="gig-body">
-                        <div class="seller-row">
-                            <div class="seller-avatar">T</div>
-                            <span class="seller-name">tahmidtech</span>
-                            <span class="seller-level">Top Rated</span>
-                        </div>
-                        <div class="gig-title"
-                            onclick="orderService('Custom POS, School or Business Software (৳ 18,000)')">
-                            I will build custom POS, inventory, or institute management software
-                        </div>
-                        <div class="gig-rating">★ 5.0 <span>(15)</span></div>
-                    </div>
-                    <div class="gig-footer">
-                        <div class="gig-price">
-                            <small>Starting at</small>
-                            <strong>৳ 18,000</strong>
-                        </div>
-                        <button class="btn-order-gig"
-                            onclick="orderService('Custom POS, School or Business Software (৳ 18,000)')">Order
-                            Now</button>
-                    </div>
-                </div>
-
-                <!-- Gig 5 -->
-                <div class="gig-card" data-cat="design" data-keywords="logo design ui ux graphics banner branding">
-                    <div class="gig-thumb bg-coral">
-                        <div class="emoji-art">🎨</div>
-                    </div>
-                    <div class="gig-body">
-                        <div class="seller-row">
-                            <div class="seller-avatar">T</div>
-                            <span class="seller-name">tahmidtech</span>
-                            <span class="seller-level">Creative</span>
-                        </div>
-                        <div class="gig-title" onclick="orderService('Logo Design & Modern Website UI/UX (৳ 1,999)')">
-                            I will design a minimalist brand logo and modern website UI/UX
-                        </div>
-                        <div class="gig-rating">★ 5.0 <span>(31)</span></div>
-                    </div>
-                    <div class="gig-footer">
-                        <div class="gig-price">
-                            <small>Starting at</small>
-                            <strong>৳ 1,999</strong>
-                        </div>
-                        <button class="btn-order-gig"
-                            onclick="orderService('Logo Design & Modern Website UI/UX (৳ 1,999)')">Order Now</button>
-                    </div>
-                </div>
-
-                <!-- Gig 6 -->
-                <div class="gig-card" data-cat="ai" data-keywords="ai chatbot automation assistant gemini gpt">
-                    <div class="gig-thumb bg-purple">
-                        <span class="gig-badge">Trending</span>
-                        <div class="emoji-art">🤖</div>
-                    </div>
-                    <div class="gig-body">
-                        <div class="seller-row">
-                            <div class="seller-avatar">T</div>
-                            <span class="seller-name">tahmidtech</span>
-                            <span class="seller-level">AI Specialist</span>
-                        </div>
-                        <div class="gig-title" onclick="orderService('Custom AI Chatbot & Automation (৳ 6,500)')">
-                            I will integrate a smart AI chatbot and customer support automation
-                        </div>
-                        <div class="gig-rating">★ 5.0 <span>(14)</span></div>
-                    </div>
-                    <div class="gig-footer">
-                        <div class="gig-price">
-                            <small>Starting at</small>
-                            <strong>৳ 6,500</strong>
-                        </div>
-                        <button class="btn-order-gig"
-                            onclick="orderService('Custom AI Chatbot & Automation (৳ 6,500)')">Order Now</button>
-                    </div>
-                </div>
-
-                <!-- Gig 7 -->
-                <div class="gig-card" data-cat="security"
-                    data-keywords="cybersecurity audit malware removal ssl security">
-                    <div class="gig-thumb bg-teal">
-                        <div class="emoji-art">🔐</div>
-                    </div>
-                    <div class="gig-body">
-                        <div class="seller-row">
-                            <div class="seller-avatar">T</div>
-                            <span class="seller-name">tahmidtech</span>
-                            <span class="seller-level">Security Pro</span>
-                        </div>
-                        <div class="gig-title" onclick="orderService('Website Security Audit & Malware Fix (৳ 3,500)')">
-                            I will perform a complete website security audit and remove malware
-                        </div>
-                        <div class="gig-rating">★ 5.0 <span>(11)</span></div>
-                    </div>
-                    <div class="gig-footer">
-                        <div class="gig-price">
-                            <small>Starting at</small>
-                            <strong>৳ 3,500</strong>
-                        </div>
-                        <button class="btn-order-gig"
-                            onclick="orderService('Website Security Audit & Malware Fix (৳ 3,500)')">Order Now</button>
-                    </div>
-                </div>
-
-                <!-- Gig 8 -->
-                <div class="gig-card" data-cat="marketing"
-                    data-keywords="seo digital marketing facebook ads google ranking">
-                    <div class="gig-thumb bg-indigo">
-                        <div class="emoji-art">📢</div>
-                    </div>
-                    <div class="gig-body">
-                        <div class="seller-row">
-                            <div class="seller-avatar">T</div>
-                            <span class="seller-name">tahmidtech</span>
-                            <span class="seller-level">Growth</span>
-                        </div>
-                        <div class="gig-title"
-                            onclick="orderService('On-Page SEO & Digital Marketing Setup (৳ 2,999)')">
-                            I will optimize your website SEO for Google ranking and run ad campaigns
-                        </div>
-                        <div class="gig-rating">★ 4.9 <span>(17)</span></div>
-                    </div>
-                    <div class="gig-footer">
-                        <div class="gig-price">
-                            <small>Starting at</small>
-                            <strong>৳ 2,999</strong>
-                        </div>
-                        <button class="btn-order-gig"
-                            onclick="orderService('On-Page SEO & Digital Marketing Setup (৳ 2,999)')">Order Now</button>
-                    </div>
-                </div>
+                <!-- Cards are rendered dynamically via JavaScript -->
             </div>
         </div>
     </section>
 
     <!-- =========================
-     LIVE PORTFOLIO SECTION
-========================= -->
+         LIVE PORTFOLIO SECTION
+    ========================= -->
     <section class="portfolio-bg" id="portfolio">
         <div class="container">
             <div class="sec-header">
@@ -1618,59 +1481,15 @@
                 </div>
             </div>
 
-            <div class="portfolio-grid">
-                <div class="work-card">
-                    <div class="work-banner bg-pink">🛍️</div>
-                    <div class="work-content">
-                        <small>E-Commerce Store</small>
-                        <h3>Anas Fashion House</h3>
-                        <p>Online clothing store with mobile-first product catalog and direct WhatsApp ordering.</p>
-                        <div class="work-btns">
-                            <a href="https://tahmeedhossain744-coder.github.io/-anas-fashion-house/" target="_blank"
-                                class="btn-live">Live Demo ↗</a>
-                            <a href="#order" class="btn-similar"
-                                onclick="orderService('Similar to Anas Fashion House')">Order Similar</a>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="work-card">
-                    <div class="work-banner bg-blue">🎓</div>
-                    <div class="work-content">
-                        <small>Academic Portal</small>
-                        <h3>CST Student Portal</h3>
-                        <p>Polytechnic department portal featuring student notices, routines, and academic directories.
-                        </p>
-                        <div class="work-btns">
-                            <a href="https://tahmeedhossain744-coder.github.io/CST-PORTAL/" target="_blank"
-                                class="btn-live">Live Demo ↗</a>
-                            <a href="#order" class="btn-similar"
-                                onclick="orderService('Similar to CST Student Portal')">Order Similar</a>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="work-card">
-                    <div class="work-banner bg-mint">🎮</div>
-                    <div class="work-content">
-                        <small>Interactive Web App</small>
-                        <h3>TahmidTech Games Hub</h3>
-                        <p>Lightweight browser gaming portal optimized for smooth desktop and mobile play.</p>
-                        <div class="work-btns">
-                            <a href="https://tahmeedhossain744-coder.github.io/tahmidtech-games/" target="_blank"
-                                class="btn-live">Live Demo ↗</a>
-                            <a href="#order" class="btn-similar"
-                                onclick="orderService('Custom Web Game / Interactive App')">Order Similar</a>
-                        </div>
-                    </div>
-                </div>
+            <div class="portfolio-grid" id="portfolioGrid">
+                <!-- Portfolio items rendered dynamically via JavaScript -->
             </div>
         </div>
     </section>
 
     <!-- =========================
-     ORDER & PAYMENT SECTION
-========================= -->
+         ORDER & PAYMENT SECTION
+    ========================= -->
     <section id="order">
         <div class="container">
             <div class="order-wrapper">
@@ -1680,9 +1499,9 @@
                         open directly in WhatsApp.</p>
 
                     <ul class="info-list">
-                        <li><strong>Email:</strong> <a href="mailto:tahmeedhossain744@gmail.com"
+                        <li><strong>Email:</strong> <a id="displayEmail" href="mailto:tahmeedhossain744@gmail.com"
                                 style="color:var(--green);">tahmeedhossain744@gmail.com</a></li>
-                        <li><strong>WhatsApp:</strong> <a href="https://wa.me/8801341725738" target="_blank"
+                        <li><strong>WhatsApp:</strong> <a id="displayWhatsapp" href="https://wa.me/8801341725738" target="_blank"
                                 style="color:var(--green);">+880 1341-725738</a></li>
                         <li><strong>Delivery Time:</strong> 3 – 15 Days (Depending on project)</li>
                     </ul>
@@ -1722,8 +1541,202 @@
     </section>
 
     <!-- =========================
-     CUSTOM PROJECT BRIEF MODAL
-========================= -->
+         ADMIN PASSWORD LOGIN MODAL
+    ========================= -->
+    <div class="modal-overlay" id="adminLoginModal">
+        <div class="auth-box">
+            <button type="button" class="close-modal" onclick="closeAdminLogin()">✕</button>
+            <h3 style="color:var(--dark); font-size:20px; margin-bottom:6px;">🔐 Admin Access</h3>
+            <p style="color:var(--muted); font-size:13px; margin-bottom:16px;">Enter Admin Password to add, edit, or delete products without touching code.</p>
+
+            <form class="auth-form" id="adminAuthForm">
+                <input type="password" id="adminPassInput" placeholder="Enter Admin Password" required>
+                <button type="submit" class="btn-submit-wa">Unlock Admin Panel</button>
+            </form>
+            <p class="auth-msg" id="adminLoginMsg" style="color:#ef4444;"></p>
+        </div>
+    </div>
+
+    <!-- =========================
+         BUILT-IN ADMIN DASHBOARD MODAL
+    ========================= -->
+    <div class="modal-overlay" id="adminPanelModal">
+        <div class="admin-panel-box">
+            <button type="button" class="close-modal" onclick="closeAdminPanel()">✕</button>
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; padding-right:26px;">
+                <div>
+                    <h2 style="color:var(--dark); font-size:22px;">⚙️ tahmidtech Admin Dashboard</h2>
+                    <p style="color:var(--muted); font-size:13px;">Add or edit products, update site info, and export live code.</p>
+                </div>
+                <button type="button" class="btn-sm" style="background:#ef4444; color:#fff;" onclick="logoutAdmin()">Lock Admin</button>
+            </div>
+
+            <div class="admin-tabs">
+                <button type="button" class="auth-tab active" id="atab-manage" onclick="switchAdminTab('manage')">📦 Manage Products</button>
+                <button type="button" class="auth-tab" id="atab-add" onclick="switchAdminTab('add')">➕ Add / Edit Product</button>
+                <button type="button" class="auth-tab" id="atab-portfolio" onclick="switchAdminTab('portfolio')">🌐 Portfolio Demos</button>
+                <button type="button" class="auth-tab" id="atab-settings" onclick="switchAdminTab('settings')">🛠️ Site & Contact</button>
+                <button type="button" class="auth-tab" id="atab-export" onclick="switchAdminTab('export')">🚀 Publish / Export</button>
+            </div>
+
+            <!-- TAB 1: MANAGE EXISTING SERVICES -->
+            <div id="apanel-manage">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                    <strong style="color:var(--dark); font-size:14px;">All Active Services (<span id="totalGigsCount">0</span>)</strong>
+                    <button type="button" class="btn-sm" style="background:var(--green); color:#fff;" onclick="prepareNewGig()">+ New Service</button>
+                </div>
+                <div id="adminGigsList"></div>
+            </div>
+
+            <!-- TAB 2: ADD OR EDIT PRODUCT -->
+            <div id="apanel-add" style="display:none;">
+                <h4 id="gigFormHeading" style="color:var(--dark); margin-bottom:12px;">Add New Product / Service</h4>
+                <form class="auth-form" id="adminGigForm">
+                    <input type="hidden" id="editGigIndex" value="-1">
+                    <label>Service / Product Title</label>
+                    <input type="text" id="agTitle" placeholder="e.g. I will build a custom restaurant POS website" required>
+
+                    <div class="form-row-2">
+                        <div>
+                            <label>Category</label>
+                            <select id="agCat">
+                                <option value="web">Web Development (web)</option>
+                                <option value="app">App Development (app)</option>
+                                <option value="software">Software & POS (software)</option>
+                                <option value="design">Graphics & Design (design)</option>
+                                <option value="ai">AI Services (ai)</option>
+                                <option value="security">Cybersecurity (security)</option>
+                                <option value="marketing">Digital Marketing (marketing)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label>Price (e.g. ৳ 4,999 or Get Quote)</label>
+                            <input type="text" id="agPrice" placeholder="৳ 4,999" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row-2">
+                        <div>
+                            <label>Emoji Icon</label>
+                            <input type="text" id="agEmoji" placeholder="🌐" value="🚀" required>
+                        </div>
+                        <div>
+                            <label>Card Banner Color</label>
+                            <select id="agColor">
+                                <option value="bg-mint">Mint Green</option>
+                                <option value="bg-blue">Sky Blue</option>
+                                <option value="bg-pink">Soft Pink</option>
+                                <option value="bg-amber">Warm Amber</option>
+                                <option value="bg-purple">Royal Purple</option>
+                                <option value="bg-teal">Ocean Teal</option>
+                                <option value="bg-coral">Coral Peach</option>
+                                <option value="bg-indigo">Indigo Blue</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row-2">
+                        <div>
+                            <label>Top Badge (Optional)</label>
+                            <input type="text" id="agBadge" placeholder="e.g. Best Seller, Hot, New">
+                        </div>
+                        <div>
+                            <label>Seller Tag</label>
+                            <input type="text" id="agLevel" placeholder="e.g. Top Rated, Pro Service" value="Top Rated">
+                        </div>
+                    </div>
+
+                    <label>Search Keywords (comma or space separated)</label>
+                    <input type="text" id="agKeywords" placeholder="website shop ecommerce pos app">
+
+                    <div style="display:flex; gap:10px; margin-top:6px;">
+                        <button type="submit" class="btn-submit-wa" style="flex:1;">💾 Save Product</button>
+                        <button type="button" class="btn-sm" style="background:var(--surface); color:var(--dark); border:1px solid var(--border); padding:0 16px;" onclick="prepareNewGig()">Reset</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- TAB 3: MANAGE LIVE PORTFOLIO -->
+            <div id="apanel-portfolio" style="display:none;">
+                <h4 style="color:var(--dark); margin-bottom:10px;">Add New Live Portfolio Project</h4>
+                <form class="auth-form" id="adminPortfolioForm" style="margin-bottom:18px;">
+                    <div class="form-row-2">
+                        <input type="text" id="apTitle" placeholder="Project Name (e.g. Doctor Portal)" required>
+                        <input type="text" id="apTag" placeholder="Category Tag (e.g. Web App)" required>
+                    </div>
+                    <input type="url" id="apUrl" placeholder="Live Project URL (https://...)" required>
+                    <input type="text" id="apDesc" placeholder="Short description of the project..." required>
+                    <div class="form-row-2">
+                        <input type="text" id="apEmoji" placeholder="Emoji (e.g. 🏥)" value="🌐" required>
+                        <select id="apColor">
+                            <option value="bg-blue">Sky Blue</option>
+                            <option value="bg-pink">Soft Pink</option>
+                            <option value="bg-mint">Mint Green</option>
+                            <option value="bg-purple">Purple</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn-submit-wa" style="padding:10px;">+ Add to Portfolio</button>
+                </form>
+                <div id="adminPortfolioList"></div>
+            </div>
+
+            <!-- TAB 4: SITE & CONTACT SETTINGS -->
+            <div id="apanel-settings" style="display:none;">
+                <form class="auth-form" id="adminSettingsForm">
+                    <label>Hero Main Headline</label>
+                    <input type="text" id="setHeroTitle" required>
+
+                    <label>Hero Subtitle</label>
+                    <textarea id="setHeroSub" style="min-height:70px;" required></textarea>
+
+                    <div class="form-row-2">
+                        <div>
+                            <label>WhatsApp Number (with 880)</label>
+                            <input type="text" id="setWhatsapp" required>
+                        </div>
+                        <div>
+                            <label>bKash / Nagad Number</label>
+                            <input type="text" id="setPayment" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row-2">
+                        <div>
+                            <label>Contact Email</label>
+                            <input type="email" id="setEmail" required>
+                        </div>
+                        <div>
+                            <label>Change Admin Password</label>
+                            <input type="text" id="setAdminPass" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-submit-wa">💾 Save Site Settings</button>
+                </form>
+            </div>
+
+            <!-- TAB 5: EXPORT / PUBLISH TO GITHUB -->
+            <div id="apanel-export" style="display:none;">
+                <div style="background:rgba(29, 191, 115, 0.1); border:1px solid var(--green); padding:16px; border-radius:8px; margin-bottom:16px;">
+                    <strong style="color:var(--dark); display:block; margin-bottom:6px;">📢 কীভাবে আপনার পরিবর্তনগুলো সবার জন্য স্থায়ীভাবে লাইভ করবেন?</strong>
+                    <p style="font-size:13px; color:var(--text);">
+                        আপনি এখন যে পরিবর্তনগুলো করছেন তা আপনার ব্রাউজারে অটো সেভ হচ্ছে। সবাইকে দেখানোর জন্য নিচের <strong>"Download Updated index.html"</strong> বাটনে ক্লিক করে ফাইলটি নামিয়ে আপনার GitHub রিপোজিটরিতে আপলোড/রিপ্লেস করে দিন—ব্যস, কোনো কোড না লিখেই আপনার সাইট আপডেট হয়ে যাবে!
+                    </p>
+                </div>
+
+                <div style="display:flex; gap:12px; flex-wrap:wrap; margin-bottom:16px;">
+                    <button type="button" class="btn-submit-wa" style="flex:1;" onclick="downloadUpdatedHTML()">⬇️ Download Updated index.html</button>
+                    <button type="button" class="btn-sm" style="background:#222325; color:#fff; padding:12px 18px;" onclick="copyUpdatedHTML()">📋 Copy Full HTML Code</button>
+                </div>
+
+                <button type="button" class="btn-sm" style="background:transparent; border:1px solid #ef4444; color:#ef4444;" onclick="resetAllSiteData()">⚠️ Reset Everything to Default</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================
+         CUSTOM PROJECT BRIEF MODAL
+    ========================= -->
     <div class="modal-overlay" id="briefModal">
         <div class="auth-box">
             <button type="button" class="close-modal" onclick="closeBriefModal()">✕</button>
@@ -1753,16 +1766,15 @@
     </div>
 
     <!-- =========================
-     LOGIN / SIGNUP MODAL
-========================= -->
+         CLIENT LOGIN / SIGNUP MODAL
+    ========================= -->
     <div class="modal-overlay" id="authModal">
         <div class="auth-box">
             <button type="button" class="close-modal" onclick="closeAuthModal()">✕</button>
             <div class="logo" style="font-size:24px;">tahmidtech<span>.</span></div>
 
             <div class="auth-tabs">
-                <button type="button" class="auth-tab active" id="tabLogin" onclick="switchTab('login')">Sign
-                    In</button>
+                <button type="button" class="auth-tab active" id="tabLogin" onclick="switchTab('login')">Sign In</button>
                 <button type="button" class="auth-tab" id="tabSignup" onclick="switchTab('signup')">Join Now</button>
             </div>
 
@@ -1785,24 +1797,21 @@
     </div>
 
     <!-- Floating WhatsApp -->
-    <a href="https://wa.me/8801341725738" target="_blank" class="whatsapp-float">💬 WhatsApp</a>
+    <a href="https://wa.me/8801341725738" id="floatWaLink" target="_blank" class="whatsapp-float">💬 WhatsApp</a>
 
     <!-- =========================
-     FOOTER & SOCIAL LINKS
-========================= -->
+         FOOTER & SOCIAL LINKS
+    ========================= -->
     <footer>
         <div class="container">
             <a href="#home" class="logo">tahmidtech<span>.</span></a>
-            <p style="color:var(--muted); font-size:14px; margin-top:6px;">Digital Services & Software Solutions
-                Marketplace</p>
+            <p style="color:var(--muted); font-size:14px; margin-top:6px;">Digital Services & Software Solutions Marketplace</p>
 
             <div class="social-row">
-                <a href="https://www.facebook.com/profile.php?id=61594999498534" target="_blank" class="soc-btn">📘
-                    Facebook</a>
+                <a href="https://www.facebook.com/profile.php?id=61594999498534" target="_blank" class="soc-btn">📘 Facebook</a>
                 <a href="http://www.youtube.com/@darkanoncoder" target="_blank" class="soc-btn">▶️ YouTube</a>
                 <a href="https://github.com/tahmeedhossain744-coder" target="_blank" class="soc-btn">💻 GitHub</a>
-                <a href="https://www.linkedin.com/in/tahmeed-hossain-1a2704387/" target="_blank" class="soc-btn">💼
-                    LinkedIn</a>
+                <a href="https://www.linkedin.com/in/tahmeed-hossain-1a2704387/" target="_blank" class="soc-btn">💼 LinkedIn</a>
                 <a href="https://www.upwork.com/nx/s/find-work/" target="_blank" class="soc-btn">🟢 Upwork</a>
                 <a href="https://www.tiktok.com/@tahmeedhossain5" target="_blank" class="soc-btn">🎵 TikTok</a>
                 <a href="https://www.threads.com/?hl=en" target="_blank" class="soc-btn">🧵 Threads</a>
@@ -1810,14 +1819,527 @@
                 <a href="https://web.telegram.org/a/" target="_blank" class="soc-btn">✈️ Telegram</a>
             </div>
 
-            <p style="color:var(--muted); font-size:13px;">© <span id="year"></span> <strong>tahmidtech.</strong> All
-                Rights Reserved.</p>
+            <p style="color:var(--muted); font-size:13px;">© <span id="year"></span> <strong>tahmidtech.</strong> All Rights Reserved.</p>
         </div>
     </footer>
 
+    <!-- =========================
+         EMBEDDED SITE DATA STORE (AUTO-UPDATED ON EXPORT)
+    ========================= -->
+    <script id="siteDataStore" type="application/json">
+{
+  "settings": {
+    "adminPass": "tahmid1234",
+    "whatsapp": "8801341725738",
+    "paymentNum": "01341725738",
+    "email": "tahmeedhossain744@gmail.com",
+    "heroTitle": "Find the right digital & tech service, right away.",
+    "heroSub": "From responsive websites and e-commerce stores to custom software and AI automation — built cleanly for your business."
+  },
+  "gigs": [
+    {
+      "cat": "web",
+      "badge": "Best Seller",
+      "emoji": "🌐",
+      "color": "bg-mint",
+      "level": "Top Rated",
+      "title": "I will build a modern responsive business or corporate website",
+      "rating": "5.0",
+      "reviews": "24",
+      "price": "৳ 4,999",
+      "keywords": "business corporate website web development portfolio landing page"
+    },
+    {
+      "cat": "web",
+      "badge": "Popular",
+      "emoji": "🛍️",
+      "color": "bg-pink",
+      "level": "Pro Service",
+      "title": "I will develop a complete e-commerce online store with order system",
+      "rating": "5.0",
+      "reviews": "19",
+      "price": "৳ 12,999",
+      "keywords": "ecommerce online store shop bkash nagad fashion"
+    },
+    {
+      "cat": "app",
+      "badge": "",
+      "emoji": "📱",
+      "color": "bg-blue",
+      "level": "Verified",
+      "title": "I will create a fast Android or cross-platform mobile application",
+      "rating": "4.9",
+      "reviews": "12",
+      "price": "৳ 15,000",
+      "keywords": "android ios mobile app application"
+    },
+    {
+      "cat": "software",
+      "badge": "",
+      "emoji": "💻",
+      "color": "bg-amber",
+      "level": "Top Rated",
+      "title": "I will build custom School, POS, or inventory management software",
+      "rating": "5.0",
+      "reviews": "15",
+      "price": "৳ 18,000",
+      "keywords": "software pos inventory school college management erp"
+    },
+    {
+      "cat": "ai",
+      "badge": "Trending",
+      "emoji": "🤖",
+      "color": "bg-purple",
+      "level": "AI Specialist",
+      "title": "I will build an AI-powered store and smart customer support chatbot",
+      "rating": "5.0",
+      "reviews": "14",
+      "price": "৳ 7,999",
+      "keywords": "ai store chatbot builder automation assistant gpt"
+    },
+    {
+      "cat": "design",
+      "badge": "",
+      "emoji": "🎨",
+      "color": "bg-coral",
+      "level": "Creative",
+      "title": "I will design a minimalist brand logo, identity kit, and website UI/UX",
+      "rating": "5.0",
+      "reviews": "31",
+      "price": "৳ 1,999",
+      "keywords": "logo maker brand identity ui ux graphics banner"
+    },
+    {
+      "cat": "security",
+      "badge": "",
+      "emoji": "🛡️",
+      "color": "bg-teal",
+      "level": "Security Pro",
+      "title": "I will perform a deep website vulnerability audit and security report",
+      "rating": "5.0",
+      "reviews": "11",
+      "price": "৳ 3,500",
+      "keywords": "website vulnerability audit penetration security test"
+    },
+    {
+      "cat": "security",
+      "badge": "",
+      "emoji": "🔐",
+      "color": "bg-mint",
+      "level": "Fast Fix",
+      "title": "I will clean hacked websites, remove malware, and install SSL",
+      "rating": "5.0",
+      "reviews": "16",
+      "price": "৳ 2,500",
+      "keywords": "malware removal ssl certificate https hack fix"
+    },
+    {
+      "cat": "marketing",
+      "badge": "",
+      "emoji": "📈",
+      "color": "bg-indigo",
+      "level": "SEO Expert",
+      "title": "I will do complete on-page & technical Google SEO optimization",
+      "rating": "4.9",
+      "reviews": "17",
+      "price": "৳ 3,999",
+      "keywords": "google seo optimization ranking search console"
+    },
+    {
+      "cat": "marketing",
+      "badge": "",
+      "emoji": "📢",
+      "color": "bg-blue",
+      "level": "Growth",
+      "title": "I will set up high-converting Facebook & Instagram social ad campaigns",
+      "rating": "4.9",
+      "reviews": "21",
+      "price": "৳ 2,999",
+      "keywords": "facebook social ads instagram boost marketing"
+    },
+    {
+      "cat": "software",
+      "badge": "Enterprise",
+      "emoji": "🚀",
+      "color": "bg-amber",
+      "level": "Dedicated",
+      "title": "End-to-End Custom Project Management (Web, App & Cloud)",
+      "rating": "5.0",
+      "reviews": "9",
+      "price": "Get Quote",
+      "keywords": "end to end project management enterprise custom solution"
+    },
+    {
+      "cat": "web",
+      "badge": "",
+      "emoji": "☁️",
+      "color": "bg-pink",
+      "level": "24/7 Support",
+      "title": "I will configure your domain, cloud hosting, and business email",
+      "rating": "5.0",
+      "reviews": "28",
+      "price": "৳ 1,500",
+      "keywords": "domain hosting setup server migration sales consulting"
+    }
+  ],
+  "portfolio": [
+    {
+      "tag": "E-Commerce Store",
+      "title": "Anas Fashion House",
+      "desc": "Online clothing store with mobile-first product catalog and direct WhatsApp ordering.",
+      "url": "https://tahmeedhossain744-coder.github.io/-anas-fashion-house/",
+      "emoji": "🛍️",
+      "color": "bg-pink"
+    },
+    {
+      "tag": "Academic Portal",
+      "title": "CST Student Portal",
+      "desc": "Polytechnic department portal featuring student notices, routines, and academic directories.",
+      "url": "https://tahmeedhossain744-coder.github.io/CST-PORTAL/",
+      "emoji": "🎓",
+      "color": "bg-blue"
+    },
+    {
+      "tag": "Interactive Web App",
+      "title": "TahmidTech Games Hub",
+      "desc": "Lightweight browser gaming portal optimized for smooth desktop and mobile play.",
+      "url": "https://tahmeedhossain744-coder.github.io/tahmidtech-games/",
+      "emoji": "🎮",
+      "color": "bg-mint"
+    }
+  ]
+}
+    </script>
+
     <script>
-        const MY_WHATSAPP = "8801341725738";
         document.getElementById("year").textContent = new Date().getFullYear();
+
+        // =========================
+        // LOAD & SAVE SITE DATA
+        // =========================
+        const STORAGE_KEY = "tahmidtech_cms_v1";
+        const defaultData = JSON.parse(document.getElementById("siteDataStore").textContent);
+
+        function getSiteData() {
+            const saved = localStorage.getItem(STORAGE_KEY);
+            return saved ? JSON.parse(saved) : JSON.parse(JSON.stringify(defaultData));
+        }
+
+        let siteData = getSiteData();
+
+        function saveSiteData() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(siteData));
+            renderAllContent();
+        }
+
+        // =========================
+        // RENDER SITE CONTENT DYNAMICALLY
+        // =========================
+        function renderAllContent() {
+            // Apply Settings
+            document.getElementById("heroTitleText").textContent = siteData.settings.heroTitle;
+            document.getElementById("heroSubText").textContent = siteData.settings.heroSub;
+            document.getElementById("payNum").textContent = siteData.settings.paymentNum;
+            document.getElementById("displayEmail").textContent = siteData.settings.email;
+            document.getElementById("displayEmail").href = "mailto:" + siteData.settings.email;
+            document.getElementById("displayWhatsapp").textContent = "+" + siteData.settings.whatsapp;
+            document.getElementById("displayWhatsapp").href = "https://wa.me/" + siteData.settings.whatsapp;
+            document.getElementById("floatWaLink").href = "https://wa.me/" + siteData.settings.whatsapp;
+
+            // Render Service Gigs
+            const gigsGrid = document.getElementById("gigsGrid");
+            gigsGrid.innerHTML = siteData.gigs.map((g, idx) => `
+                <div class="gig-card" data-cat="${g.cat}" data-keywords="${(g.keywords || '').toLowerCase()}">
+                    <div class="card-admin-bar">
+                        <button type="button" class="btn-edit-card" onclick="editGig(${idx})">✏️ Edit</button>
+                        <button type="button" class="btn-del-card" onclick="deleteGig(${idx})">🗑️ Delete</button>
+                    </div>
+                    <div class="gig-thumb ${g.color || 'bg-mint'}">
+                        ${g.badge ? `<span class="gig-badge">${g.badge}</span>` : ''}
+                        <div class="emoji-art">${g.emoji || '🚀'}</div>
+                    </div>
+                    <div class="gig-body">
+                        <div class="seller-row">
+                            <div class="seller-avatar">T</div>
+                            <span class="seller-name">tahmidtech</span>
+                            <span class="seller-level">${g.level || 'Top Rated'}</span>
+                        </div>
+                        <div class="gig-title" onclick="orderService('${g.title.replace(/'/g, "\\'")} (${g.price})')">
+                            ${g.title}
+                        </div>
+                        <div class="gig-rating">★ ${g.rating || '5.0'} <span>(${g.reviews || '10'})</span></div>
+                    </div>
+                    <div class="gig-footer">
+                        <div class="gig-price">
+                            <small>${g.price === 'Get Quote' ? 'Custom Plan' : 'Starting at'}</small>
+                            <strong>${g.price}</strong>
+                        </div>
+                        <button class="btn-order-gig" onclick="orderService('${g.title.replace(/'/g, "\\'")} (${g.price})')">Order Now</button>
+                    </div>
+                </div>
+            `).join("");
+
+            // Render Portfolio
+            const portfolioGrid = document.getElementById("portfolioGrid");
+            portfolioGrid.innerHTML = siteData.portfolio.map((p) => `
+                <div class="work-card">
+                    <div class="work-banner ${p.color || 'bg-blue'}">${p.emoji || '🌐'}</div>
+                    <div class="work-content">
+                        <small>${p.tag}</small>
+                        <h3>${p.title}</h3>
+                        <p>${p.desc}</p>
+                        <div class="work-btns">
+                            <a href="${p.url}" target="_blank" class="btn-live">Live Demo ↗</a>
+                            <a href="#order" class="btn-similar" onclick="orderService('Similar to ${p.title.replace(/'/g, "\\'")}')">Order Similar</a>
+                        </div>
+                    </div>
+                </div>
+            `).join("");
+
+            // Update Admin Dashboard Lists if Open
+            renderAdminLists();
+        }
+
+        // =========================
+        // BUILT-IN ADMIN SYSTEM
+        // =========================
+        let isAdminAuthenticated = sessionStorage.getItem("tt_admin_unlocked") === "true";
+
+        function updateAdminUIState() {
+            document.body.classList.toggle("admin-active", isAdminAuthenticated);
+            const btn = document.getElementById("adminNavBtn");
+            const quickAdd = document.getElementById("quickAddServiceBtn");
+            if (isAdminAuthenticated) {
+                btn.classList.add("logged-in");
+                document.getElementById("adminBtnText").textContent = "Manage";
+                quickAdd.style.display = "inline-block";
+            } else {
+                btn.classList.remove("logged-in");
+                document.getElementById("adminBtnText").textContent = "Admin";
+                quickAdd.style.display = "none";
+            }
+        }
+
+        function openAdminSystem() {
+            if (isAdminAuthenticated) {
+                openAdminPanel('manage');
+            } else {
+                document.getElementById("adminLoginModal").classList.add("active");
+                document.getElementById("adminPassInput").focus();
+            }
+        }
+
+        function closeAdminLogin() {
+            document.getElementById("adminLoginModal").classList.remove("active");
+            document.getElementById("adminLoginMsg").textContent = "";
+        }
+
+        document.getElementById("adminAuthForm").addEventListener("submit", function (e) {
+            e.preventDefault();
+            const entered = document.getElementById("adminPassInput").value;
+            if (entered === siteData.settings.adminPass) {
+                isAdminAuthenticated = true;
+                sessionStorage.setItem("tt_admin_unlocked", "true");
+                document.getElementById("adminPassInput").value = "";
+                closeAdminLogin();
+                updateAdminUIState();
+                openAdminPanel('manage');
+            } else {
+                document.getElementById("adminLoginMsg").textContent = "❌ Incorrect Admin Password!";
+            }
+        });
+
+        function logoutAdmin() {
+            isAdminAuthenticated = false;
+            sessionStorage.removeItem("tt_admin_unlocked");
+            updateAdminUIState();
+            closeAdminPanel();
+        }
+
+        function openAdminPanel(tab) {
+            document.getElementById("adminPanelModal").classList.add("active");
+            switchAdminTab(tab || 'manage');
+            loadSettingsForm();
+            renderAdminLists();
+        }
+
+        function closeAdminPanel() {
+            document.getElementById("adminPanelModal").classList.remove("active");
+        }
+
+        function switchAdminTab(tabName) {
+            ['manage', 'add', 'portfolio', 'settings', 'export'].forEach(t => {
+                document.getElementById("apanel-" + t).style.display = (t === tabName) ? "block" : "none";
+                document.getElementById("atab-" + t).classList.toggle("active", t === tabName);
+            });
+        }
+
+        function renderAdminLists() {
+            document.getElementById("totalGigsCount").textContent = siteData.gigs.length;
+            const listEl = document.getElementById("adminGigsList");
+            listEl.innerHTML = siteData.gigs.map((g, idx) => `
+                <div class="admin-item-row">
+                    <div class="admin-item-info">
+                        <strong>${g.emoji} ${g.title}</strong>
+                        <span>Category: ${g.cat.toUpperCase()} | Price: ${g.price}</span>
+                    </div>
+                    <div class="admin-actions">
+                        <button type="button" class="btn-sm" style="background:#3b82f6; color:#fff;" onclick="editGig(${idx})">Edit</button>
+                        <button type="button" class="btn-sm" style="background:#ef4444; color:#fff;" onclick="deleteGig(${idx})">Delete</button>
+                    </div>
+                </div>
+            `).join("");
+
+            const portListEl = document.getElementById("adminPortfolioList");
+            portListEl.innerHTML = siteData.portfolio.map((p, idx) => `
+                <div class="admin-item-row">
+                    <div class="admin-item-info">
+                        <strong>${p.emoji} ${p.title}</strong>
+                        <span>${p.url}</span>
+                    </div>
+                    <div class="admin-actions">
+                        <button type="button" class="btn-sm" style="background:#ef4444; color:#fff;" onclick="deletePortfolio(${idx})">Remove</button>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        // Add / Edit Service Form
+        function prepareNewGig() {
+            document.getElementById("editGigIndex").value = "-1";
+            document.getElementById("gigFormHeading").textContent = "Add New Product / Service";
+            document.getElementById("adminGigForm").reset();
+            switchAdminTab('add');
+        }
+
+        function editGig(idx) {
+            if (!isAdminAuthenticated) return openAdminSystem();
+            const g = siteData.gigs[idx];
+            document.getElementById("editGigIndex").value = idx;
+            document.getElementById("gigFormHeading").textContent = "Edit Service #" + (idx + 1);
+            document.getElementById("agTitle").value = g.title;
+            document.getElementById("agCat").value = g.cat;
+            document.getElementById("agPrice").value = g.price;
+            document.getElementById("agEmoji").value = g.emoji;
+            document.getElementById("agColor").value = g.color;
+            document.getElementById("agBadge").value = g.badge || "";
+            document.getElementById("agLevel").value = g.level || "Top Rated";
+            document.getElementById("agKeywords").value = g.keywords || "";
+            openAdminPanel('add');
+        }
+
+        function deleteGig(idx) {
+            if (confirm("Are you sure you want to delete this service?")) {
+                siteData.gigs.splice(idx, 1);
+                saveSiteData();
+            }
+        }
+
+        document.getElementById("adminGigForm").addEventListener("submit", function (e) {
+            e.preventDefault();
+            const idx = parseInt(document.getElementById("editGigIndex").value);
+            const gigObj = {
+                title: document.getElementById("agTitle").value.trim(),
+                cat: document.getElementById("agCat").value,
+                price: document.getElementById("agPrice").value.trim(),
+                emoji: document.getElementById("agEmoji").value.trim() || "🚀",
+                color: document.getElementById("agColor").value,
+                badge: document.getElementById("agBadge").value.trim(),
+                level: document.getElementById("agLevel").value.trim() || "Top Rated",
+                rating: "5.0",
+                reviews: idx >= 0 ? siteData.gigs[idx].reviews : "1",
+                keywords: document.getElementById("agKeywords").value.trim() || document.getElementById("agTitle").value.trim()
+            };
+
+            if (idx >= 0) {
+                siteData.gigs[idx] = gigObj;
+            } else {
+                siteData.gigs.unshift(gigObj);
+            }
+            saveSiteData();
+            prepareNewGig();
+            switchAdminTab('manage');
+        });
+
+        // Add / Delete Portfolio
+        document.getElementById("adminPortfolioForm").addEventListener("submit", function (e) {
+            e.preventDefault();
+            siteData.portfolio.push({
+                title: document.getElementById("apTitle").value.trim(),
+                tag: document.getElementById("apTag").value.trim(),
+                url: document.getElementById("apUrl").value.trim(),
+                desc: document.getElementById("apDesc").value.trim(),
+                emoji: document.getElementById("apEmoji").value.trim() || "🌐",
+                color: document.getElementById("apColor").value
+            });
+            this.reset();
+            saveSiteData();
+        });
+
+        function deletePortfolio(idx) {
+            if (confirm("Remove this portfolio project?")) {
+                siteData.portfolio.splice(idx, 1);
+                saveSiteData();
+            }
+        }
+
+        // Site Settings Form
+        function loadSettingsForm() {
+            document.getElementById("setHeroTitle").value = siteData.settings.heroTitle;
+            document.getElementById("setHeroSub").value = siteData.settings.heroSub;
+            document.getElementById("setWhatsapp").value = siteData.settings.whatsapp;
+            document.getElementById("setPayment").value = siteData.settings.paymentNum;
+            document.getElementById("setEmail").value = siteData.settings.email;
+            document.getElementById("setAdminPass").value = siteData.settings.adminPass;
+        }
+
+        document.getElementById("adminSettingsForm").addEventListener("submit", function (e) {
+            e.preventDefault();
+            siteData.settings.heroTitle = document.getElementById("setHeroTitle").value.trim();
+            siteData.settings.heroSub = document.getElementById("setHeroSub").value.trim();
+            siteData.settings.whatsapp = document.getElementById("setWhatsapp").value.trim();
+            siteData.settings.paymentNum = document.getElementById("setPayment").value.trim();
+            siteData.settings.email = document.getElementById("setEmail").value.trim();
+            siteData.settings.adminPass = document.getElementById("setAdminPass").value.trim();
+            saveSiteData();
+            alert("✅ Site Settings Updated Successfully!");
+        });
+
+        // Export / Download Complete Standalone HTML with New Data
+        function generateStandaloneHTML() {
+            const cloneDoc = document.documentElement.cloneNode(true);
+            cloneDoc.querySelector("body").classList.remove("admin-active");
+            cloneDoc.querySelector("#adminPanelModal").classList.remove("active");
+            cloneDoc.querySelector("#adminLoginModal").classList.remove("active");
+            cloneDoc.querySelector("#gigsGrid").innerHTML = "";
+            cloneDoc.querySelector("#portfolioGrid").innerHTML = "";
+            cloneDoc.querySelector("#siteDataStore").textContent = "\n" + JSON.stringify(siteData, null, 2) + "\n    ";
+            return "<!DOCTYPE html>\n" + cloneDoc.outerHTML;
+        }
+
+        function downloadUpdatedHTML() {
+            const htmlContent = generateStandaloneHTML();
+            const blob = new Blob([htmlContent], { type: "text/html" });
+            const a = document.createElement("a");
+            a.href = URL.createObjectURL(blob);
+            a.download = "index.html";
+            a.click();
+        }
+
+        function copyUpdatedHTML() {
+            const htmlContent = generateStandaloneHTML();
+            navigator.clipboard.writeText(htmlContent);
+            alert("📋 Updated full HTML code copied! Paste it into your GitHub index.html file.");
+        }
+
+        function resetAllSiteData() {
+            if (confirm("Reset all products & settings back to original default?")) {
+                localStorage.removeItem(STORAGE_KEY);
+                siteData = JSON.parse(JSON.stringify(defaultData));
+                renderAllContent();
+                loadSettingsForm();
+            }
+        }
 
         // =========================
         // DAY / NIGHT (LIGHT / DARK) TOGGLE
@@ -1835,7 +2357,6 @@
             localStorage.setItem("tahmidtech_theme", isDarkNow ? "dark" : "light");
         }
 
-        // Default starts White (Light), loads Dark only if user previously selected it
         if (localStorage.getItem("tahmidtech_theme") === "dark") {
             applyTheme(true);
         }
@@ -1863,9 +2384,9 @@
         function closeMegaMenu() {
             megaMenu.classList.remove("open");
         }
-        function megaSelect(cat) {
+        function megaOrder(serviceName) {
             closeMegaMenu();
-            quickFilter(cat);
+            orderService(serviceName);
         }
 
         // Project Brief Modal
@@ -1890,7 +2411,7 @@
                 `*Project Brief:* ${encodeURIComponent(desc)}`;
 
             closeBriefModal();
-            window.open(`https://wa.me/${MY_WHATSAPP}?text=${msg}`, "_blank");
+            window.open(`https://wa.me/${siteData.settings.whatsapp}?text=${msg}`, "_blank");
         });
 
         // Sync Hero Search & Top Search
@@ -1967,7 +2488,7 @@
                 `*TrxID:* ${encodeURIComponent(trx)}%0A` +
                 `*Details:* ${encodeURIComponent(details)}`;
 
-            window.open(`https://wa.me/${MY_WHATSAPP}?text=${msg}`, "_blank");
+            window.open(`https://wa.me/${siteData.settings.whatsapp}?text=${msg}`, "_blank");
         });
 
         // Client Sign In / Join Modal Logic
@@ -2049,9 +2570,15 @@
             localStorage.removeItem("tt_active_user");
             refreshUserUI();
         }
+
+        // Initial Render
+        renderAllContent();
+        updateAdminUIState();
         refreshUserUI();
     </script>
 
 </body>
 
 </html>
+
+
